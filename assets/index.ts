@@ -63,6 +63,7 @@ export { default as Service9 } from './services/9.png';
 export { default as Service10 } from './services/10.png';
 export { default as Service11 } from './services/11.png';
 export { default as Service12 } from './services/12.png';
+export { default as ServiceAIConsultancy } from './services/ai-business-consultancy.png';
 export { default as ShowerWealth } from './shower-wealth.png';
 export { default as SWAcademy } from './shower-wealth-academy.png';
 export { default as Stamens } from './Stamens.png';

@@ -42,6 +42,7 @@ import {
   Service10,
   // Service11,
   Service12,
+  ServiceAIConsultancy,
 } from '../../assets';
 import {
   ArthnextLogo,
@@ -164,7 +165,8 @@ export interface SiteRoute {
    * `/services/6.png` (UI/UX) and `/services/8.png` (support) are unused
    * leftovers of that scheme, kept for the commented-out services below.
    * `/services/9.png` (ads) is likewise spare since Digital Marketing moved
-   * to its own file.
+   * to its own file. AI Business Consultancy uses its own
+   * `/services/ai-business-consultancy.png` for the same reason.
    */
   cardImage?: string;
 }
@@ -282,8 +284,10 @@ export const availableServices: SiteRoute[] = [
   {
     name: 'AI Business Consultancy',
     href: '/services/ai-business-consultancy',
-    image: Service9 as unknown as string,
-    cardImage: '/services/7.png',
+    // Dedicated banner + card art so this service no longer reuses the
+    // AI & ML robot (Service9 / 7.png) and looks like a duplicate tile.
+    image: ServiceAIConsultancy as unknown as string,
+    cardImage: '/services/ai-business-consultancy.png',
     description:
       'Plan AI before you build it. We map the right use cases, security, hosting and cost so you do not spend on tools that cannot work with your data, systems or compliance needs.',
   },
