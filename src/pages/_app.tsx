@@ -8,6 +8,7 @@ import '../styles/globals.css';
 
 import { cleanCanonical } from '../components/Seo';
 import { getBaseUrl } from '../utils/getBaseUrl';
+import { getGtmBootstrapScript } from '../utils/gtm';
 
 export default function App({ Component, pageProps }: AppProps) {
   const router = useRouter();
@@ -26,42 +27,64 @@ export default function App({ Component, pageProps }: AppProps) {
             rendering <Seo> replaces these with its own values. Before this the
             site shipped no Open Graph or Twitter tags at all, so every shared
             link rendered as a bare URL. */}
-        <meta key='og:site_name' property='og:site_name' content='Nextloop Technologies' />
+        <meta
+          key='og:site_name'
+          property='og:site_name'
+          content='Nextloop Technologies'
+        />
         <meta key='og:type' property='og:type' content='website' />
-        <meta key='og:title' property='og:title' content='Nextloop Technologies' />
+        <meta
+          key='og:title'
+          property='og:title'
+          content='Nextloop Technologies'
+        />
         <meta
           key='og:description'
           property='og:description'
           content='Custom software, AI and dedicated development teams from Nextloop Technologies.'
         />
         <meta key='og:url' property='og:url' content={canonicalUrl} />
-        <meta key='og:image' property='og:image' content={`${baseUrl}/images/who-we-are.jpg`} />
+        <meta
+          key='og:image'
+          property='og:image'
+          content={`${baseUrl}/images/who-we-are.jpg`}
+        />
         <meta key='og:image:width' property='og:image:width' content='1200' />
         <meta key='og:image:height' property='og:image:height' content='630' />
         <meta key='og:locale' property='og:locale' content='en_US' />
-        <meta key='twitter:card' name='twitter:card' content='summary_large_image' />
-        <meta key='twitter:title' name='twitter:title' content='Nextloop Technologies' />
+        <meta
+          key='twitter:card'
+          name='twitter:card'
+          content='summary_large_image'
+        />
+        <meta
+          key='twitter:title'
+          name='twitter:title'
+          content='Nextloop Technologies'
+        />
         <meta
           key='twitter:description'
           name='twitter:description'
           content='Custom software, AI and dedicated development teams from Nextloop Technologies.'
         />
-        <meta key='twitter:image' name='twitter:image' content={`${baseUrl}/images/who-we-are.jpg`} />
+        <meta
+          key='twitter:image'
+          name='twitter:image'
+          content={`${baseUrl}/images/who-we-are.jpg`}
+        />
       </Head>
 
-      {/* Google tag (gtag.js) */}
+      {/*
+        Google Tag Manager (GTM-TXGJTWK9) — single analytics entry point.
+        The previous hard-coded GA4 gtag (G-1Z6KPDDQSB) was removed so pageviews
+        are not double-counted when the same GA4 property is fired from GTM.
+        Configure GA4 (and any other tags) inside the GTM container.
+      */}
       <Script
-        src='https://www.googletagmanager.com/gtag/js?id=G-1Z6KPDDQSB'
-        strategy='lazyOnload'
+        id='gtm-bootstrap'
+        strategy='afterInteractive'
+        dangerouslySetInnerHTML={{ __html: getGtmBootstrapScript() }}
       />
-      <Script id='google-analytics' strategy='lazyOnload'>
-        {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', 'G-1Z6KPDDQSB');
-        `}
-      </Script>
 
       <Component {...pageProps} />
       <Script
