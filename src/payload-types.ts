@@ -522,7 +522,7 @@ export interface AppliedJob {
   githubUrl?: string | null;
   coverLetter?: string | null;
   /**
-   * Original resume_url, kept for traceability.
+   * Legacy CV, hosted outside Payload and not access-controlled. Present on applications from before the resumes migration. Open in a new tab to download.
    */
   legacyResumeUrl?: string | null;
   updatedAt: string;
