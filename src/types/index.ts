@@ -153,8 +153,6 @@ export interface AppliedJob {
   fullname: string;
   email: string;
   phone: string;
-  resume_url: string;
-  resume_id: string;
   cover_letter: string;
   github_url: string;
   linkedin_url: string;
