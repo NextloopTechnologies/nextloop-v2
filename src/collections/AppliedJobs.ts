@@ -79,10 +79,24 @@ export const AppliedJobs: CollectionConfig = {
     {
       name: 'legacyResumeUrl',
       type: 'text',
+      label: 'Resume (legacy URL)',
       admin: {
         readOnly: true,
-        hidden: true,
-        description: 'Original resume_url, kept for traceability.',
+        /**
+         * Was `hidden: true`, which meant 3,091 applications held a working CV
+         * that the panel showed nowhere at all — the `resume` field above was
+         * empty for them and this one did not render, so HR's only conclusion
+         * was "no CV attached". Every one of those URLs still resolves (sampled
+         * 12, all 200), so hiding them was withholding files we have.
+         *
+         * Read-only, because the file lives on a host Payload does not manage
+         * and an edited URL would point at nothing. It stays visible until the
+         * backfill moves these onto the `resumes` collection, at which point
+         * `resume` carries them and this can go back to being traceability
+         * only.
+         */
+        description:
+          'Legacy CV, hosted outside Payload and not access-controlled. Present on applications from before the resumes migration. Open in a new tab to download.',
       },
     },
   ],

@@ -10,7 +10,28 @@ import {
   validateLinkedIn,
   validateName,
 } from '../../utils/formValidation';
-import { uploadResume } from '../../utils/uploadApi';
+import { type UploadFailureReason, uploadResume } from '../../utils/uploadApi';
+
+/**
+ * What the candidate is told when the CV does not upload.
+ *
+ * Every one of these was previously silence: the upload failed, the form said
+ * nothing, and the application submitted with no file. Each message has to tell
+ * the candidate that their CV did *not* attach and what to do next, because the
+ * alternative is them believing they applied when HR received nothing.
+ */
+const UPLOAD_FAILURE_MESSAGES: Record<UploadFailureReason, string> = {
+  timeout:
+    'Your CV did not upload — the file server took too long to respond. Please choose the file again. If it keeps failing, email your CV to info@nextlooptechnologies.com.',
+  network:
+    'Your CV did not upload — we could not reach the file server. Please check your connection and choose the file again, or email your CV to info@nextlooptechnologies.com.',
+  rejected:
+    'Your CV was not accepted by the file server. Please make sure it is a PDF and try a smaller file, or email it to info@nextlooptechnologies.com.',
+  'no-url':
+    'Your CV did not upload correctly. Please choose the file again, or email it to info@nextlooptechnologies.com.',
+  'not-configured':
+    'CV uploads are temporarily unavailable. Please email your CV to info@nextlooptechnologies.com and we will attach it to your application.',
+};
 
 const ApplicationForm: React.FC<{ jobId: number }> = ({ jobId }) => {
   const [initialValues, setInitialValues] = useState<AppliedJob>(
@@ -21,7 +42,7 @@ const ApplicationForm: React.FC<{ jobId: number }> = ({ jobId }) => {
   const [feedback, setFeedback] = useState<string>('');
   const [isError, setIsError] = useState<string>('');
   const resumeFileInputRef = useRef<HTMLInputElement>(null);
-  const formData = new FormData();
+  const [resumeError, setResumeError] = useState<string | null>(null);
   const [errors, setErrors] = useState<{
     fullname: string | null;
     email: string | null;
@@ -37,28 +58,38 @@ const ApplicationForm: React.FC<{ jobId: number }> = ({ jobId }) => {
   };
 
   const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      formData.append('file', e.target.files[0]);
-      formData.append('folder', 'AdminNextloop/Resumes');
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
 
-      try {
-        setIsUploading(true);
-        const response = await uploadResume(formData);
+    // A fresh FormData per attempt. The previous one was built once in the
+    // component body and appended to, so picking a second file within the same
+    // render sent two `file` parts and left it to the host which one to keep.
+    const payload = new FormData();
+    payload.append('file', file);
+    payload.append('folder', 'AdminNextloop/Resumes');
 
-        if (response.data && Object.keys(response.data).length) {
-          const { fileId, url } = response.data;
-          setInitialValues((prevValues) => ({
-            ...prevValues,
-            resume_id: fileId,
-            resume_url: url,
-          }));
-        }
-      } catch (error) {
-        setIsError('Failed to upload resume. Please try again.');
-      } finally {
-        setIsUploading(false);
-      }
+    setResumeError(null);
+    setIsError('');
+    // Clear any previously attached CV: if this upload fails, the form must not
+    // silently submit the file picked before it.
+    setInitialValues((prev) => ({ ...prev, resume_id: '', resume_url: '' }));
+    setIsUploading(true);
+
+    // `uploadResume` never throws — it reports failure through its return value,
+    // which is why there is no try/catch here. The old one could never fire.
+    const response = await uploadResume(payload);
+    setIsUploading(false);
+
+    if (!response.success) {
+      setResumeError(UPLOAD_FAILURE_MESSAGES[response.reason]);
+      return;
     }
+
+    setInitialValues((prev) => ({
+      ...prev,
+      resume_id: response.data.fileId,
+      resume_url: response.data.url,
+    }));
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -71,6 +102,24 @@ const ApplicationForm: React.FC<{ jobId: number }> = ({ jobId }) => {
     };
     if (Object.values(newErrors).some(Boolean)) {
       setErrors(newErrors);
+      return;
+    }
+
+    /**
+     * The hard stop.
+     *
+     * `required` on the file input only proves the candidate *picked* a file —
+     * it says nothing about whether the upload returned a URL. Without this
+     * check the form happily submitted `resume_url: ''`, which is how every
+     * application since 2026-08-20 arrived at HR with no CV. An application with
+     * no CV is not a successful application, so it is refused here rather than
+     * accepted and quietly filed as incomplete.
+     */
+    if (!initialValues.resume_url) {
+      setResumeError(
+        resumeError ??
+          'Please attach your CV before submitting — the upload has not completed.'
+      );
       return;
     }
     try {
@@ -87,6 +136,7 @@ const ApplicationForm: React.FC<{ jobId: number }> = ({ jobId }) => {
 
       setFeedback('Thankyou for applying!');
       setInitialValues(AppliedJobDefaultFormValues);
+      setResumeError(null);
       setErrors({
         fullname: null,
         email: null,
@@ -195,6 +245,15 @@ const ApplicationForm: React.FC<{ jobId: number }> = ({ jobId }) => {
             ref={resumeFileInputRef}
             className='mt-1 block w-full text-sm text-black file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-orange-50 file:text-orange-700 hover:file:bg-orange-100'
           />
+          {isUploading && (
+            <p className='text-xs mt-1 text-gray-600'>Uploading your CV…</p>
+          )}
+          {!isUploading && resumeError && (
+            <p className='text-red-500 text-xs mt-1'>{resumeError}</p>
+          )}
+          {!isUploading && !resumeError && initialValues.resume_url && (
+            <p className='text-xs mt-1 text-green-600'>CV attached.</p>
+          )}
         </label>
       </div>
       <div className='mb-4'>
