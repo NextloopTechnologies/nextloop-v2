@@ -25,12 +25,12 @@ site never participates in the experiment.
 The two stores disagree about nearly everything below the component boundary,
 and every difference is absorbed in `payload.ts` rather than pushed into pages:
 
-| | Supabase | Payload | Handled by |
-|---|---|---|---|
-| Body copy | HTML string | Lexical document | `richTextToHtml` |
-| Images | `image[0].url` jsonb | upload relationship | `toFileUploads` |
-| Casing | `created_at`, `meta_title` | `createdAt`, `metaTitle` | field adapters |
-| Author / category | joined rows | relationships (`depth: 2`) | `toAuthor` / `toCategory` |
+|                   | Supabase                   | Payload                    | Handled by                |
+| ----------------- | -------------------------- | -------------------------- | ------------------------- |
+| Body copy         | HTML string                | Lexical document           | `richTextToHtml`          |
+| Images            | `image[0].url` jsonb       | upload relationship        | `toFileUploads`           |
+| Casing            | `created_at`, `meta_title` | `createdAt`, `metaTitle`   | field adapters            |
+| Author / category | joined rows                | relationships (`depth: 2`) | `toAuthor` / `toCategory` |
 
 The pages and components are untouched by the switch. That is the design
 constraint, not a nice-to-have: if a page renders differently under the two
@@ -122,7 +122,7 @@ Four decisions worth keeping:
 
 A previewed draft carries both a `noindex` meta tag and an `X-Robots-Tag`
 header, is served `Cache-Control: private, no-store`, and shows a sticky banner
-— a screenshot of a draft should be recognisable as one. A *published* post
+— a screenshot of a draft should be recognisable as one. A _published_ post
 reached with a preview cookie is treated as an ordinary page view: no banner, no
 noindex. The banner belongs to the draft, not to the cookie.
 
@@ -170,7 +170,7 @@ They previously inserted into Supabase **from the browser** with the anon key.
 Three things followed from that:
 
 - The anon key had to be public and RLS had to be `FOR ALL TO public USING
-  (true)`, so anyone holding it could read, write and delete every row in every
+(true)`, so anyone holding it could read, write and delete every row in every
   table. The site could not function otherwise — the open RLS was load-bearing,
   not an oversight.
 - The popup's reCAPTCHA was decorative: the token was checked for existence in
@@ -247,11 +247,11 @@ Returning success when no mail could possibly be sent is the part that was wrong
 
 `src/lib/payload/email.ts` makes a misconfigured mailer loud wherever it can be:
 
-| Environment | Missing config | Behaviour |
-| --- | --- | --- |
-| development | any | Payload's console logger. Printing a reset link to the terminal is the most useful thing locally, and nobody is misled. |
-| production | any | Logs an error at boot naming the missing variables, then installs an adapter that **throws on send**. A 500 on forgot-password is a bad day; a silent success is a bad quarter. |
-| production | none | Resend. |
+| Environment | Missing config | Behaviour                                                                                                                                                                       |
+| ----------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| development | any            | Payload's console logger. Printing a reset link to the terminal is the most useful thing locally, and nobody is misled.                                                         |
+| production  | any            | Logs an error at boot naming the missing variables, then installs an adapter that **throws on send**. A 500 on forgot-password is a bad day; a silent success is a bad quarter. |
+| production  | none           | Resend.                                                                                                                                                                         |
 
 It does not throw at boot. Refusing to start the marketing site because password
 resets are unavailable trades a small outage for a total one.
@@ -270,7 +270,7 @@ Three properties matter more than the email:
 
 1. **A lead is never lost to a mail problem.** Everything is caught. This is not
    theoretical — with the catch removed, a failing send makes Payload roll the
-   transaction back, so the visitor gets a 500 *and the row is never written*.
+   transaction back, so the visitor gets a 500 _and the row is never written_.
    Measured: `DELIVERY-FORM-STILL-201 — got 500` and
    `DELIVERY-LEAD-PERSISTED — totalDocs=0`. Notification is a courtesy to staff;
    the record is the product.
@@ -317,7 +317,7 @@ generated:
    before the fix: 0 tables, `public` the only schema.
 2. **The unused `payload` and `req` parameters were removed** from `up()` and
    `down()`, and the import specifiers sorted. `tsconfig` sets
-   `noUnusedParameters`, so the generated signature is a *type error*, not a
+   `noUnusedParameters`, so the generated signature is a _type error_, not a
    lint warning: `next build` fails with
    `'payload' is declared but its value is never read`.
 
@@ -349,15 +349,15 @@ since the migration runs there rather than at runtime.
 
 On a database that had never been touched:
 
-| Step | Result |
-| --- | --- |
-| `npm run vercel-build` | migration applied, build compiled, exit 0 |
-| tables in `payload` schema | 27 |
-| `/`, `/blog/`, `/career/`, `/sitemap.xml` | 200 on an empty database |
-| `/admin/` and `/admin/create-first-user/` | 200 |
-| `POST /users/first-register` | first admin created, login returns a token |
-| second `first-register` | 403 — the window closes on its own |
-| schema push attempted in production | none |
+| Step                                      | Result                                     |
+| ----------------------------------------- | ------------------------------------------ |
+| `npm run vercel-build`                    | migration applied, build compiled, exit 0  |
+| tables in `payload` schema                | 27                                         |
+| `/`, `/blog/`, `/career/`, `/sitemap.xml` | 200 on an empty database                   |
+| `/admin/` and `/admin/create-first-user/` | 200                                        |
+| `POST /users/first-register`              | first admin created, login returns a token |
+| second `first-register`                   | 403 — the window closes on its own         |
+| schema push attempted in production       | none                                       |
 
 That last row is the point of the exercise: production gets its schema from
 migrations, never from a push.
@@ -367,12 +367,16 @@ migrations, never from a push.
 - **RLS lockdown.** Nothing in the browser holds the anon key any more, so the
   open policies can be closed. That is a production database change, not a code
   change, and wants doing deliberately.
-- **Resume uploads** still go to the external `NEXT_PUBLIC_API_ENDPOINT/upload`
-  host rather than through Payload's `resumes` collection. The URL is stored in
-  `legacyResumeUrl` rather than pretending it is a Payload upload. When that moves
-  onto the `resumes` collection it must upload server-side, through the Local
-  API — `resumes.create` is `adminOnly` now, so a browser-side upload straight
-  at `/payload-api/resumes` will (correctly) 403.
+- ~~**Resume uploads**~~ **Done.** They went to the external
+  `NEXT_PUBLIC_API_ENDPOINT/upload` host until that host stopped answering on
+  2026-08-20, which the browser could not detect — 594 applications were
+  accepted with an empty `resume_url` before anyone noticed. The careers form
+  now posts the file to `/api/careers/apply`, which writes it through the
+  `resumes` collection using the Local API (`overrideAccess: true`, since
+  `resumes.create` is HR-only and a browser-side POST at `/payload-api/resumes`
+  correctly 403s). The application and its CV are created together or not at
+  all. Still outstanding: **back-filling the 3,091 applications whose CV exists
+  only as a `legacyResumeUrl`** on the unauthenticated host.
 - **Resend domain verification.** The adapter is wired, but
   `nextlooptechnologies.com` is not verified in Resend yet, so nothing can
   actually deliver until the DNS records are in place.

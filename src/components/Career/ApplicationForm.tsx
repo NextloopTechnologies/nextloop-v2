@@ -4,44 +4,32 @@ import React, { ChangeEvent, FormEvent, useRef, useState } from 'react';
 
 import { AppliedJob } from '../../types';
 import { AppliedJobDefaultFormValues } from '../../utils/constant';
-import { createAppliedJob } from '../../utils/db';
+import { submitApplication } from '../../utils/db';
 import {
   validateEmail,
   validateLinkedIn,
   validateName,
 } from '../../utils/formValidation';
-import { type UploadFailureReason, uploadResume } from '../../utils/uploadApi';
 
 /**
- * What the candidate is told when the CV does not upload.
- *
- * Every one of these was previously silence: the upload failed, the form said
- * nothing, and the application submitted with no file. Each message has to tell
- * the candidate that their CV did *not* attach and what to do next, because the
- * alternative is them believing they applied when HR received nothing.
+ * Mirrors `upload.limits.fileSize` in payload.config.ts. Checked here only so
+ * an oversized file is refused instantly instead of after a 5MB round trip —
+ * the server checks it again, because a client-side limit is a courtesy.
  */
-const UPLOAD_FAILURE_MESSAGES: Record<UploadFailureReason, string> = {
-  timeout:
-    'Your CV did not upload — the file server took too long to respond. Please choose the file again. If it keeps failing, email your CV to info@nextlooptechnologies.com.',
-  network:
-    'Your CV did not upload — we could not reach the file server. Please check your connection and choose the file again, or email your CV to info@nextlooptechnologies.com.',
-  rejected:
-    'Your CV was not accepted by the file server. Please make sure it is a PDF and try a smaller file, or email it to info@nextlooptechnologies.com.',
-  'no-url':
-    'Your CV did not upload correctly. Please choose the file again, or email it to info@nextlooptechnologies.com.',
-  'not-configured':
-    'CV uploads are temporarily unavailable. Please email your CV to info@nextlooptechnologies.com and we will attach it to your application.',
-};
+const MAX_CV_BYTES = 5_000_000;
+
+/** Matches the `mimeTypes` list on the resumes collection. */
+const ACCEPTED_EXTENSIONS = ['.pdf', '.doc', '.docx'];
 
 const ApplicationForm: React.FC<{ jobId: number }> = ({ jobId }) => {
   const [initialValues, setInitialValues] = useState<AppliedJob>(
     AppliedJobDefaultFormValues
   );
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [isUploading, setIsUploading] = useState<boolean>(false);
   const [feedback, setFeedback] = useState<string>('');
   const [isError, setIsError] = useState<string>('');
   const resumeFileInputRef = useRef<HTMLInputElement>(null);
+  const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [resumeError, setResumeError] = useState<string | null>(null);
   const [errors, setErrors] = useState<{
     fullname: string | null;
@@ -57,39 +45,40 @@ const ApplicationForm: React.FC<{ jobId: number }> = ({ jobId }) => {
     setInitialValues({ ...initialValues, [name]: value });
   };
 
-  const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
+  /**
+   * Holds the file; sends nothing.
+   *
+   * This used to POST the CV to a third-party host the moment it was picked,
+   * then keep the URL that came back. That host went quiet on 2026-08-20 and
+   * the form had no way to notice, so 594 applications were submitted with an
+   * empty resume URL. The file now travels with the application itself, in one
+   * request — so there is no window in which a CV can be lost between two
+   * services, and no CV is uploaded for an application that is never sent.
+   */
+  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files && e.target.files[0];
-    if (!file) return;
-
-    // A fresh FormData per attempt. The previous one was built once in the
-    // component body and appended to, so picking a second file within the same
-    // render sent two `file` parts and left it to the host which one to keep.
-    const payload = new FormData();
-    payload.append('file', file);
-    payload.append('folder', 'AdminNextloop/Resumes');
-
-    setResumeError(null);
     setIsError('');
-    // Clear any previously attached CV: if this upload fails, the form must not
-    // silently submit the file picked before it.
-    setInitialValues((prev) => ({ ...prev, resume_id: '', resume_url: '' }));
-    setIsUploading(true);
 
-    // `uploadResume` never throws — it reports failure through its return value,
-    // which is why there is no try/catch here. The old one could never fire.
-    const response = await uploadResume(payload);
-    setIsUploading(false);
-
-    if (!response.success) {
-      setResumeError(UPLOAD_FAILURE_MESSAGES[response.reason]);
+    if (!file) {
+      setResumeFile(null);
+      setResumeError(null);
       return;
     }
 
-    setInitialValues((prev) => ({
-      ...prev,
-      resume_id: response.data.fileId,
-      resume_url: response.data.url,
-    }));
+    const extension = file.name.slice(file.name.lastIndexOf('.')).toLowerCase();
+    if (!ACCEPTED_EXTENSIONS.includes(extension)) {
+      setResumeFile(null);
+      setResumeError('Please upload your CV as a PDF or Word document.');
+      return;
+    }
+    if (file.size > MAX_CV_BYTES) {
+      setResumeFile(null);
+      setResumeError('That file is too large. Please upload a CV under 5MB.');
+      return;
+    }
+
+    setResumeError(null);
+    setResumeFile(file);
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -115,27 +104,36 @@ const ApplicationForm: React.FC<{ jobId: number }> = ({ jobId }) => {
      * no CV is not a successful application, so it is refused here rather than
      * accepted and quietly filed as incomplete.
      */
-    if (!initialValues.resume_url) {
-      setResumeError(
-        resumeError ??
-          'Please attach your CV before submitting — the upload has not completed.'
-      );
+    if (!resumeFile) {
+      setResumeError(resumeError ?? 'Please attach your CV before submitting.');
       return;
     }
     try {
       setIsLoading(true);
 
-      const payload: AppliedJob = { ...initialValues, job_id: jobId };
+      const body = new FormData();
+      body.append('job_id', String(jobId));
+      body.append('fullname', initialValues.fullname);
+      body.append('email', initialValues.email);
+      body.append('phone', initialValues.phone);
+      body.append('cover_letter', initialValues.cover_letter);
+      body.append('github_url', initialValues.github_url);
+      body.append('linkedin_url', initialValues.linkedin_url);
+      body.append('experience', initialValues.experience ?? '');
+      body.append('resume', resumeFile);
 
-      const { success } = await createAppliedJob(payload);
+      const { success, msgText } = await submitApplication(body);
 
+      // The server tells "that file is too large" apart from "we broke", and
+      // the candidate can act on the first, so its message is preferred.
       if (!success)
         return setIsError(
-          'We are currently facing some technical issue, Try later!'
+          msgText || 'We are currently facing some technical issue, Try later!'
         );
 
       setFeedback('Thankyou for applying!');
       setInitialValues(AppliedJobDefaultFormValues);
+      setResumeFile(null);
       setResumeError(null);
       setErrors({
         fullname: null,
@@ -239,20 +237,19 @@ const ApplicationForm: React.FC<{ jobId: number }> = ({ jobId }) => {
           <input
             type='file'
             name='resume'
-            accept='.pdf'
+            accept='.pdf,.doc,.docx'
             onChange={handleFileChange}
             required
             ref={resumeFileInputRef}
             className='mt-1 block w-full text-sm text-black file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-orange-50 file:text-orange-700 hover:file:bg-orange-100'
           />
-          {isUploading && (
-            <p className='text-xs mt-1 text-gray-600'>Uploading your CV…</p>
-          )}
-          {!isUploading && resumeError && (
+          {resumeError && (
             <p className='text-red-500 text-xs mt-1'>{resumeError}</p>
           )}
-          {!isUploading && !resumeError && initialValues.resume_url && (
-            <p className='text-xs mt-1 text-green-600'>CV attached.</p>
+          {!resumeError && resumeFile && (
+            <p className='text-xs mt-1 text-green-600'>
+              {resumeFile.name} attached.
+            </p>
           )}
         </label>
       </div>
@@ -324,14 +321,14 @@ const ApplicationForm: React.FC<{ jobId: number }> = ({ jobId }) => {
       </div>
       <button
         type='submit'
-        disabled={isLoading || isUploading}
+        disabled={isLoading}
         className={`w-full py-2 px-4 rounded-md ${
-          isLoading || isUploading
+          isLoading
             ? 'bg-gray-400 cursor-not-allowed'
             : 'bg-orange-500 hover:bg-orange-600 text-white transition duration-200'
         }`}
       >
-        {isLoading ? 'Submitting...' : 'Submit Application'}
+        {isLoading ? 'Submitting your application…' : 'Submit Application'}
       </button>
       {feedback ? (
         <p className='mt-4 text-green-500'>{feedback}</p>

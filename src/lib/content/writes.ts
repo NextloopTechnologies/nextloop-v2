@@ -1,5 +1,5 @@
 import { contentSource } from './index';
-import type { AppliedJob, EnquiryType, OfferApplicationType } from '../../types';
+import type { EnquiryType, OfferApplicationType } from '../../types';
 
 /**
  * The write half of the content seam.
@@ -59,7 +59,9 @@ const payloadClient = async () => {
 // Enquiries — the contact form
 // ---------------------------------------------------------------------------
 
-export const createEnquiry = async (values: EnquiryType): Promise<WriteResult> => {
+export const createEnquiry = async (
+  values: EnquiryType
+): Promise<WriteResult> => {
   if (contentSource === 'payload') {
     const payload = await payloadClient();
     const doc = await payload.create({
@@ -84,11 +86,80 @@ export const createEnquiry = async (values: EnquiryType): Promise<WriteResult> =
 // Applied jobs — the careers form
 // ---------------------------------------------------------------------------
 
-export const createAppliedJob = async (values: AppliedJob): Promise<WriteResult> => {
-  if (contentSource === 'payload') {
-    const payload = await payloadClient();
+/** A CV as it arrives from the careers endpoint, already validated there. */
+export interface ResumeUpload {
+  data: Buffer;
+  name: string;
+  mimetype: string;
+  size: number;
+}
+
+export interface ApplicationInput {
+  job_id: number | null;
+  fullname: string;
+  email: string;
+  phone: string;
+  cover_letter?: string;
+  github_url?: string;
+  linkedin_url?: string;
+  experience?: string;
+}
+
+/**
+ * Creates an application **and** its CV, or neither.
+ *
+ * The previous version took a `resume_url` string pointing at a file someone
+ * else had already uploaded to an external host, and stored it in
+ * `legacyResumeUrl`. Two things were wrong with that, and both cost real data:
+ *
+ *  1. The upload happened in the browser against a host this app does not
+ *     control. When that host stopped answering on 2026-08-20 the failure was
+ *     invisible here — an application simply arrived with `resume_url: ''` —
+ *     and 594 candidates were told "Thankyou for applying!" while HR received
+ *     no CV. A URL supplied by the client is not evidence that a file exists.
+ *  2. The URL *was* the credential. Anyone holding it could read the CV, and
+ *     there was no way to revoke one.
+ *
+ * So the file now arrives as bytes and is written through the `resumes`
+ * collection, where reads are access-controlled and proxied through Payload's
+ * own file route. `resume` carries it rather than `legacyResumeUrl`, which
+ * stays for the migrated rows only.
+ *
+ * If the application insert fails after the CV is stored, the CV is deleted
+ * again: an orphaned `resumes` row is a candidate's document held with nothing
+ * attaching it to a person or a role, which is worse than losing the upload.
+ */
+export const createApplication = async (
+  values: ApplicationInput,
+  resume: ResumeUpload
+): Promise<WriteResult> => {
+  if (contentSource !== 'payload') {
+    // The Supabase path stored a URL from the old external host, which is the
+    // arrangement this function exists to replace. Rather than silently drop
+    // the CV again, refuse — CONTENT_SOURCE has been 'payload' in every
+    // environment since the cutover.
+    console.error(
+      "[careers] CONTENT_SOURCE is not 'payload'; CV uploads need the resumes collection."
+    );
+    return failed('Applications are temporarily unavailable.');
+  }
+
+  const payload = await payloadClient();
+
+  const resumeDoc = await payload.create({
+    collection: 'resumes',
+    // The careers form is anonymous by design, and `resumes.create` is HR-only
+    // so that nobody can POST at /payload-api/resumes directly. This is the
+    // server-side path that rule is written to allow through.
+    overrideAccess: true,
+    data: { candidateName: values.fullname },
+    file: resume,
+  });
+
+  try {
     const doc = await payload.create({
       collection: 'applied-jobs',
+      overrideAccess: true,
       data: {
         fullname: values.fullname,
         email: values.email,
@@ -98,17 +169,24 @@ export const createAppliedJob = async (values: AppliedJob): Promise<WriteResult>
         linkedinUrl: values.linkedin_url,
         githubUrl: values.github_url,
         coverLetter: values.cover_letter,
-        // The upload host is still external, so the URL is all we have. Kept in
-        // the legacy field rather than pretending it is a Payload upload.
-        legacyResumeUrl: values.resume_url,
+        resume: resumeDoc.id,
       },
     });
     return ok({ id: doc.id });
+  } catch (error) {
+    try {
+      await payload.delete({
+        collection: 'resumes',
+        id: resumeDoc.id,
+        overrideAccess: true,
+      });
+    } catch (cleanupError) {
+      // Logged, not thrown: the caller needs the original failure, and a CV
+      // left behind is a tidying problem rather than a lost application.
+      console.error('[careers] failed to remove orphaned CV', cleanupError);
+    }
+    throw error;
   }
-
-  const client = await supabase();
-  const { error } = await client.from('applied_jobs').insert(values);
-  return error ? failed() : ok();
 };
 
 // ---------------------------------------------------------------------------
@@ -135,7 +213,10 @@ export const createOfferApplication = async (
   }
 
   const client = await supabase();
-  const { error, data } = await client.from('offer_applications').insert(values).select();
+  const { error, data } = await client
+    .from('offer_applications')
+    .insert(values)
+    .select();
   return error ? failed() : ok(data);
 };
 

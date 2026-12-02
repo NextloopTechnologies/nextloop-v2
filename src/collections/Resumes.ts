@@ -10,9 +10,10 @@ import { roleAccess } from '../access/collectionAccess';
  * through Payload's own file route so collection access control is enforced —
  * a raw CDN URL is not a credential.
  *
- * Context: today `applied_jobs.resume_url` holds a bare ImageKit URL that is
- * public to anyone who has it, and there is no way to revoke one. This is the
- * replacement for that.
+ * Context: `applied_jobs.resume_url` held a bare ImageKit URL that was public
+ * to anyone who had it, with no way to revoke one. This replaced it. Since
+ * `/api/careers/apply`, new applications upload straight into this collection
+ * through the Local API, so `legacyResumeUrl` now carries migrated rows only.
  */
 export const Resumes: CollectionConfig = {
   slug: 'resumes',
@@ -62,9 +63,11 @@ export const Resumes: CollectionConfig = {
        */
       'application/x-cfb',
     ],
-    // NOTE: Payload has no per-collection size cap. The 8MB ceiling is set
+    // NOTE: Payload has no per-collection size cap. The 5MB ceiling is set
     // globally in payload.config.ts (`upload.limits.fileSize`); the careers
-    // endpoint in front of this enforces the same limit before Payload is hit.
+    // endpoint in front of this enforces the same limit before Payload is hit,
+    // and the form checks it again in the browser so an oversized file is
+    // refused without a round trip.
     disableLocalStorage: true,
   },
 
