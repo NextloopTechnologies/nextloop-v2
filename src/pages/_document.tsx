@@ -1,6 +1,8 @@
 /* eslint-disable @next/next/next-script-for-ga */
 import { Head, Html, Main, NextScript } from 'next/document';
 
+import { GTM_ID } from '../utils/gtm';
+
 export default function Document() {
   return (
     <Html lang='en'>
@@ -12,10 +14,10 @@ export default function Document() {
         />
       </Head>
       <body>
-        {/* GTM NoScript Fallback */}
+        {/* GTM noscript fallback — required immediately after opening <body> */}
         <noscript
           dangerouslySetInnerHTML={{
-            __html: `<iframe src="https://www.googletagmanager.com/ns.html?id=G-ZZGFLK3MRW"
+            __html: `<iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}"
               height="0" width="0" style="display:none;visibility:hidden"></iframe>`,
           }}
         />
