@@ -8,7 +8,11 @@ import '../styles/globals.css';
 
 import { cleanCanonical } from '../components/Seo';
 import { getBaseUrl } from '../utils/getBaseUrl';
-import { getGtmBootstrapScript } from '../utils/gtm';
+import {
+  GA4_ID,
+  getGa4ConfigScript,
+  getGtmBootstrapScript,
+} from '../utils/gtm';
 
 export default function App({ Component, pageProps }: AppProps) {
   const router = useRouter();
@@ -75,15 +79,35 @@ export default function App({ Component, pageProps }: AppProps) {
       </Head>
 
       {/*
-        Google Tag Manager (GTM-TXGJTWK9) — single analytics entry point.
-        The previous hard-coded GA4 gtag (G-1Z6KPDDQSB) was removed so pageviews
-        are not double-counted when the same GA4 property is fired from GTM.
-        Configure GA4 (and any other tags) inside the GTM container.
+        Google Tag Manager (GTM-TXGJTWK9) — the intended single analytics entry
+        point. Configure GA4 (and any other tags) inside the container.
       */}
       <Script
         id='gtm-bootstrap'
         strategy='afterInteractive'
         dangerouslySetInnerHTML={{ __html: getGtmBootstrapScript() }}
+      />
+
+      {/*
+        GA4 loaded directly, which the GTM change had removed. It is back
+        because the published container is still empty (`"tags":[]`), so the
+        removal would have taken analytics to zero instead of moving it into
+        GTM. There is nothing to double-count against until the container has a
+        GA4 tag of its own.
+
+        `lazyOnload` is what production ran before this change, kept so the data
+        series does not step when this merges. Remove both of these tags — and
+        GA4_ID / getGa4ConfigScript in src/utils/gtm.ts, where the full note
+        lives — once the container publishes its own GA4 tag.
+      */}
+      <Script
+        src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`}
+        strategy='lazyOnload'
+      />
+      <Script
+        id='ga4-config'
+        strategy='lazyOnload'
+        dangerouslySetInnerHTML={{ __html: getGa4ConfigScript() }}
       />
 
       <Component {...pageProps} />
