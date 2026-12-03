@@ -9,6 +9,7 @@ import '../../styles/hospital-hms.css';
 import BlogSection from '../../components/BlogSection';
 import HmsDemoForm from '../../components/ClientHtmlPages/HmsDemoForm';
 import SlotPortal from '../../components/ClientHtmlPages/SlotPortal';
+import StaticHtml from '../../components/ClientHtmlPages/StaticHtml';
 import Layout from '../../components/Layout/Layout';
 import Seo from '../../components/Seo';
 import { BlogData } from '../../types';
@@ -101,13 +102,10 @@ const HospitalManagementSoftware: React.FC<{
   blogData: BlogData[];
   hmsMarkup: string;
 }> = ({ blogData, hmsMarkup }) => (
-  <Layout>
+  <Layout headerColor='bg-white text-black shadow-md'>
     <Seo title={TITLE} description={DESC} jsonLd={jsonLd} />
     <div className={`nl-hms ${noto.className}`}>
-      <div
-        suppressHydrationWarning
-        dangerouslySetInnerHTML={{ __html: hmsMarkup }}
-      />
+      <StaticHtml html={hmsMarkup} />
       <SlotPortal id='hms-form-slot'>
         <HmsDemoForm />
       </SlotPortal>

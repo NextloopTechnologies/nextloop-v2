@@ -126,7 +126,9 @@ const HmsDemoForm: React.FC = () => {
           />
         </label>
         <label>
-          Email <span className='opt'>(optional)</span>
+          <span>
+            Email <span className='opt'>(optional)</span>
+          </span>
           <input type='email' name='email' autoComplete='email' />
         </label>
       </div>
@@ -140,7 +142,9 @@ const HmsDemoForm: React.FC = () => {
           </select>
         </label>
         <label>
-          How did you hear about us? <span className='opt'>(optional)</span>
+          <span>
+            How did you hear about us? <span className='opt'>(optional)</span>
+          </span>
           <select name='source' defaultValue=''>
             <option value=''>Select</option>
             <option>Google search</option>
