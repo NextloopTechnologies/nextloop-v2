@@ -1,3 +1,5 @@
+import type { PayloadRequest } from 'payload';
+
 import { contentSource } from './index';
 import type { EnquiryType, OfferApplicationType } from '../../types';
 
@@ -146,17 +148,44 @@ export const createApplication = async (
 
   const payload = await payloadClient();
 
-  const resumeDoc = await payload.create({
-    collection: 'resumes',
-    // The careers form is anonymous by design, and `resumes.create` is HR-only
-    // so that nobody can POST at /payload-api/resumes directly. This is the
-    // server-side path that rule is written to allow through.
-    overrideAccess: true,
-    data: { candidateName: values.fullname },
-    file: resume,
-  });
+  /**
+   * Both writes go in one transaction, because the `catch` below cannot be
+   * relied on to clean up.
+   *
+   * The first version stored the CV, then inserted the application, and deleted
+   * the CV again if the insert threw. That holds for an *exception*. It does not
+   * hold when the process is killed — and on 2026-12-02 that is exactly what
+   * started happening: the function exceeded its time limit between the two
+   * creates, so the `resumes` row was already committed, the application was
+   * never written, and no catch block ever ran. Eleven candidates' CVs ended up
+   * held with no application attached, and because the form showed an error
+   * several of them submitted again, leaving two or three copies each.
+   *
+   * Inside a transaction the same kill leaves nothing behind: nothing is
+   * committed, and Postgres discards the work when the connection drops.
+   */
+  const transactionID = (await payload.db.beginTransaction()) ?? null;
+  const req = (transactionID ? { transactionID } : undefined) as
+    | PayloadRequest
+    | undefined;
+
+  // Only needed when the adapter gave us no transaction, where the original
+  // compensating delete is still the best available cleanup.
+  let resumeId: number | string | null = null;
 
   try {
+    const resumeDoc = await payload.create({
+      collection: 'resumes',
+      // The careers form is anonymous by design, and `resumes.create` is HR-only
+      // so that nobody can POST at /payload-api/resumes directly. This is the
+      // server-side path that rule is written to allow through.
+      overrideAccess: true,
+      data: { candidateName: values.fullname },
+      file: resume,
+      req,
+    });
+    resumeId = resumeDoc.id;
+
     const doc = await payload.create({
       collection: 'applied-jobs',
       overrideAccess: true,
@@ -171,19 +200,30 @@ export const createApplication = async (
         coverLetter: values.cover_letter,
         resume: resumeDoc.id,
       },
+      req,
     });
+
+    if (transactionID) await payload.db.commitTransaction(transactionID);
     return ok({ id: doc.id });
   } catch (error) {
-    try {
-      await payload.delete({
-        collection: 'resumes',
-        id: resumeDoc.id,
-        overrideAccess: true,
-      });
-    } catch (cleanupError) {
-      // Logged, not thrown: the caller needs the original failure, and a CV
-      // left behind is a tidying problem rather than a lost application.
-      console.error('[careers] failed to remove orphaned CV', cleanupError);
+    if (transactionID) {
+      try {
+        await payload.db.rollbackTransaction(transactionID);
+      } catch (rollbackError) {
+        console.error('[careers] failed to roll back', rollbackError);
+      }
+    } else if (resumeId !== null) {
+      try {
+        await payload.delete({
+          collection: 'resumes',
+          id: resumeId,
+          overrideAccess: true,
+        });
+      } catch (cleanupError) {
+        // Logged, not thrown: the caller needs the original failure, and a CV
+        // left behind is a tidying problem rather than a lost application.
+        console.error('[careers] failed to remove orphaned CV', cleanupError);
+      }
     }
     throw error;
   }
