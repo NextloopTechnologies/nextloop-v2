@@ -154,9 +154,11 @@ const Pitchthought: FC = () => {
                 </div>
                 <a
                   href='mailto:info@nextlooptechnologies.com'
-                  className='text-white text-sm hover:text-orange-400 transition-colors break-words'
+                  className='min-w-0 text-white text-sm hover:text-orange-400 transition-colors [overflow-wrap:anywhere]'
                 >
-                  info@nextlooptechnologies.com
+                  info@
+                  <wbr />
+                  nextlooptechnologies.com
                 </a>
               </li>
 

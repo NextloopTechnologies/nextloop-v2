@@ -10,6 +10,7 @@ import BlogSection from '../../components/BlogSection';
 import ConsultBehaviors from '../../components/ClientHtmlPages/ConsultBehaviors';
 import ConsultBookForm from '../../components/ClientHtmlPages/ConsultBookForm';
 import SlotPortal from '../../components/ClientHtmlPages/SlotPortal';
+import StaticHtml from '../../components/ClientHtmlPages/StaticHtml';
 import Layout from '../../components/Layout/Layout';
 import Seo from '../../components/Seo';
 import { BlogData } from '../../types';
@@ -98,10 +99,7 @@ const AiBusinessConsultancy: React.FC<{
   <Layout>
     <Seo title={TITLE} description={DESC} jsonLd={jsonLd} />
     <div className={`nl-consult ${poppins.className}`}>
-      <div
-        suppressHydrationWarning
-        dangerouslySetInnerHTML={{ __html: consultMarkup }}
-      />
+      <StaticHtml html={consultMarkup} />
       <SlotPortal id='consult-form-slot'>
         <ConsultBookForm />
       </SlotPortal>
