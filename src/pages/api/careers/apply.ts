@@ -61,7 +61,32 @@ const ACCEPTED_TYPES = new Set([
   'application/octet-stream',
 ]);
 
-export const config = { api: { bodyParser: false } };
+/**
+ * `bodyParser: false` because this route reads the multipart stream itself.
+ *
+ * `maxDuration` is raised off Vercel's default because this handler's work is
+ * dominated by network round trips it cannot avoid, and the default was killing
+ * it mid-write. Measured against production (small 10KB CV, so a floor rather
+ * than a typical case):
+ *
+ *     payload init                       868 ms
+ *     begin transaction                  871 ms
+ *     resumes create (ImageKit + DB)   3,224 ms
+ *     applied-jobs create (+ notify)   2,882 ms
+ *     -----------------------------------------
+ *     total                            8,000 ms
+ *
+ * The amplifier is distance: the function runs in Mumbai (bom1) and Supabase is
+ * in Seoul (ap-northeast-2), ~160ms per round trip, and Payload's create path
+ * makes many of them in sequence. A real multi-megabyte CV adds upload time on
+ * top, which is what pushed it past the 10s default and returned
+ * FUNCTION_INVOCATION_TIMEOUT to the candidate.
+ *
+ * This is headroom, not a fix for the latency — see the note on the transaction
+ * in createApplication, and co-locating the function with the database is the
+ * change that would actually make this fast.
+ */
+export const config = { api: { bodyParser: false }, maxDuration: 60 };
 
 /**
  * Buffers the request, refusing anything over `limit` without reading it all.
