@@ -151,18 +151,25 @@ export const imagekitStorage =
           return new Response(null, { status: upstream.status || 404 });
         }
 
-        return new Response(upstream.body, {
-          status: 200,
-          headers: {
-            'Content-Type':
-              upstream.headers.get('content-type') ??
-              'application/octet-stream',
-            'Content-Length': upstream.headers.get('content-length') ?? '',
-            'Cache-Control': req.user
-              ? 'private, no-store'
-              : 'public, max-age=31536000, immutable',
-          },
+        const headers = new Headers({
+          'Content-Type':
+            upstream.headers.get('content-type') ?? 'application/octet-stream',
+          'Cache-Control': req.user
+            ? 'private, no-store'
+            : 'public, max-age=31536000, immutable',
         });
+
+        // Only forward a length that describes the bytes being sent. ImageKit
+        // usually compresses PDFs and omits it; an empty Content-Length is
+        // invalid HTTP and turned those downloads into a 500. When a compressed
+        // response does carry one, it counts the compressed bytes, but fetch
+        // has already decompressed the body.
+        const length = upstream.headers.get('content-length');
+        if (length && !upstream.headers.get('content-encoding')) {
+          headers.set('Content-Length', length);
+        }
+
+        return new Response(upstream.body, { status: 200, headers });
       },
     };
   };
