@@ -34,6 +34,22 @@ type Args = {
   folder: string;
 };
 
+/**
+ * The name ImageKit actually stores a file under.
+ *
+ * ImageKit replaces every character outside `a-z A-Z 0-9 . - _` with `_` on
+ * upload, but Payload keeps the original filename on the document. Anything
+ * that builds an ImageKit URL from Payload's filename has to apply the same
+ * mapping, or a file named `John Doe.pdf` (stored as `John_Doe.pdf`) 404s
+ * through the proxy while the upload itself reported success. That is what
+ * made CVs with a space in the name unopenable in the admin.
+ *
+ * Idempotent, so it is safe on names that are already clean — which is every
+ * migrated resume and every media file to date.
+ */
+const toImageKitName = (filename: string) =>
+  filename.replace(/[^A-Za-z0-9._-]/g, '_');
+
 const joinPath = (...parts: (string | undefined)[]) =>
   parts
     .filter(Boolean)
@@ -79,7 +95,9 @@ export const imagekitStorage =
       handleUpload: async ({ data, file }) => {
         const result = await getClient().upload({
           file: file.buffer,
-          fileName: file.filename,
+          // Sanitised here too so the stored name is what we asked for rather
+          // than whatever ImageKit decides — no behaviour change today.
+          fileName: toImageKitName(file.filename),
           folder: joinPath(folder, prefix),
           useUniqueFileName: false,
         });
@@ -102,8 +120,9 @@ export const imagekitStorage =
         try {
           await getClient().deleteFile(fileId);
         } catch (error) {
-          const status = (error as { $ResponseMetadata?: { statusCode?: number } })
-            ?.$ResponseMetadata?.statusCode;
+          const status = (
+            error as { $ResponseMetadata?: { statusCode?: number } }
+          )?.$ResponseMetadata?.statusCode;
           // 404 means the asset is already gone — treat as success so Payload
           // is never blocked from deleting the document.
           if (status !== 404) throw error;
@@ -111,7 +130,11 @@ export const imagekitStorage =
       },
 
       generateURL: ({ filename, prefix: docPrefix }) =>
-        `${urlEndpoint.replace(/\/+$/, '')}/${joinPath(folder, docPrefix ?? prefix, filename)}`,
+        `${urlEndpoint.replace(/\/+$/, '')}/${joinPath(
+          folder,
+          docPrefix ?? prefix,
+          toImageKitName(filename)
+        )}`,
 
       // Payload proxies file reads through its own route so that collection
       // access control is enforced — this is what keeps the `resumes`
@@ -120,7 +143,7 @@ export const imagekitStorage =
         const url = `${urlEndpoint.replace(/\/+$/, '')}/${joinPath(
           folder,
           params.prefix ?? prefix,
-          params.filename
+          toImageKitName(params.filename)
         )}`;
 
         const upstream = await fetch(url);
@@ -132,7 +155,8 @@ export const imagekitStorage =
           status: 200,
           headers: {
             'Content-Type':
-              upstream.headers.get('content-type') ?? 'application/octet-stream',
+              upstream.headers.get('content-type') ??
+              'application/octet-stream',
             'Content-Length': upstream.headers.get('content-length') ?? '',
             'Cache-Control': req.user
               ? 'private, no-store'
