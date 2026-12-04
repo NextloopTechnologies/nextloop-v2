@@ -126,10 +126,14 @@ const readBody = async (
  * Payload sanitises filenames itself, but this value also reaches the storage
  * adapter's path builder, and `../` in a filename is not something to pass on
  * and hope about.
+ *
+ * Spaces become underscores because ImageKit stores them that way. Left in,
+ * `John Doe.pdf` and `John_Doe.pdf` look distinct to Payload's duplicate check
+ * but are one file in ImageKit, so one candidate's CV would replace another's.
  */
 const safeFilename = (raw: string): string => {
   const base = raw.split(/[/\\]/).pop() ?? 'cv';
-  const cleaned = base.replace(/[^\w.\- ]+/g, '_').replace(/^\.+/, '');
+  const cleaned = base.replace(/[^\w.-]/g, '_').replace(/^\.+/, '');
   return (cleaned || 'cv').slice(0, 120);
 };
 
