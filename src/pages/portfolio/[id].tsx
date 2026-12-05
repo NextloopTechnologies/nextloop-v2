@@ -15,6 +15,7 @@ import {
   ResultValue,
 } from '../../components/PortfolioPage/ProjectMeta';
 import ProjectVisual from '../../components/PortfolioPage/ProjectVisual';
+import StickyBookCall from '../../components/PortfolioPage/StickyBookCall';
 import Todo from '../../components/PortfolioPage/Todo';
 import Seo from '../../components/Seo';
 import { getPortfolioByRef, listPortfolio } from '../../lib/content';
@@ -86,7 +87,10 @@ const PortfolioID: React.FC<Props> = ({ data, next }) => {
       <main className='selection:bg-orange-500 selection:text-black'>
         <CaseTransitionStyles />
         {/* Hero */}
-        <section className='bg-black pb-16 pt-28 text-white md:pb-24 md:pt-40'>
+        <section
+          data-sticky-cta-hide=''
+          className='bg-black pb-16 pt-28 text-white md:pb-24 md:pt-40'
+        >
           <div className='mx-auto grid max-w-7xl items-center gap-12 px-5 md:px-8 lg:grid-cols-12 lg:gap-14'>
             <div className='flex flex-col items-start gap-6 lg:col-span-7'>
               <nav aria-label='Breadcrumb'>
@@ -129,7 +133,7 @@ const PortfolioID: React.FC<Props> = ({ data, next }) => {
               )}
               <ClientLine project={data} tone='dark' />
               <div className='pt-2'>
-                <BookCallButton size='lg' />
+                <BookCallButton size='lg' location='case-hero' />
               </div>
             </div>
             <div className='lg:col-span-5'>
@@ -223,7 +227,11 @@ const PortfolioID: React.FC<Props> = ({ data, next }) => {
             </div>
 
             <aside aria-labelledby='glance-heading' className='lg:col-span-4'>
-              <div className='rounded-2xl bg-white p-6 shadow-lg ring-1 ring-gray-200 md:p-7 lg:sticky lg:top-28'>
+              {/* Carries its own Book a call, so the floating one stays out of its way. */}
+              <div
+                data-sticky-cta-hide=''
+                className='rounded-2xl bg-white p-6 shadow-lg ring-1 ring-gray-200 md:p-7 lg:sticky lg:top-28'
+              >
                 <h2
                   id='glance-heading'
                   className='mb-5 text-lg font-semibold text-gray-900'
@@ -264,7 +272,7 @@ const PortfolioID: React.FC<Props> = ({ data, next }) => {
                   />
                 </dl>
                 <div className='mt-6 border-t border-gray-200 pt-6'>
-                  <BookCallButton className='w-full' />
+                  <BookCallButton className='w-full' location='case-glance' />
                 </div>
               </div>
             </aside>
@@ -273,6 +281,7 @@ const PortfolioID: React.FC<Props> = ({ data, next }) => {
 
         {/* Closing CTA and next case study. Mist, because the footer is black. */}
         <section
+          data-sticky-cta-hide=''
           aria-labelledby='closing-heading'
           className='bg-[#f0f0f0] py-20 md:py-28'
         >
@@ -291,7 +300,11 @@ const PortfolioID: React.FC<Props> = ({ data, next }) => {
                   tell you how we’d staff it and what we’d build first.
                 </p>
               </div>
-              <BookCallButton size='lg' className='shrink-0' />
+              <BookCallButton
+                size='lg'
+                className='shrink-0'
+                location='case-closing'
+              />
             </div>
             <div className='flex w-full flex-col gap-4 border-t border-gray-300 pt-8 sm:flex-row sm:items-center sm:justify-between'>
               <Link href='/portfolio/' className={linkClass}>
@@ -313,6 +326,7 @@ const PortfolioID: React.FC<Props> = ({ data, next }) => {
           </div>
         </section>
       </main>
+      <StickyBookCall prompt='Building something similar?' />
     </Layout>
   );
 };

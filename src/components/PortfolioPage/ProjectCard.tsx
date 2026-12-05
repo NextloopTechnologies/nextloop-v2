@@ -68,7 +68,7 @@ const ProjectCard: React.FC<{ project: IPortfolio }> = ({ project }) => {
               </dl>
             )}
             <div className='flex flex-wrap items-center gap-x-6 gap-y-3'>
-              <BookCallButton />
+              <BookCallButton location='card' />
               <Link
                 href={portfolioPath(project)}
                 onClick={onCaseClick}

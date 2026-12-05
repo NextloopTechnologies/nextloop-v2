@@ -35,3 +35,26 @@ export const RevealItem: React.FC<{
     </li>
   );
 };
+
+/** The same entrance for a block that is not itself a list item. */
+export const RevealBlock: React.FC<{
+  delay?: number;
+  className?: string;
+  children: React.ReactNode;
+}> = ({ delay = 0, className = '', children }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const state = useReveal(ref, 0.15);
+  return (
+    <div
+      ref={ref}
+      className={`${revealClasses(state)} ${className}`}
+      style={
+        state === 'shown' && delay
+          ? { transitionDelay: `${delay}ms` }
+          : undefined
+      }
+    >
+      {children}
+    </div>
+  );
+};

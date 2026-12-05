@@ -118,7 +118,7 @@ const FeaturedCaseStudy: React.FC<{ project: IPortfolio; index: number }> = ({
             <p className='text-lg font-semibold leading-snug text-gray-900'>
               Facing a similar build?
             </p>
-            <BookCallButton />
+            <BookCallButton location='featured' />
             <Link
               href={portfolioPath(project)}
               onClick={onCaseClick}

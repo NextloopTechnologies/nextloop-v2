@@ -14,12 +14,13 @@ import { CaseTransitionStyles } from '../../components/PortfolioPage/caseTransit
 import FeaturedCaseStudy from '../../components/PortfolioPage/FeaturedCaseStudy';
 import HeroStack from '../../components/PortfolioPage/HeroStack';
 import ProcessSteps from '../../components/PortfolioPage/ProcessSteps';
-import ProjectCard from '../../components/PortfolioPage/ProjectCard';
-import { RevealItem } from '../../components/PortfolioPage/Reveal';
+import ProjectGrid from '../../components/PortfolioPage/ProjectGrid';
+import ResultsStrip from '../../components/PortfolioPage/ResultsStrip';
+import StickyBookCall from '../../components/PortfolioPage/StickyBookCall';
 import Seo from '../../components/Seo';
 import { listPortfolio } from '../../lib/content';
-import { portfolioPath } from '../../lib/content/portfolio';
-import { IPortfolio } from '../../types';
+import { isPortfolioService, portfolioPath } from '../../lib/content/portfolio';
+import { IPortfolio, PortfolioService } from '../../types';
 import { getBaseUrl } from '../../utils/getBaseUrl';
 import {
   breadcrumbSchema,
@@ -93,13 +94,13 @@ const BandHeading: React.FC<{
   </h2>
 );
 
-const Portfolio: React.FC<{ data?: IPortfolio[]; error?: string }> = ({
-  data,
-  error,
-}) => {
+const Portfolio: React.FC<{
+  data?: IPortfolio[];
+  error?: string;
+  initialService?: PortfolioService | null;
+}> = ({ data, error, initialService = null }) => {
   const projects = data ?? [];
   const featured = projects.filter((p) => p.featured);
-  const rest = projects.filter((p) => !p.featured);
   const base = getBaseUrl();
 
   return (
@@ -134,7 +135,10 @@ const Portfolio: React.FC<{ data?: IPortfolio[]; error?: string }> = ({
       <main className='selection:bg-orange-500 selection:text-black'>
         <CaseTransitionStyles />
         {/* Hero */}
-        <section className='flex items-center bg-black pb-20 pt-28 text-white md:pb-28 md:pt-40 lg:min-h-[92vh]'>
+        <section
+          data-sticky-cta-hide=''
+          className='flex items-center bg-black pb-20 pt-28 text-white md:pb-28 md:pt-40 lg:min-h-[92vh]'
+        >
           <div className='mx-auto grid w-full max-w-7xl items-center gap-14 px-5 md:px-8 lg:grid-cols-12 lg:gap-12'>
             <div className='flex flex-col items-start gap-8 lg:col-span-7'>
               <h1 className='text-balance text-[2.5rem] font-bold leading-[1.04] tracking-[-0.03em] sm:text-6xl xl:text-7xl'>
@@ -149,7 +153,7 @@ const Portfolio: React.FC<{ data?: IPortfolio[]; error?: string }> = ({
                 the stack and the result.
               </p>
               <div className='flex flex-wrap items-center gap-x-8 gap-y-4'>
-                <BookCallButton size='lg' />
+                <BookCallButton size='lg' location='hero' />
                 <a
                   href='#featured-heading'
                   className='font-semibold text-white underline decoration-white/40 decoration-2 underline-offset-[6px] hover:decoration-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500'
@@ -178,7 +182,7 @@ const Portfolio: React.FC<{ data?: IPortfolio[]; error?: string }> = ({
                 Book a call and one of our engineers will walk you through
                 recent projects like yours.
               </p>
-              <BookCallButton />
+              <BookCallButton location='error' />
             </div>
           </section>
         ) : (
@@ -209,34 +213,29 @@ const Portfolio: React.FC<{ data?: IPortfolio[]; error?: string }> = ({
               </section>
             )}
 
-            {/* Full grid */}
-            {rest.length > 0 && (
-              <section
-                aria-labelledby='more-heading'
-                className='bg-[#f0f0f0] py-20 md:py-28'
-              >
-                <div className='mx-auto max-w-7xl px-5 md:px-8'>
-                  <div className='mb-12 flex flex-col gap-5 md:mb-16 lg:flex-row lg:items-end lg:justify-between lg:gap-16'>
-                    <BandHeading
-                      id='more-heading'
-                      lead='More'
-                      accent='projects'
-                    />
-                    <p className='max-w-[44ch] text-lg leading-relaxed text-gray-700'>
-                      Earlier builds in financial education, connected devices,
-                      consumer apps and event operations.
-                    </p>
-                  </div>
-                  <ul className='grid gap-6 md:grid-cols-2 lg:gap-8'>
-                    {rest.map((p, i) => (
-                      <RevealItem key={p.id} delay={(i % 2) * 110}>
-                        <ProjectCard project={p} />
-                      </RevealItem>
-                    ))}
-                  </ul>
+            {/* Filter + full grid: every project, featured ones included,
+                so each service filter has something to show. */}
+            <section
+              id='all-projects'
+              aria-labelledby='all-heading'
+              className='scroll-mt-24 bg-[#f0f0f0] py-20 md:py-28'
+            >
+              <div className='mx-auto max-w-7xl px-5 md:px-8'>
+                <div className='mb-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-16'>
+                  <BandHeading id='all-heading' lead='All' accent='projects' />
+                  <p className='max-w-[44ch] text-lg leading-relaxed text-gray-700'>
+                    Filter by the service we delivered: custom software, AI
+                    enablement or engineering staffing.
+                  </p>
                 </div>
-              </section>
-            )}
+                <ProjectGrid
+                  projects={projects}
+                  initialService={initialService}
+                />
+              </div>
+            </section>
+
+            <ResultsStrip projects={projects} />
           </>
         )}
 
@@ -274,7 +273,7 @@ const Portfolio: React.FC<{ data?: IPortfolio[]; error?: string }> = ({
                 need senior engineering capacity on a fixed schedule.
               </p>
               <div className='flex flex-wrap items-center gap-x-6 gap-y-3 pt-2'>
-                <BookCallButton />
+                <BookCallButton location='founders' />
                 <Link
                   href='/services/it-staff-augmentation/'
                   className='font-semibold text-orange-700 underline decoration-2 underline-offset-4 hover:text-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500'
@@ -307,6 +306,7 @@ const Portfolio: React.FC<{ data?: IPortfolio[]; error?: string }> = ({
 
         {/* Closing CTA. The site footer below is black, so this band is Mist. */}
         <section
+          data-sticky-cta-hide=''
           aria-labelledby='closing-heading'
           className='bg-[#f0f0f0] py-24 md:py-32'
         >
@@ -320,19 +320,25 @@ const Portfolio: React.FC<{ data?: IPortfolio[]; error?: string }> = ({
               Tell us what you’re building and when it needs to ship. We’ll tell
               you how we’d staff it and what we’d build first.
             </p>
-            <BookCallButton size='lg' />
+            <BookCallButton size='lg' location='closing' />
           </div>
         </section>
       </main>
+      <StickyBookCall />
     </Layout>
   );
 };
 
 export default Portfolio;
 
-export const getServerSideProps: GetServerSideProps = async () => {
+export const getServerSideProps: GetServerSideProps = async ({ query }) => {
+  // ?service= preselects the filter, so a filtered view can be shared or
+  // linked from a campaign. Anything unrecognised falls back to all projects.
+  const initialService = isPortfolioService(query.service)
+    ? query.service
+    : null;
   try {
-    return { props: { data: await listPortfolio() } };
+    return { props: { data: await listPortfolio(), initialService } };
   } catch {
     // The raw error used to be printed on the page.
     return { props: { error: 'unavailable' } };
