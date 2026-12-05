@@ -1,4 +1,5 @@
 import type { ContentReader } from './index';
+import { portfolioFields, sortPortfolio } from './portfolio';
 import type { BlogType, DBOffer, IPortfolio, Job } from '../../types';
 import supabaseClient from '../../utils/client';
 
@@ -15,9 +16,41 @@ import supabaseClient from '../../utils/client';
 /** PostgREST's "no rows returned from .single()". A miss, not a failure. */
 const NO_ROWS = 'PGRST116';
 
+/** Postgres "column does not exist". */
+const UNDEFINED_COLUMN = '42703';
+
 const fail = (context: string, message: string): never => {
   throw new Error(`${context}: ${message}`);
 };
+
+/** public.portfolio is snake_case; the page types are camelCase. */
+const toPortfolio = (
+  row: Record<string, unknown>,
+  withBody: boolean
+): IPortfolio => ({
+  id: Number(row.id),
+  title: (row.title as string) ?? null,
+  descp: withBody ? (row.descp as string) ?? null : null,
+  image: (row.image as IPortfolio['image']) ?? null,
+  active: row.active !== false,
+  ...portfolioFields({
+    slug: row.slug,
+    industry: row.industry,
+    services: row.services,
+    clientDescriptor: row.client_descriptor,
+    clientSize: row.client_size,
+    summary: row.summary,
+    problem: row.problem,
+    built: row.built,
+    stack: row.stack,
+    results: row.results,
+    engagement: row.engagement,
+    timeline: row.timeline,
+    team: row.team,
+    featured: row.featured,
+    sortOrder: row.sort_order,
+  }),
+});
 
 export const supabaseReader: ContentReader = {
   async listBlogs() {
@@ -81,31 +114,42 @@ export const supabaseReader: ContentReader = {
     return job;
   },
 
+  /**
+   * `select('*')` rather than a column list: the case-study columns only exist
+   * once scripts/supabase/2026-12-05-portfolio-case-study-fields.sql has run,
+   * and naming them before then would fail the whole query. With `*` a deploy
+   * that lands first still renders the portfolio, just without the new fields.
+   */
   async listPortfolio() {
     const { data, error } = await supabaseClient
       .from('portfolio')
-      .select('id, title, image')
+      .select('*')
       .order('id', { ascending: false });
 
     if (error) fail('listPortfolio', error.message);
-    return (data ?? []) as IPortfolio[];
+    return sortPortfolio(
+      ((data ?? []) as Record<string, unknown>[]).map((row) =>
+        toPortfolio(row, false)
+      )
+    );
   },
 
   async getPortfolioByRef(ref) {
-    if (!/^\d+$/.test(ref)) return null;
-
-    const { data, error } = await supabaseClient
-      .from('portfolio')
-      .select('id, title, descp, image')
-      .filter('id', 'eq', ref)
-      .single();
+    const numeric = /^\d+$/.test(ref);
+    const query = supabaseClient.from('portfolio').select('*');
+    const { data, error } = await (numeric
+      ? query.filter('id', 'eq', ref)
+      : query.filter('slug', 'eq', ref)
+    ).limit(1);
 
     if (error) {
-      const { message } = error;
-      if (error.code === NO_ROWS || !data) return null;
-      fail('getPortfolioByRef', message);
+      // 42703: no `slug` column yet (migration not run), so no slug can match.
+      if (error.code === NO_ROWS || error.code === UNDEFINED_COLUMN)
+        return null;
+      fail('getPortfolioByRef', error.message);
     }
-    return (data as IPortfolio) ?? null;
+    const row = (data ?? [])[0] as Record<string, unknown> | undefined;
+    return row ? toPortfolio(row, true) : null;
   },
 
   async listOffers() {

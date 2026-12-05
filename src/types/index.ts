@@ -169,12 +169,52 @@ export interface IFileUpload {
   status?: string;
 }
 
+/** Service filter values; kept in step with PORTFOLIO_SERVICE_OPTIONS in src/collections/Portfolio.ts. */
+export const PORTFOLIO_SERVICES = {
+  'custom-software': 'Custom Software',
+  staffing: 'Staffing',
+  'ai-enablement': 'AI Enablement',
+} as const;
+
+export type PortfolioService = keyof typeof PORTFOLIO_SERVICES;
+
+export interface IPortfolioItem {
+  title: string;
+  body: string;
+}
+
+export interface IPortfolioResult {
+  /** e.g. "40%". "TODO" marks a number still to be supplied. */
+  value: string;
+  label: string;
+}
+
+/**
+ * The case-study fields are optional because Supabase only has them once
+ * scripts/supabase/2026-12-05-portfolio-case-study-fields.sql has run; the
+ * readers fill absent ones with null/[] so pages never see `undefined`.
+ */
 export interface IPortfolio {
   id: number;
   title: string | null;
+  slug?: string | null;
   descp?: string | null;
   image?: IFileUpload[] | null;
   active?: boolean;
+  industry?: string | null;
+  services?: PortfolioService[];
+  clientDescriptor?: string | null;
+  clientSize?: string | null;
+  summary?: string | null;
+  problem?: string | null;
+  built?: IPortfolioItem[];
+  stack?: string[];
+  results?: IPortfolioResult[];
+  engagement?: string | null;
+  timeline?: string | null;
+  team?: string | null;
+  featured?: boolean;
+  sortOrder?: number | null;
 }
 
 // ---------------------------------------------------------------------------

@@ -387,18 +387,74 @@ export interface Category {
   createdAt: string;
 }
 /**
+ * Client names are confidential: never enter a client name, product name, logo, domain, founder or city that identifies the client.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "portfolio".
  */
 export interface Portfolio {
   id: number;
+  /**
+   * Describe what was built, not who it was for, e.g. "Event operations platform".
+   */
   title: string;
   /**
    * Auto-filled from title if left blank. Changing it after publish breaks existing links and any inbound SEO.
    */
   slug: string;
   /**
-   * The full case study. The live site used to render this inside an <h1>, making each entry one enormous heading; that is fixed, so headings you set here now mean what they say.
+   * e.g. "Legal technology".
+   */
+  industry?: string | null;
+  /**
+   * Drives the service filter on /portfolio/.
+   */
+  services?: ('custom-software' | 'staffing' | 'ai-enablement')[] | null;
+  /**
+   * Industry and region only, e.g. "An Indian legal-AI company".
+   */
+  clientDescriptor?: string | null;
+  /**
+   * e.g. "Seed-stage startup" or "200-person company". Leave "TODO" if unknown.
+   */
+  clientSize?: string | null;
+  /**
+   * One or two sentences shown on the project card.
+   */
+  summary?: string | null;
+  /**
+   * The business problem, in plain language.
+   */
+  problem?: string | null;
+  built?:
+    | {
+        title: string;
+        body: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * One technology per entry.
+   */
+  stack?: string[] | null;
+  /**
+   * Only numbers from the delivery record. If a number is missing, set the value to "TODO" and describe what is needed.
+   */
+  results?:
+    | {
+        /**
+         * e.g. "40%" or "22 weeks".
+         */
+        value: string;
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  engagement?: string | null;
+  timeline?: string | null;
+  team?: string | null;
+  /**
+   * Technical approach and challenges, shown on the case study page. Client names are confidential: never enter a client name, product name, logo, domain, founder or city that identifies the client.
    */
   descp?: {
     root: {
@@ -416,6 +472,14 @@ export interface Portfolio {
     [k: string]: unknown;
   } | null;
   images?: (number | Media)[] | null;
+  /**
+   * Featured projects lead the portfolio page.
+   */
+  featured?: boolean | null;
+  /**
+   * Lower numbers show first. Blank sorts after numbered entries.
+   */
+  sortOrder?: number | null;
   /**
    * Unchecked hides it from the public site.
    */
@@ -905,8 +969,34 @@ export interface CategoriesSelect<T extends boolean = true> {
 export interface PortfolioSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
+  industry?: T;
+  services?: T;
+  clientDescriptor?: T;
+  clientSize?: T;
+  summary?: T;
+  problem?: T;
+  built?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        id?: T;
+      };
+  stack?: T;
+  results?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        id?: T;
+      };
+  engagement?: T;
+  timeline?: T;
+  team?: T;
   descp?: T;
   images?: T;
+  featured?: T;
+  sortOrder?: T;
   active?: T;
   metaTitle?: T;
   metaDescription?: T;

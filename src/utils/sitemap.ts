@@ -246,9 +246,13 @@ export const jobEntries = async (): Promise<SitemapEntry[]> =>
 
 export const portfolioEntries = async (): Promise<SitemapEntry[]> =>
   (await safely(listPortfolio))
-    .filter((row) => isUsableSegment(row.id))
+    // The slug URL once there is one: numeric URLs 301 to it, and a sitemap
+    // must list the destination, not the redirect.
+    .filter((row) => isUsableSegment(row.slug ?? row.id))
     .map((row) => ({
-      path: `/portfolio/${row.id}/`,
+      path: `/portfolio/${
+        row.slug && isUsableSegment(row.slug) ? row.slug : row.id
+      }/`,
       lastmod: undefined,
       changefreq: 'monthly' as const,
       priority: 0.6,
