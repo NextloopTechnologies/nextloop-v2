@@ -63,7 +63,7 @@ export const ENTRIES: Entry[] = [
     industry: 'Education technology',
     services: ['custom-software', 'ai-enablement'],
     clientDescriptor: 'An Indian education-software company',
-    clientSize: 'TODO: company size',
+    clientSize: 'Startup, under 50 people',
     summary:
       'A multi-tenant SaaS platform that replaces paper records and legacy ERP systems in schools and colleges, with an in-house language model that lets staff and parents work in Indian languages.',
     problem:
@@ -136,7 +136,7 @@ export const ENTRIES: Entry[] = [
     industry: 'Legal technology',
     services: ['ai-enablement', 'staffing'],
     clientDescriptor: 'An Indian legal-AI company',
-    clientSize: 'TODO: company size',
+    clientSize: 'Startup, under 50 people',
     summary:
       'Retrieval pipelines over about 20 million legal documents for an AI legal assistant, plus a system that extracts case metadata from scanned court filings in minutes.',
     problem:
@@ -168,7 +168,7 @@ export const ENTRIES: Entry[] = [
     ],
     engagement: 'AI application engineering',
     timeline: 'Four months, fixed, delivered on the committed date',
-    team: null,
+    team: 'Eight people: two frontend developers, two backend developers, an AI engineer, a designer, a QA specialist and a business analyst who also managed the project',
     featured: true,
     sortOrder: 2,
     approach: [
@@ -202,7 +202,7 @@ export const ENTRIES: Entry[] = [
     industry: 'Financial education',
     services: ['custom-software'],
     clientDescriptor: 'An Indian stock-market education academy',
-    clientSize: 'TODO: company size',
+    clientSize: 'Startup, under 50 people',
     summary:
       'A fast, SEO-focused website that takes prospective students from first visit to enrollment, with course offers, a support chatbot and a guided trading-account opening flow.',
     problem:
@@ -226,9 +226,12 @@ export const ENTRIES: Entry[] = [
       },
     ],
     stack: ['Astro'],
-    results: [{ value: 'TODO', label: 'Measurable result needed, e.g. enrollments, leads or page speed' }],
+    results: [
+      { value: '60%', label: 'Higher retention' },
+      { value: '4x', label: 'More leads' },
+    ],
     engagement: 'End-to-end product development',
-    timeline: null,
+    timeline: '2 months',
     team: 'Six people: two frontend developers, a backend developer, a UI/UX designer, a QA specialist and a project manager',
     featured: false,
     sortOrder: 3,
@@ -251,7 +254,7 @@ export const ENTRIES: Entry[] = [
     industry: 'Food and beverage',
     services: ['custom-software'],
     clientDescriptor: 'A brewing-software company',
-    clientSize: 'TODO: company size',
+    clientSize: 'Mid-size company, 50–500 people',
     summary:
       'Android and iOS apps that guide home and professional brewers from recipe to fermentation, with inventory and cost tracking and readings from connected brewing devices.',
     problem:
@@ -275,7 +278,7 @@ export const ENTRIES: Entry[] = [
       },
     ],
     stack: ['TypeScript', 'React Native', 'Tailwind CSS', 'Node.js', 'MongoDB', 'RabbitMQ', 'AWS', 'GitHub Actions'],
-    results: [{ value: 'TODO', label: 'Measurable result needed, e.g. active users, app rating or batches tracked' }],
+    results: [{ value: '30–40%', label: 'Increase in sales once brewing was app-controlled from anywhere' }],
     engagement: 'End-to-end product development',
     timeline: '6 months',
     team: 'Six people: two frontend developers, a backend developer, a project architect, a QA specialist and a project manager',
@@ -298,7 +301,7 @@ export const ENTRIES: Entry[] = [
     industry: 'Consumer internet',
     services: ['custom-software'],
     clientDescriptor: 'A consumer-internet company',
-    clientSize: 'TODO: company size',
+    clientSize: 'Mid-size company, 50–500 people',
     summary:
       'One web app that brings together shopping, food delivery, news, video, music, podcasts and social groups, with live video streaming and several revenue streams built in.',
     problem:
@@ -322,7 +325,7 @@ export const ENTRIES: Entry[] = [
       },
     ],
     stack: ['TypeScript', 'React', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB', 'WhatsApp Cloud API', 'AWS', 'Solidity'],
-    results: [{ value: 'TODO', label: 'Measurable result needed, e.g. users, engagement or revenue' }],
+    results: [],
     engagement: 'End-to-end product development',
     timeline: '8 months',
     team: 'Eight-person team, including a solutions architect',
@@ -345,7 +348,7 @@ export const ENTRIES: Entry[] = [
     industry: 'Events',
     services: ['custom-software'],
     clientDescriptor: 'An event-management company',
-    clientSize: 'TODO: company size',
+    clientSize: 'Startup, under 50 people',
     summary:
       'A public website with online booking and payments, plus dashboards that let coordinators run every event detail and give clients a live view of their event.',
     problem:
@@ -367,11 +370,15 @@ export const ENTRIES: Entry[] = [
         title: 'WhatsApp notifications',
         body: 'Event updates pushed to clients and guests through the WhatsApp Cloud API.',
       },
+      {
+        title: 'AI-assisted planning',
+        body: 'Automated event processes, with AI that helps customers plan, design and execute their event.',
+      },
     ],
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB', 'WhatsApp Cloud API', 'AWS'],
-    results: [{ value: 'TODO', label: 'Measurable result needed, e.g. events managed, bookings online or time saved' }],
+    results: [],
     engagement: 'End-to-end product development',
-    timeline: null,
+    timeline: '4 months',
     team: 'Seven people: project manager, architect, UI/UX designer, two frontend developers, a backend developer and a QA specialist',
     featured: false,
     sortOrder: 6,

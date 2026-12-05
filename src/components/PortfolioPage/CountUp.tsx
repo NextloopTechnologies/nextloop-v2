@@ -10,6 +10,9 @@ const parse = (value: string) => {
   const [, prefix = '', raw = '', suffix = ''] = m;
   const number = Number(raw.replace(/,/g, ''));
   if (!Number.isFinite(number) || number === 0) return null;
+  // A range such as "30–40%" would count only its first number, so it is
+  // shown as is.
+  if (/\d/.test(suffix)) return null;
   return {
     prefix,
     suffix,

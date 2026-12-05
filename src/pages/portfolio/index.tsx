@@ -144,7 +144,7 @@ const Portfolio: React.FC<{
           <div className='mx-auto grid w-full max-w-7xl items-center gap-14 px-5 md:px-8 lg:grid-cols-12 lg:gap-12'>
             <div className='flex flex-col items-start gap-8 lg:col-span-7'>
               <h1 className='text-balance text-[2.5rem] font-bold leading-[1.04] tracking-[-0.03em] sm:text-6xl xl:text-7xl'>
-                AI products and custom software,{' '}
+                AI products, custom software and engineering teams,{' '}
                 <span className='text-orange-500'>
                   shipped on committed dates
                 </span>
