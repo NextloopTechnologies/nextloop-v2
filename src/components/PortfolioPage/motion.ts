@@ -1,5 +1,4 @@
-import { useReducedMotion } from 'framer-motion';
-import { RefObject, useEffect, useState } from 'react';
+import { RefObject, useEffect, useState, useSyncExternalStore } from 'react';
 
 /**
  * Motion rules for the portfolio pages.
@@ -31,31 +30,36 @@ const capableDevice = () => {
   return true;
 };
 
-/** True when movement is allowed at all. */
-export const useMotionAllowed = (): boolean => {
-  const reduced = useReducedMotion();
-  const [allowed, setAllowed] = useState(false);
-  useEffect(() => setAllowed(!reduced), [reduced]);
-  return allowed;
+/*
+ * One shared store for both tiers. Every animated component on the page reads
+ * from it, so there is one pair of media-query listeners in total instead of
+ * one per component, and a component re-renders after hydration only if its
+ * tier actually differs from the server's answer (false). On a phone the 3D
+ * tier stays false, so the frames and cards never re-render for it at all.
+ */
+const REDUCED_QUERY = '(prefers-reduced-motion: reduce)';
+
+const subscribe = (onChange: () => void) => {
+  const queries = [REDUCED_QUERY, RICH_QUERY].map((q) => window.matchMedia(q));
+  queries.forEach((mq) => mq.addEventListener('change', onChange));
+  return () =>
+    queries.forEach((mq) => mq.removeEventListener('change', onChange));
 };
 
+const motionAllowedNow = () => !window.matchMedia(REDUCED_QUERY).matches;
+const richMotionNow = () =>
+  motionAllowedNow() &&
+  window.matchMedia(RICH_QUERY).matches &&
+  capableDevice();
+const serverValue = () => false;
+
+/** True when movement is allowed at all. */
+export const useMotionAllowed = (): boolean =>
+  useSyncExternalStore(subscribe, motionAllowedNow, serverValue);
+
 /** True when the 3D tier may run. Re-evaluates on resize and input change. */
-export const useRichMotion = (): boolean => {
-  const allowed = useMotionAllowed();
-  const [rich, setRich] = useState(false);
-  useEffect(() => {
-    if (!allowed) {
-      setRich(false);
-      return;
-    }
-    const mq = window.matchMedia(RICH_QUERY);
-    const update = () => setRich(mq.matches && capableDevice());
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, [allowed]);
-  return rich;
-};
+export const useRichMotion = (): boolean =>
+  useSyncExternalStore(subscribe, richMotionNow, serverValue);
 
 export type RevealState = 'idle' | 'hidden' | 'shown';
 

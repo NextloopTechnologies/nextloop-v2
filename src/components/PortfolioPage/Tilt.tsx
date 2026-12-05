@@ -10,9 +10,10 @@ const SPRING = { stiffness: 220, damping: 22, mass: 0.6 };
  *
  * The outer element takes the pointer and never moves, so the hit area stays
  * put under the cursor; the inner surface carries the motion. Without the
- * rich motion tier this is two plain divs and the card is flat.
+ * rich motion tier this is two plain divs and the card is flat, and no
+ * springs are created.
  */
-const Tilt: React.FC<{
+type TiltProps = {
   /** Maximum rotation in degrees at the surface's edge. */
   max?: number;
   /** Lift in px while hovered. */
@@ -20,8 +21,14 @@ const Tilt: React.FC<{
   className?: string;
   innerClassName?: string;
   children: React.ReactNode;
-}> = ({ max = 5, lift = 4, className = '', innerClassName = '', children }) => {
-  const rich = useRichMotion();
+};
+
+/** The moving version, mounted only on the rich tier. */
+const RichTilt: React.FC<
+  Required<Omit<TiltProps, 'children'>> & {
+    children: React.ReactNode;
+  }
+> = ({ max, lift, className, innerClassName, children }) => {
   const rx = useMotionValue(0);
   const ry = useMotionValue(0);
   const y = useMotionValue(0);
@@ -48,14 +55,6 @@ const Tilt: React.FC<{
     y.set(0);
   }, [rx, ry, y]);
 
-  if (!rich) {
-    return (
-      <div className={`group ${className}`}>
-        <div className={innerClassName}>{children}</div>
-      </div>
-    );
-  }
-
   return (
     <div
       className={`group ${className}`}
@@ -74,6 +73,33 @@ const Tilt: React.FC<{
       >
         {children}
       </motion.div>
+    </div>
+  );
+};
+
+const Tilt: React.FC<TiltProps> = ({
+  max = 5,
+  lift = 4,
+  className = '',
+  innerClassName = '',
+  children,
+}) => {
+  const rich = useRichMotion();
+  if (rich) {
+    return (
+      <RichTilt
+        max={max}
+        lift={lift}
+        className={className}
+        innerClassName={innerClassName}
+      >
+        {children}
+      </RichTilt>
+    );
+  }
+  return (
+    <div className={`group ${className}`}>
+      <div className={innerClassName}>{children}</div>
     </div>
   );
 };

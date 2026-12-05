@@ -338,7 +338,10 @@ export const getServerSideProps: GetServerSideProps = async ({ query }) => {
     ? query.service
     : null;
   try {
-    return { props: { data: await listPortfolio(), initialService } };
+    // The full case-study body is only read on the detail page; leaving it
+    // out keeps it from being serialized into every visit to this page.
+    const data = (await listPortfolio()).map(({ descp: _descp, ...p }) => p);
+    return { props: { data, initialService } };
   } catch {
     // The raw error used to be printed on the page.
     return { props: { error: 'unavailable' } };

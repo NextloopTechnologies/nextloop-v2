@@ -20,12 +20,24 @@ const SWING = { y: 7, x: 5 };
  * The hero's focal moment: the featured case studies as a stack of tiles in
  * perspective. After load the stack settles from flat into depth, swings
  * gently toward the pointer, and leans back as the page scrolls toward the
- * work. On touch, small screens, low-power devices and reduced motion every
- * value stays at zero and the tiles render flat, exactly as served.
+ * work. On touch, small screens, low-power devices and reduced motion the
+ * tiles render flat, exactly as served, and none of the motion is set up.
  */
 const HeroStack: React.FC<{ projects: IPortfolio[] }> = ({ projects }) => {
   const rich = useRichMotion();
+  const tiles = projects.slice(0, 2);
+  if (rich) return <RichStack projects={tiles} />;
+  return (
+    <div className='flex flex-col gap-5'>
+      {tiles.map((p, i) => (
+        <HeroCasePreview key={p.id} project={p} offset={i % 2 === 1} />
+      ))}
+    </div>
+  );
+};
 
+/** The moving stack, mounted only on the rich tier. */
+const RichStack: React.FC<{ projects: IPortfolio[] }> = ({ projects }) => {
   const settle = useMotionValue(0);
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
@@ -55,12 +67,6 @@ const HeroStack: React.FC<{ projects: IPortfolio[] }> = ({ projects }) => {
   );
 
   useEffect(() => {
-    if (!rich) {
-      settle.set(0);
-      pointerX.set(0);
-      pointerY.set(0);
-      return;
-    }
     settle.set(1);
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
@@ -69,7 +75,7 @@ const HeroStack: React.FC<{ projects: IPortfolio[] }> = ({ projects }) => {
     };
     window.addEventListener('pointermove', onMove, { passive: true });
     return () => window.removeEventListener('pointermove', onMove);
-  }, [rich, settle, pointerX, pointerY]);
+  }, [settle, pointerX, pointerY]);
 
   return (
     <div style={{ perspective: 1400 }}>
@@ -77,7 +83,7 @@ const HeroStack: React.FC<{ projects: IPortfolio[] }> = ({ projects }) => {
         className='flex flex-col gap-5'
         style={{ rotateX, rotateY, y: lift, transformStyle: 'preserve-3d' }}
       >
-        {projects.slice(0, 2).map((p, i) => (
+        {projects.map((p, i) => (
           <motion.div
             key={p.id}
             style={{ z: i === 0 ? frontZ : 0, transformStyle: 'preserve-3d' }}

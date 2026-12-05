@@ -293,6 +293,10 @@ export const caseStudySchema = (c: {
   description?: string;
   url: string;
   image?: string;
+  /** The client's industry, never the client. */
+  industry?: string;
+  /** Technologies used, as plain names. */
+  stack?: string[];
 }) => ({
   '@context': 'https://schema.org',
   '@type': 'CreativeWork',
@@ -300,6 +304,8 @@ export const caseStudySchema = (c: {
   ...(c.description ? { description: c.description } : {}),
   url: c.url,
   ...(c.image ? { image: c.image } : {}),
+  ...(c.industry ? { about: c.industry } : {}),
+  ...(c.stack?.length ? { keywords: c.stack.join(', ') } : {}),
   creator: {
     '@type': 'Organization',
     name: 'Nextloop Technologies',

@@ -75,6 +75,8 @@ const PortfolioID: React.FC<Props> = ({ data, next }) => {
             description: data.summary ?? toPlainText(data.descp, 300),
             url: `${getBaseUrl()}${path}`,
             image,
+            industry: data.industry ?? undefined,
+            stack: data.stack,
           }),
           breadcrumbSchema([
             { name: 'Home', path: '/' },
