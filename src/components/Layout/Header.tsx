@@ -69,8 +69,9 @@ const Header: React.FC<HeaderProps> = ({ isSticky, headerColor }) => {
     };
   }, [router]);
 
-  const isLightPage =
-    pathname.startsWith('/portfolio/') || pathname.startsWith('/careers/');
+  // Portfolio detail pages open on a black hero now, like the index, so only
+  // careers detail pages still need the solid header from the top.
+  const isLightPage = pathname.startsWith('/careers/');
   return (
     <>
       {isLoading && (

@@ -7,62 +7,91 @@ import ProjectVisual from './ProjectVisual';
 import { portfolioPath } from '../../lib/content/portfolio';
 import { IPortfolio } from '../../types';
 
+const textLink =
+  'font-semibold text-orange-700 underline decoration-2 underline-offset-4 hover:text-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500';
+
 /**
  * A featured case study, shown whole on the index: industry, problem, what we
  * built, stack, results and the call to action, so a buyer can judge it
- * without clicking through.
+ * without clicking through. Consecutive studies mirror, visual left then right.
  */
 const FeaturedCaseStudy: React.FC<{ project: IPortfolio; index: number }> = ({
   project,
   index,
 }) => {
   const headingId = `featured-${project.id}`;
+  const mirrored = index % 2 === 1;
   return (
     <article
+      id={`case-${project.slug ?? project.id}`}
       aria-labelledby={headingId}
-      className='grid gap-10 border-t border-gray-200 py-14 first:border-t-0 first:pt-0 lg:grid-cols-12 lg:gap-14'
+      className='scroll-mt-28 border-t border-gray-200 py-16 first:border-t-0 first:pt-0 last:pb-0 md:py-24'
     >
-      <div className='flex flex-col gap-6 lg:col-span-7'>
-        <ProjectTags project={project} />
-        <h3
-          id={headingId}
-          className='text-2xl font-bold leading-tight text-gray-900 md:text-4xl'
+      <div className='grid items-start gap-12 lg:grid-cols-12 lg:gap-16'>
+        <div
+          className={`flex flex-col gap-5 lg:col-span-6 ${
+            mirrored ? 'lg:order-2' : ''
+          }`}
         >
-          <Link
-            href={portfolioPath(project)}
-            className='rounded-sm hover:text-orange-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500'
+          <ProjectTags project={project} />
+          <h3
+            id={headingId}
+            className='text-balance text-3xl font-bold leading-[1.1] tracking-tight text-gray-900 md:text-[2.75rem]'
           >
-            {project.title}
-          </Link>
-        </h3>
-        <ClientLine project={project} />
+            <Link
+              href={portfolioPath(project)}
+              className='rounded-sm hover:text-orange-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500'
+            >
+              {project.title}
+            </Link>
+          </h3>
+          <ClientLine project={project} />
+          {project.problem && (
+            <div className='mt-4 flex flex-col gap-2'>
+              <h4 className='text-sm font-semibold text-gray-900'>
+                The problem
+              </h4>
+              <p className='max-w-[62ch] text-lg leading-relaxed text-gray-700'>
+                {project.problem}
+              </p>
+            </div>
+          )}
+        </div>
 
-        {project.results?.length ? (
-          <dl className='grid grid-cols-2 gap-x-6 gap-y-6 border-y border-gray-200 py-6 xl:grid-cols-4'>
-            {project.results.map((r) => (
-              <ResultValue key={r.label} value={r.value} label={r.label} />
-            ))}
-          </dl>
-        ) : null}
+        <div className={`lg:col-span-6 ${mirrored ? 'lg:order-1' : ''}`}>
+          <ProjectVisual
+            project={project}
+            priority={index === 0}
+            sizes='(min-width: 1024px) 40vw, 100vw'
+          />
+        </div>
+      </div>
 
-        {project.problem && (
-          <div className='flex flex-col gap-2'>
-            <h4 className='text-lg font-semibold text-gray-900'>The problem</h4>
-            <p className='max-w-[68ch] text-lg leading-relaxed text-gray-700'>
-              {project.problem}
-            </p>
-          </div>
-        )}
+      {project.results?.length ? (
+        <dl className='mt-14 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-x-10'>
+          {project.results.map((r) => (
+            <ResultValue
+              key={r.label}
+              value={r.value}
+              label={r.label}
+              size='lg'
+            />
+          ))}
+        </dl>
+      ) : null}
 
+      <div className='mt-14 grid gap-12 lg:grid-cols-12 lg:gap-16'>
         {project.built?.length ? (
-          <div className='flex flex-col gap-3'>
-            <h4 className='text-lg font-semibold text-gray-900'>
+          <div className='flex flex-col gap-5 lg:col-span-8'>
+            <h4 className='text-sm font-semibold text-gray-900'>
               What we built
             </h4>
-            <ul className='grid gap-4 sm:grid-cols-2'>
+            <ul className='grid gap-x-10 gap-y-6 sm:grid-cols-2'>
               {project.built.map((b) => (
-                <li key={b.title} className='flex flex-col gap-1'>
-                  <span className='font-semibold text-gray-900'>{b.title}</span>
+                <li key={b.title} className='flex flex-col gap-1.5'>
+                  <span className='text-lg font-semibold leading-snug text-gray-900'>
+                    {b.title}
+                  </span>
                   <span className='leading-relaxed text-gray-700'>
                     {b.body}
                   </span>
@@ -72,30 +101,23 @@ const FeaturedCaseStudy: React.FC<{ project: IPortfolio; index: number }> = ({
           </div>
         ) : null}
 
-        {project.stack?.length ? (
-          <div className='flex flex-col gap-2'>
-            <h4 className='text-lg font-semibold text-gray-900'>Stack</h4>
-            <StackList stack={project.stack} />
+        <div className='flex flex-col gap-8 lg:col-span-4'>
+          {project.stack?.length ? (
+            <div className='flex flex-col gap-3'>
+              <h4 className='text-sm font-semibold text-gray-900'>Stack</h4>
+              <StackList stack={project.stack} />
+            </div>
+          ) : null}
+          <div className='flex flex-col items-start gap-4 rounded-2xl bg-[#f0f0f0] p-6'>
+            <p className='text-lg font-semibold leading-snug text-gray-900'>
+              Facing a similar build?
+            </p>
+            <BookCallButton />
+            <Link href={portfolioPath(project)} className={textLink}>
+              Read the full case study
+            </Link>
           </div>
-        ) : null}
-
-        <div className='flex flex-wrap items-center gap-x-6 gap-y-4 pt-2'>
-          <BookCallButton />
-          <Link
-            href={portfolioPath(project)}
-            className='font-semibold text-orange-700 underline decoration-2 underline-offset-4 hover:text-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500'
-          >
-            Read the full case study
-          </Link>
         </div>
-      </div>
-
-      <div className='lg:col-span-5'>
-        <ProjectVisual
-          project={project}
-          priority={index === 0}
-          className='lg:sticky lg:top-28'
-        />
       </div>
     </article>
   );
