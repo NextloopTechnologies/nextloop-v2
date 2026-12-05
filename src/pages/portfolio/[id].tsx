@@ -6,6 +6,10 @@ import React from 'react';
 import Layout from '../../components/Layout/Layout';
 import BookCallButton from '../../components/PortfolioPage/BookCallButton';
 import {
+  CaseTransitionStyles,
+  useCaseLinkTransition,
+} from '../../components/PortfolioPage/caseTransition';
+import {
   ClientLine,
   ProjectTags,
   ResultValue,
@@ -52,6 +56,7 @@ const Fact: React.FC<{ term: string; value?: React.ReactNode }> = ({
 
 const PortfolioID: React.FC<Props> = ({ data, next }) => {
   const path = portfolioPath(data);
+  const onCaseClick = useCaseLinkTransition();
   const image = firstImageUrl(data.image) ?? undefined;
   const description = data.summary ?? toPlainText(data.descp, 158);
 
@@ -79,6 +84,7 @@ const PortfolioID: React.FC<Props> = ({ data, next }) => {
       />
 
       <main className='selection:bg-orange-500 selection:text-black'>
+        <CaseTransitionStyles />
         {/* Hero */}
         <section className='bg-black pb-16 pt-28 text-white md:pb-24 md:pt-40'>
           <div className='mx-auto grid max-w-7xl items-center gap-12 px-5 md:px-8 lg:grid-cols-12 lg:gap-14'>
@@ -131,6 +137,9 @@ const PortfolioID: React.FC<Props> = ({ data, next }) => {
                 project={data}
                 priority
                 sizes='(min-width: 1024px) 38vw, 100vw'
+                mode='settle'
+                facing='left'
+                transitionName='case-visual'
               />
             </div>
           </div>
@@ -291,6 +300,7 @@ const PortfolioID: React.FC<Props> = ({ data, next }) => {
               {next && (
                 <Link
                   href={portfolioPath(next)}
+                  onClick={onCaseClick}
                   className='group flex max-w-xl flex-col gap-1 rounded-sm text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500 sm:text-right'
                 >
                   <span className='text-sm text-gray-600'>Next case study</span>

@@ -10,9 +10,12 @@ import React from 'react';
 
 import Layout from '../../components/Layout/Layout';
 import BookCallButton from '../../components/PortfolioPage/BookCallButton';
+import { CaseTransitionStyles } from '../../components/PortfolioPage/caseTransition';
 import FeaturedCaseStudy from '../../components/PortfolioPage/FeaturedCaseStudy';
-import HeroCasePreview from '../../components/PortfolioPage/HeroCasePreview';
+import HeroStack from '../../components/PortfolioPage/HeroStack';
+import ProcessSteps from '../../components/PortfolioPage/ProcessSteps';
 import ProjectCard from '../../components/PortfolioPage/ProjectCard';
+import { RevealItem } from '../../components/PortfolioPage/Reveal';
 import Seo from '../../components/Seo';
 import { listPortfolio } from '../../lib/content';
 import { portfolioPath } from '../../lib/content/portfolio';
@@ -129,6 +132,7 @@ const Portfolio: React.FC<{ data?: IPortfolio[]; error?: string }> = ({
       />
 
       <main className='selection:bg-orange-500 selection:text-black'>
+        <CaseTransitionStyles />
         {/* Hero */}
         <section className='flex items-center bg-black pb-20 pt-28 text-white md:pb-28 md:pt-40 lg:min-h-[92vh]'>
           <div className='mx-auto grid w-full max-w-7xl items-center gap-14 px-5 md:px-8 lg:grid-cols-12 lg:gap-12'>
@@ -155,14 +159,8 @@ const Portfolio: React.FC<{ data?: IPortfolio[]; error?: string }> = ({
               </div>
             </div>
             {featured.length > 0 && (
-              <div className='flex flex-col gap-5 lg:col-span-5'>
-                {featured.slice(0, 2).map((p, i) => (
-                  <HeroCasePreview
-                    key={p.id}
-                    project={p}
-                    offset={i % 2 === 1}
-                  />
-                ))}
+              <div className='lg:col-span-5'>
+                <HeroStack projects={featured} />
               </div>
             )}
           </div>
@@ -230,10 +228,10 @@ const Portfolio: React.FC<{ data?: IPortfolio[]; error?: string }> = ({
                     </p>
                   </div>
                   <ul className='grid gap-6 md:grid-cols-2 lg:gap-8'>
-                    {rest.map((p) => (
-                      <li key={p.id}>
+                    {rest.map((p, i) => (
+                      <RevealItem key={p.id} delay={(i % 2) * 110}>
                         <ProjectCard project={p} />
-                      </li>
+                      </RevealItem>
                     ))}
                   </ul>
                 </div>
@@ -255,35 +253,7 @@ const Portfolio: React.FC<{ data?: IPortfolio[]; error?: string }> = ({
               tone='dark'
               className='mb-14 md:mb-20'
             />
-            <ol className='relative grid gap-12 md:grid-cols-3 md:gap-10'>
-              <span
-                aria-hidden='true'
-                className='absolute left-0 right-0 top-[7px] hidden h-[3px] rounded-full bg-gradient-to-r from-[#f97316] via-[#facc15] to-[#fde047] md:block'
-              />
-              {STEPS.map((s, i) => (
-                <li
-                  key={s.title}
-                  className='relative flex flex-col gap-4 md:pt-12'
-                >
-                  <span
-                    aria-hidden='true'
-                    className='absolute left-0 top-0 hidden h-[17px] w-[17px] rounded-full bg-black ring-[3px] ring-orange-500 md:block'
-                  />
-                  <span
-                    aria-hidden='true'
-                    className='text-5xl font-bold leading-none tracking-tight text-white/25 tabular-nums'
-                  >
-                    {i + 1}
-                  </span>
-                  <h3 className='text-balance text-2xl font-semibold leading-snug'>
-                    {s.title}
-                  </h3>
-                  <p className='max-w-[42ch] leading-relaxed text-gray-300'>
-                    {s.body}
-                  </p>
-                </li>
-              ))}
-            </ol>
+            <ProcessSteps steps={STEPS} />
           </div>
         </section>
 

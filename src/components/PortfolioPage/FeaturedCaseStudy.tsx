@@ -2,6 +2,7 @@ import Link from 'next/link';
 import React from 'react';
 
 import BookCallButton from './BookCallButton';
+import { useCaseLinkTransition } from './caseTransition';
 import { ClientLine, ProjectTags, ResultValue, StackList } from './ProjectMeta';
 import ProjectVisual from './ProjectVisual';
 import { portfolioPath } from '../../lib/content/portfolio';
@@ -21,8 +22,10 @@ const FeaturedCaseStudy: React.FC<{ project: IPortfolio; index: number }> = ({
 }) => {
   const headingId = `featured-${project.id}`;
   const mirrored = index % 2 === 1;
+  const onCaseClick = useCaseLinkTransition();
   return (
     <article
+      data-case=''
       id={`case-${project.slug ?? project.id}`}
       aria-labelledby={headingId}
       className='scroll-mt-28 border-t border-gray-200 py-16 first:border-t-0 first:pt-0 last:pb-0 md:py-24'
@@ -40,6 +43,7 @@ const FeaturedCaseStudy: React.FC<{ project: IPortfolio; index: number }> = ({
           >
             <Link
               href={portfolioPath(project)}
+              onClick={onCaseClick}
               className='rounded-sm hover:text-orange-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500'
             >
               {project.title}
@@ -63,6 +67,8 @@ const FeaturedCaseStudy: React.FC<{ project: IPortfolio; index: number }> = ({
             project={project}
             priority={index === 0}
             sizes='(min-width: 1024px) 40vw, 100vw'
+            mode='scroll'
+            facing={mirrored ? 'right' : 'left'}
           />
         </div>
       </div>
@@ -113,7 +119,11 @@ const FeaturedCaseStudy: React.FC<{ project: IPortfolio; index: number }> = ({
               Facing a similar build?
             </p>
             <BookCallButton />
-            <Link href={portfolioPath(project)} className={textLink}>
+            <Link
+              href={portfolioPath(project)}
+              onClick={onCaseClick}
+              className={textLink}
+            >
               Read the full case study
             </Link>
           </div>

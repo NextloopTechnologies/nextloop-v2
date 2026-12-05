@@ -2,8 +2,10 @@ import Link from 'next/link';
 import React from 'react';
 
 import BookCallButton from './BookCallButton';
+import { useCaseLinkTransition } from './caseTransition';
 import { ClientLine, ProjectTags, ResultValue, StackList } from './ProjectMeta';
 import ProjectVisual from './ProjectVisual';
+import Tilt from './Tilt';
 import { portfolioPath } from '../../lib/content/portfolio';
 import { IPortfolio } from '../../types';
 
@@ -16,58 +18,70 @@ import { IPortfolio } from '../../types';
 const ProjectCard: React.FC<{ project: IPortfolio }> = ({ project }) => {
   const headingId = `project-${project.id}`;
   const headline = project.results?.[0];
+  const onCaseClick = useCaseLinkTransition();
   return (
-    <article
-      aria-labelledby={headingId}
-      className='flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-lg'
-    >
-      <div className='bg-black p-6 sm:p-8'>
-        <ProjectVisual
-          project={project}
-          sizes='(min-width: 768px) 40vw, 90vw'
-        />
-      </div>
-
-      <div className='flex flex-1 flex-col gap-5 p-6 md:p-8'>
-        <ProjectTags project={project} />
-        <div className='flex flex-col gap-2'>
-          <h3
-            id={headingId}
-            className='text-balance text-2xl font-bold leading-snug tracking-tight text-gray-900'
-          >
-            <Link
-              href={portfolioPath(project)}
-              className='rounded-sm hover:text-orange-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500'
-            >
-              {project.title}
-            </Link>
-          </h3>
-          <ClientLine project={project} />
+    <Tilt className='h-full' innerClassName='h-full'>
+      <article
+        data-case=''
+        aria-labelledby={headingId}
+        className='flex h-full flex-col rounded-2xl bg-white shadow-lg transition-shadow duration-300 group-hover:shadow-2xl'
+        style={{ transformStyle: 'preserve-3d' }}
+      >
+        {/* The device floats a little in front of the card while it tilts. */}
+        <div
+          className='rounded-t-2xl bg-black p-6 sm:p-8'
+          style={{ transformStyle: 'preserve-3d' }}
+        >
+          <ProjectVisual
+            project={project}
+            sizes='(min-width: 768px) 40vw, 90vw'
+            className='[transform:translateZ(36px)]'
+          />
         </div>
-        {project.summary && (
-          <p className='leading-relaxed text-gray-700'>{project.summary}</p>
-        )}
-        {project.stack?.length ? <StackList stack={project.stack} /> : null}
 
-        <div className='mt-auto flex flex-col gap-6 pt-2'>
-          {headline && (
-            <dl>
-              <ResultValue value={headline.value} label={headline.label} />
-            </dl>
-          )}
-          <div className='flex flex-wrap items-center gap-x-6 gap-y-3'>
-            <BookCallButton />
-            <Link
-              href={portfolioPath(project)}
-              className='font-semibold text-orange-700 underline decoration-2 underline-offset-4 hover:text-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500'
-              aria-label={`Read the case study: ${project.title}`}
+        <div className='flex flex-1 flex-col gap-5 p-6 md:p-8'>
+          <ProjectTags project={project} />
+          <div className='flex flex-col gap-2'>
+            <h3
+              id={headingId}
+              className='text-balance text-2xl font-bold leading-snug tracking-tight text-gray-900'
             >
-              Read the case study
-            </Link>
+              <Link
+                href={portfolioPath(project)}
+                onClick={onCaseClick}
+                className='rounded-sm hover:text-orange-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500'
+              >
+                {project.title}
+              </Link>
+            </h3>
+            <ClientLine project={project} />
+          </div>
+          {project.summary && (
+            <p className='leading-relaxed text-gray-700'>{project.summary}</p>
+          )}
+          {project.stack?.length ? <StackList stack={project.stack} /> : null}
+
+          <div className='mt-auto flex flex-col gap-6 pt-2'>
+            {headline && (
+              <dl>
+                <ResultValue value={headline.value} label={headline.label} />
+              </dl>
+            )}
+            <div className='flex flex-wrap items-center gap-x-6 gap-y-3'>
+              <BookCallButton />
+              <Link
+                href={portfolioPath(project)}
+                onClick={onCaseClick}
+                className='font-semibold text-orange-700 underline decoration-2 underline-offset-4 hover:text-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500'
+                aria-label={`Read the case study: ${project.title}`}
+              >
+                Read the case study
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
-    </article>
+      </article>
+    </Tilt>
   );
 };
 

@@ -1,5 +1,6 @@
 import React from 'react';
 
+import CountUp from './CountUp';
 import Todo from './Todo';
 import { isTodo } from '../../lib/content/portfolio';
 import { IPortfolio, PORTFOLIO_SERVICES } from '../../types';
@@ -124,7 +125,7 @@ export const ResultValue: React.FC<{
               : 'text-3xl md:text-[2rem]'
           } ${tone === 'dark' ? 'text-orange-400' : 'text-gray-900'}`}
         >
-          {value}
+          <CountUp value={value} />
         </span>
       )}
     </dd>
