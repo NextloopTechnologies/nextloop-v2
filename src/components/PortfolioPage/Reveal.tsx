@@ -5,7 +5,7 @@ import { RevealState, useReveal } from './motion';
 /** Tailwind classes for each reveal state. 'idle' is the server-rendered, fully visible default. */
 export const revealClasses = (state: RevealState, from = 'translate-y-10') =>
   state === 'hidden'
-    ? `opacity-0 ${from}`
+    ? `opacity-0 ${from} print:translate-y-0 print:opacity-100`
     : state === 'shown'
     ? 'translate-x-0 translate-y-0 scale-100 opacity-100 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]'
     : '';

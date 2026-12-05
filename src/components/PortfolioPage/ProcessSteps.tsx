@@ -19,7 +19,7 @@ const ProcessSteps: React.FC<{ steps: Step[] }> = ({ steps }) => {
 
   const line =
     state === 'hidden'
-      ? 'scale-x-0'
+      ? 'scale-x-0 print:scale-x-100'
       : state === 'shown'
       ? `scale-x-100 transition-transform duration-[1200ms] ${EASE}`
       : '';

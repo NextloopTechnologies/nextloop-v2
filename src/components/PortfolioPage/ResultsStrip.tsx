@@ -64,7 +64,7 @@ const ResultsStrip: React.FC<{ projects: IPortfolio[] }> = ({ projects }) => {
               </dl>
               <Link
                 href={portfolioPath(r.project)}
-                className='self-start rounded-sm text-sm font-semibold text-orange-700 underline decoration-2 underline-offset-4 hover:text-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500'
+                className="relative self-start rounded-sm text-sm font-semibold after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] text-orange-700 underline decoration-2 underline-offset-4 hover:text-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500"
               >
                 {r.project.industry ?? 'Case study'}
                 <span className='sr-only'>: {r.project.title}</span>

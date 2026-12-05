@@ -65,18 +65,33 @@ const CountUp: React.FC<{ value: string }> = ({ value }) => {
       { threshold: 0.6 }
     );
     io.observe(el);
+    // A printout shows the real figure, never a count caught mid-way or at 0.
+    const settle = () => {
+      io.disconnect();
+      stop?.();
+      setShown(value);
+    };
+    window.addEventListener('beforeprint', settle);
     return () => {
       io.disconnect();
       stop?.();
+      window.removeEventListener('beforeprint', settle);
     };
   }, [allowed, value]);
 
   return (
     <span ref={ref} className='inline-grid'>
-      <span className='invisible col-start-1 row-start-1' aria-hidden='true'>
+      {/* The real value holds the width, and is what prints. */}
+      <span
+        className='invisible col-start-1 row-start-1 print:visible'
+        aria-hidden='true'
+      >
         {value}
       </span>
-      <span className='col-start-1 row-start-1' aria-hidden='true'>
+      <span
+        className='col-start-1 row-start-1 print:invisible'
+        aria-hidden='true'
+      >
         {shown}
       </span>
       <span className='sr-only'>{value}</span>

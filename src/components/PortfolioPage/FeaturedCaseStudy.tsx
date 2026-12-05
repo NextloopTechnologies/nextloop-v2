@@ -125,6 +125,7 @@ const FeaturedCaseStudy: React.FC<{ project: IPortfolio; index: number }> = ({
               className={textLink}
             >
               Read the full case study
+              <span className='sr-only'>: {project.title}</span>
             </Link>
           </div>
         </div>

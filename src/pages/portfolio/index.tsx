@@ -17,6 +17,7 @@ import ProcessSteps from '../../components/PortfolioPage/ProcessSteps';
 import ProjectGrid from '../../components/PortfolioPage/ProjectGrid';
 import ResultsStrip from '../../components/PortfolioPage/ResultsStrip';
 import StickyBookCall from '../../components/PortfolioPage/StickyBookCall';
+import { useScrollMemory } from '../../components/PortfolioPage/useScrollMemory';
 import Seo from '../../components/Seo';
 import { listPortfolio } from '../../lib/content';
 import { isPortfolioService, portfolioPath } from '../../lib/content/portfolio';
@@ -99,6 +100,7 @@ const Portfolio: React.FC<{
   error?: string;
   initialService?: PortfolioService | null;
 }> = ({ data, error, initialService = null }) => {
+  useScrollMemory();
   const projects = data ?? [];
   const featured = projects.filter((p) => p.featured);
   const base = getBaseUrl();
@@ -262,7 +264,11 @@ const Portfolio: React.FC<{
           className='bg-white py-20 md:py-28'
         >
           <div className='mx-auto grid max-w-7xl gap-14 px-5 md:px-8 lg:grid-cols-12 lg:gap-16'>
-            <div className='flex flex-col items-start gap-6 lg:col-span-5'>
+            {/* Carries its own Book a call, so the sticky bar steps aside. */}
+            <div
+              data-sticky-cta-hide=''
+              className='flex flex-col items-start gap-6 lg:col-span-5'
+            >
               <BandHeading
                 id='founders-heading'
                 lead='Technical founder? Add'

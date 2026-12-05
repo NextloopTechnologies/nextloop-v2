@@ -37,7 +37,9 @@ const Screen: React.FC<{
   priority: boolean;
   sizes: string;
   compact?: boolean;
-}> = ({ project, priority, sizes, compact = false }) => {
+  /** A phone overlaps the window's lower right; keep the label clear of it. */
+  besidePhone?: boolean;
+}> = ({ project, priority, sizes, compact = false, besidePhone = false }) => {
   const src = firstImageUrl(project.image);
   if (src) {
     return (
@@ -53,7 +55,9 @@ const Screen: React.FC<{
   }
   return (
     <div
-      className='flex h-full flex-col justify-end gap-3 bg-[#111] p-5'
+      className={`flex h-full flex-col justify-end gap-3 bg-[#111] p-5 ${
+        besidePhone ? 'pr-[24%]' : ''
+      }`}
       style={{
         backgroundImage:
           'linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px)',
@@ -114,7 +118,12 @@ const Devices: React.FC<FrameProps & { phoneZ?: MotionValue<number> }> = ({
         <span className='h-5 max-w-[60%] flex-1 rounded-full bg-white/10' />
       </div>
       <div className='relative aspect-[16/10] w-full'>
-        <Screen project={project} priority={priority} sizes={sizes} />
+        <Screen
+          project={project}
+          priority={priority}
+          sizes={sizes}
+          besidePhone={phone}
+        />
       </div>
     </div>
 

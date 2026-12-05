@@ -100,7 +100,7 @@ const PortfolioID: React.FC<Props> = ({ data, next }) => {
                   <li>
                     <Link
                       href='/'
-                      className='rounded-sm hover:text-white hover:underline'
+                      className="relative rounded-sm after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
                     >
                       Home
                     </Link>
@@ -111,7 +111,7 @@ const PortfolioID: React.FC<Props> = ({ data, next }) => {
                   <li>
                     <Link
                       href='/portfolio/'
-                      className='rounded-sm hover:text-white hover:underline'
+                      className="relative rounded-sm after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
                     >
                       Portfolio
                     </Link>
@@ -339,7 +339,10 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({
   params,
 }) => {
   const ref = typeof params?.id === 'string' ? params.id : '';
-  if (!ref) return { notFound: true };
+  // Only a slug or an old numeric id can match. Anything else (a stray
+  // character, a null byte) is a 404 without a database round trip, rather
+  // than a query the database rejects with a 500.
+  if (!/^[a-z0-9_-]{1,160}$/i.test(ref)) return { notFound: true };
 
   // A failed read throws and renders the 500 page: a 404 here would tell
   // search engines a live case study is gone.

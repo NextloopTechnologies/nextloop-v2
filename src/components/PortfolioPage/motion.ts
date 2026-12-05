@@ -67,6 +67,11 @@ export type RevealState = 'idle' | 'hidden' | 'shown';
  * Entrance state for an element that should arrive as it scrolls into view.
  * Stays 'idle' (fully visible) unless motion is allowed AND the element starts
  * below the fold, so nothing already on screen ever blinks out.
+ *
+ * `amount` is how far up the screen the element's top must come, as a share
+ * of the viewport height (capped at 20%). It is deliberately not a share of
+ * the element: an element taller than the screen allows (large text, a short
+ * landscape phone) could then never qualify and would stay invisible.
  */
 export const useReveal = (
   ref: RefObject<Element | null>,
@@ -81,6 +86,7 @@ export const useReveal = (
     if (el.getBoundingClientRect().top < window.innerHeight) return;
 
     setState('hidden');
+    const inset = Math.round(Math.min(Math.max(amount, 0), 0.2) * 100);
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
@@ -91,10 +97,19 @@ export const useReveal = (
           io.disconnect();
         }
       },
-      { threshold: amount }
+      { threshold: 0, rootMargin: `0px 0px -${inset}% 0px` }
     );
     io.observe(el);
-    return () => io.disconnect();
+    // Printing shows the page as it is, so reveal anything not yet reached.
+    const reveal = () => {
+      io.disconnect();
+      setState('shown');
+    };
+    window.addEventListener('beforeprint', reveal);
+    return () => {
+      io.disconnect();
+      window.removeEventListener('beforeprint', reveal);
+    };
   }, [allowed, amount, ref]);
 
   return state;

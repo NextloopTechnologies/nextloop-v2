@@ -121,7 +121,8 @@ export const ResultValue: React.FC<{
         <span
           className={`block font-bold leading-none tracking-tight tabular-nums ${
             size === 'lg'
-              ? 'text-4xl lg:text-[2.5rem]'
+              ? // Fluid on phones so a two-column row keeps "22 weeks" on one line.
+                'text-[clamp(1.75rem,8.5vw,2.25rem)] lg:text-[2.5rem]'
               : 'text-3xl md:text-[2rem]'
           } ${tone === 'dark' ? 'text-orange-400' : 'text-gray-900'}`}
         >
