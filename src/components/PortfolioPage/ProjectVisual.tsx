@@ -29,18 +29,33 @@ const hasMobileApp = (p: VisualProject) =>
   );
 
 /**
+ * The phone's screenshot: the second image when the case study has a mobile
+ * screen of its own, otherwise the same one as the browser.
+ */
+const phoneImageUrl = (raw: unknown) =>
+  (Array.isArray(raw) && raw.length > 1 ? firstImageUrl(raw.slice(1)) : null) ??
+  firstImageUrl(raw);
+
+/**
  * The screen content: the uploaded screenshot, or a marked placeholder. Every
  * old thumbnail showed a client's name, so the content load cleared them.
  */
 const Screen: React.FC<{
   project: VisualProject;
+  src: string | null;
   priority: boolean;
   sizes: string;
   compact?: boolean;
   /** A phone overlaps the window's lower right; keep the label clear of it. */
   besidePhone?: boolean;
-}> = ({ project, priority, sizes, compact = false, besidePhone = false }) => {
-  const src = firstImageUrl(project.image);
+}> = ({
+  project,
+  src,
+  priority,
+  sizes,
+  compact = false,
+  besidePhone = false,
+}) => {
   if (src) {
     return (
       <Image
@@ -95,7 +110,13 @@ const PHONE_CLASS =
 const PhoneScreen: React.FC<{ project: VisualProject }> = ({ project }) => (
   <div className='relative aspect-[9/19]'>
     <span className='absolute left-1/2 top-1.5 z-10 h-1.5 w-1/3 -translate-x-1/2 rounded-full bg-[#1d1d1d]' />
-    <Screen project={project} priority={false} sizes='15vw' compact />
+    <Screen
+      project={project}
+      src={phoneImageUrl(project.image)}
+      priority={false}
+      sizes='15vw'
+      compact
+    />
   </div>
 );
 
@@ -120,6 +141,7 @@ const Devices: React.FC<FrameProps & { phoneZ?: MotionValue<number> }> = ({
       <div className='relative aspect-[16/10] w-full'>
         <Screen
           project={project}
+          src={firstImageUrl(project.image)}
           priority={priority}
           sizes={sizes}
           besidePhone={phone}

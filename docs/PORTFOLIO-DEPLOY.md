@@ -44,8 +44,14 @@ Run from the repo root with `.env.local` pointing at the live database.
    npx tsx --env-file=.env.local scripts/content/portfolio-case-studies.mts --payload --apply --remote-database
    ```
 
+   The apply also uploads the anonymized screenshots in
+   `scripts/content/portfolio-screenshots/` to the media library (ImageKit, so
+   `.env.local` needs the `IK_*` keys) and attaches them. The dry run lists them
+   as "would upload".
+
    From here until the deploy finishes, the old live page shows anonymized
-   titles without thumbnails. That is the intended direction of travel.
+   titles, with screenshots only where one has been supplied. That is the
+   intended direction of travel.
 
 4. **Deploy the code** (merge to the production branch).
 
@@ -60,6 +66,10 @@ Run from the repo root with `.env.local` pointing at the live database.
   `scripts/supabase/2026-12-05-portfolio-case-study-fields.sql`, then the SQL
   from `portfolio-case-studies.mts --sql`, in that project's SQL editor before
   deploying.
-- Still open: anonymized screenshots for all six case studies (each shows a
-  marked TODO placeholder until uploaded in the CMS).
+- Screenshots: all six case studies have one (the school platform and the
+  brewing app also have a mobile screen for the phone frame). The brewing and
+  event screens show the product name, by the owner's choice.
+- The content script occasionally exits while Payload starts up, before it
+  prints "DRY RUN" or "APPLY" and before it writes anything. Run it again. Add each one to `portfolio-screenshots/` with a
+  `screenshot` entry in the script, or upload it in the CMS.
 - To roll back the content, restore the tables from `portfolio-backup.sql`.

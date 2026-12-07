@@ -27,7 +27,18 @@
  * in Payload. Their images are cleared because every old thumbnail shows the
  * client's name; the page renders a neutral placeholder until anonymized
  * screenshots are uploaded.
+ *
+ * An entry with `screenshot` gets that file from ./portfolio-screenshots/ as its
+ * image, and its optional `phone` file as the second image, which the page shows
+ * in the phone frame. --apply uploads each file to the media collection
+ * (ImageKit, using the IK_* keys in the environment) once, and reuses the upload
+ * on later runs.
  */
+
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const SCREENSHOTS = path.join(path.dirname(fileURLToPath(import.meta.url)), 'portfolio-screenshots');
 
 type Service = 'custom-software' | 'staffing' | 'ai-enablement';
 
@@ -52,6 +63,16 @@ type Entry = {
   approach: string;
   /** Present on the four entries that already exist. */
   legacy?: { supabaseId: number; payloadTitleLike: string };
+  /**
+   * An anonymized screenshot in ./portfolio-screenshots/, checked by hand for
+   * client names, logos, domains and faces before it was added.
+   */
+  screenshot?: {
+    file: string;
+    alt: string;
+    /** A mobile screen for the phone frame, when the build shipped apps. */
+    phone?: { file: string; alt: string };
+  };
 };
 
 const ul = (items: string[]) => `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
@@ -129,6 +150,14 @@ export const ENTRIES: Entry[] = [
         'The engagement is in its third year, with the model under continuous development.',
       ]),
     ].join(''),
+    screenshot: {
+      file: 'school-management-platform.webp',
+      alt: 'Attendance overview in the school management platform, anonymized',
+      phone: {
+        file: 'school-management-platform-mobile.webp',
+        alt: 'Taking attendance in the school mobile app, anonymized',
+      },
+    },
   },
   {
     slug: 'ai-legal-research-platform',
@@ -195,6 +224,10 @@ export const ENTRIES: Entry[] = [
         "The client's founding team reviewed the code and the retrieval quality directly.",
       ]),
     ].join(''),
+    screenshot: {
+      file: 'ai-legal-research-platform.webp',
+      alt: 'Research workspace in the AI legal research platform, an anonymized reconstruction',
+    },
   },
   {
     slug: 'stock-market-education-website',
@@ -247,6 +280,10 @@ export const ENTRIES: Entry[] = [
       ]),
     ].join(''),
     legacy: { supabaseId: 8, payloadTitleLike: 'Shower Wealth' },
+    screenshot: {
+      file: 'stock-market-education-website.webp',
+      alt: 'Homepage of the stock-market education academy website, anonymized',
+    },
   },
   {
     slug: 'brewing-app-connected-devices',
@@ -294,6 +331,15 @@ export const ENTRIES: Entry[] = [
       ]),
     ].join(''),
     legacy: { supabaseId: 7, payloadTitleLike: 'BrewPod' },
+    // Shows the product name; the owner chose to use it as supplied.
+    screenshot: {
+      file: 'brewing-app-connected-devices.webp',
+      alt: 'Recipe detail in the brewing web app',
+      phone: {
+        file: 'brewing-app-connected-devices-mobile.webp',
+        alt: 'Recipe detail in the brewing mobile app',
+      },
+    },
   },
   {
     slug: 'all-in-one-consumer-web-app',
@@ -341,6 +387,10 @@ export const ENTRIES: Entry[] = [
       ]),
     ].join(''),
     legacy: { supabaseId: 6, payloadTitleLike: 'Millennial' },
+    screenshot: {
+      file: 'all-in-one-consumer-web-app.webp',
+      alt: 'Discover feed in the all-in-one consumer web app, anonymized',
+    },
   },
   {
     slug: 'event-operations-platform',
@@ -394,6 +444,11 @@ export const ENTRIES: Entry[] = [
       ]),
     ].join(''),
     legacy: { supabaseId: 5, payloadTitleLike: 'Blue Bird' },
+    // Shows the product name; the owner chose to use it as supplied.
+    screenshot: {
+      file: 'event-operations-platform.webp',
+      alt: 'Client overview in the event operations platform',
+    },
   },
 ];
 
@@ -436,6 +491,13 @@ const toSql = () => {
   ];
   for (const e of ENTRIES) {
     const cols = columns(e);
+    if (e.screenshot) {
+      out.push(
+        `-- ${e.slug}: upload scripts/content/portfolio-screenshots/${e.screenshot.file}${
+          e.screenshot.phone ? ` and ${e.screenshot.phone.file} (phone, second)` : ''
+        } and set its images by hand.`
+      );
+    }
     if (e.legacy) {
       out.push(
         `update public.portfolio set\n  ${cols.map(([c, v]) => `${c} = ${v}`).join(',\n  ')},\n  image = null\nwhere id = ${e.legacy.supabaseId};`
@@ -521,9 +583,39 @@ const runPayload = async (apply: boolean, createMissing: boolean, remoteOk: bool
       sortOrder: e.sortOrder,
       active: true,
       descp: convertHTMLToLexical({ editorConfig, html: e.approach, JSDOM }),
-      // Old thumbnails show client names; placeholders render until replaced.
-      images: [],
+      // Old thumbnails show client names; only anonymized screenshots go back.
+      images: [] as (number | string)[],
     };
+
+    // The browser screenshot first, then the phone's, which the page shows in
+    // its phone frame.
+    const shots = e.screenshot ? [e.screenshot, ...(e.screenshot.phone ? [e.screenshot.phone] : [])] : [];
+    const notes: string[] = [];
+    for (const { file: filename, alt } of shots) {
+      const found = await payload.find({
+        collection: 'media',
+        where: { filename: { equals: filename } } as never,
+        limit: 1,
+        depth: 0,
+        overrideAccess: true,
+      });
+      if (found.docs[0]) {
+        data.images.push(found.docs[0].id);
+        notes.push(`reuse media #${found.docs[0].id}`);
+      } else if (apply) {
+        const media = await payload.create({
+          collection: 'media',
+          data: { alt } as never,
+          filePath: path.join(SCREENSHOTS, filename),
+          overrideAccess: true,
+        });
+        data.images.push(media.id);
+        notes.push(`uploaded ${filename} as media #${media.id}`);
+      } else {
+        notes.push(`would upload ${filename}`);
+      }
+    }
+    const shot = notes.length ? `, screenshots: ${notes.join(', ')}` : '';
 
     const existing = docs[0];
     const action = existing
@@ -531,7 +623,7 @@ const runPayload = async (apply: boolean, createMissing: boolean, remoteOk: bool
       : e.legacy && !createMissing
         ? 'NOT FOUND (pass --create-missing on a local database)'
         : 'create';
-    console.log(`  ${e.slug}: ${action}`);
+    console.log(`  ${e.slug}: ${action}${shot}`);
     if (!apply || (!existing && e.legacy && !createMissing)) continue;
 
     if (existing) {
