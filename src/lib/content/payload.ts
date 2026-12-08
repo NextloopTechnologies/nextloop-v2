@@ -2,6 +2,7 @@ import { convertLexicalToHTML } from '@payloadcms/richtext-lexical/html';
 import type { Where } from 'payload';
 
 import type { ContentReader } from './index';
+import { portfolioFields, sortPortfolio } from './portfolio';
 import type {
   AuthorType,
   BlogFaq,
@@ -202,6 +203,7 @@ const toPortfolio = (doc: Record<string, unknown>): IPortfolio => ({
   descp: richTextToHtml(doc.descp),
   image: toFileUploads(doc.images as MediaLike[]),
   active: doc.active !== false,
+  ...portfolioFields(doc),
 });
 
 /**
@@ -322,7 +324,9 @@ export const payloadReader: ContentReader = {
       depth: 1,
     });
     return serialisable(
-      docs.map((d) => toPortfolio(d as unknown as Record<string, unknown>))
+      sortPortfolio(
+        docs.map((d) => toPortfolio(d as unknown as Record<string, unknown>))
+      )
     );
   },
 

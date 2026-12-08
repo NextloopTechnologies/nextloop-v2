@@ -1,0 +1,550 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T08:00:50.054705+00:00",
+  "title": "Design System: Nextloop Technologies",
+  "extensions": {
+    "colorMeta": {
+      "signal-orange": {
+        "role": "primary",
+        "displayName": "Signal Orange",
+        "tonalRamp": [
+          "#7c2d12",
+          "#9a3412",
+          "#c2410c",
+          "#ea580c",
+          "#f97316",
+          "#fb923c",
+          "#fed7aa",
+          "#fff7ed"
+        ]
+      },
+      "signal-orange-deep": {
+        "role": "primary",
+        "displayName": "Signal Orange Deep",
+        "tonalRamp": [
+          "#7c2d12",
+          "#9a3412",
+          "#c2410c",
+          "#ea580c",
+          "#f97316",
+          "#fb923c",
+          "#fed7aa",
+          "#fff7ed"
+        ]
+      },
+      "signal-orange-text": {
+        "role": "primary",
+        "displayName": "Signal Orange Text",
+        "tonalRamp": [
+          "#7c2d12",
+          "#9a3412",
+          "#c2410c",
+          "#ea580c",
+          "#f97316",
+          "#fb923c",
+          "#fed7aa",
+          "#fff7ed"
+        ]
+      },
+      "ember": {
+        "role": "primary",
+        "displayName": "Ember",
+        "tonalRamp": [
+          "#7c2d12",
+          "#9a3412",
+          "#c2410c",
+          "#ea580c",
+          "#f97316",
+          "#fb923c",
+          "#fed7aa",
+          "#fff7ed"
+        ]
+      },
+      "ember-wash": {
+        "role": "primary",
+        "displayName": "Ember Wash",
+        "tonalRamp": [
+          "#7c2d12",
+          "#9a3412",
+          "#c2410c",
+          "#ea580c",
+          "#f97316",
+          "#fb923c",
+          "#fed7aa",
+          "#fff7ed"
+        ]
+      },
+      "void-black": {
+        "role": "neutral",
+        "displayName": "Void Black",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#6b7280",
+          "#9ca3af",
+          "#e5e7eb",
+          "#f9fafb"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#949494",
+          "#b2b2b2",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "paper-white": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#6b7280",
+          "#9ca3af",
+          "#e5e7eb",
+          "#f9fafb"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#949494",
+          "#b2b2b2",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#6b7280",
+          "#9ca3af",
+          "#e5e7eb",
+          "#f9fafb"
+        ]
+      },
+      "ink-body": {
+        "role": "neutral",
+        "displayName": "Ink Body",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#6b7280",
+          "#9ca3af",
+          "#e5e7eb",
+          "#f9fafb"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#6b7280",
+          "#9ca3af",
+          "#e5e7eb",
+          "#f9fafb"
+        ]
+      },
+      "rule-gray": {
+        "role": "neutral",
+        "displayName": "Rule Gray",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#6b7280",
+          "#9ca3af",
+          "#e5e7eb",
+          "#f9fafb"
+        ]
+      },
+      "alert-red": {
+        "role": "error",
+        "displayName": "Alert Red",
+        "tonalRamp": [
+          "#7f1d1d",
+          "#991b1b",
+          "#b91c1c",
+          "#dc2626",
+          "#ef4444",
+          "#f87171",
+          "#fecaca",
+          "#fef2f2"
+        ]
+      },
+      "ai-orange": {
+        "role": "primary",
+        "displayName": "AI Orange",
+        "tonalRamp": [
+          "#3e210f",
+          "#6c3713",
+          "#9e4b14",
+          "#d55f10",
+          "#ed823b",
+          "#eba77a",
+          "#f0d1bd",
+          "#f9f1eb"
+        ]
+      },
+      "ai-orange-deep": {
+        "role": "primary",
+        "displayName": "AI Orange Deep",
+        "tonalRamp": [
+          "#3e210f",
+          "#6c3613",
+          "#9f4a13",
+          "#d65c10",
+          "#ee803a",
+          "#eba67a",
+          "#f0d0bd",
+          "#f9f1eb"
+        ]
+      },
+      "ai-navy": {
+        "role": "neutral",
+        "displayName": "AI Navy",
+        "tonalRamp": [
+          "#192433",
+          "#273b58",
+          "#335280",
+          "#3c68aa",
+          "#628ac6",
+          "#93acd2",
+          "#c8d3e4",
+          "#eef1f6"
+        ]
+      },
+      "ai-navy-raised": {
+        "role": "neutral",
+        "displayName": "AI Navy Raised",
+        "tonalRamp": [
+          "#1b2432",
+          "#2a3c56",
+          "#37537c",
+          "#426aa4",
+          "#678cc0",
+          "#96adcf",
+          "#cad4e3",
+          "#eff2f6"
+        ]
+      },
+      "ai-paper": {
+        "role": "neutral",
+        "displayName": "AI Paper",
+        "tonalRamp": [
+          "#2f281e",
+          "#50432f",
+          "#735e40",
+          "#977a4e",
+          "#b59b73",
+          "#c7b79e",
+          "#e0d8cd",
+          "#f5f3f0"
+        ]
+      },
+      "ai-ink": {
+        "role": "neutral",
+        "displayName": "AI Ink",
+        "tonalRamp": [
+          "#1f252d",
+          "#333d4d",
+          "#45556e",
+          "#566d90",
+          "#7a8fae",
+          "#a2afc3",
+          "#cfd5de",
+          "#f0f2f4"
+        ]
+      },
+      "ai-muted": {
+        "role": "neutral",
+        "displayName": "AI Muted",
+        "tonalRamp": [
+          "#232629",
+          "#3a3e45",
+          "#505762",
+          "#66707f",
+          "#89919f",
+          "#abb1ba",
+          "#d3d5d9",
+          "#f1f2f3"
+        ]
+      },
+      "ai-rule": {
+        "role": "neutral",
+        "displayName": "AI Rule",
+        "tonalRamp": [
+          "#2b2721",
+          "#494236",
+          "#685d4a",
+          "#88785d",
+          "#a79881",
+          "#bfb5a6",
+          "#dcd7d1",
+          "#f4f3f1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The single hero H1, white on black with one or two orange words."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Centred band headings (H2) with an orange trailing phrase."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card, step and subsection headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Ledes and paragraphs in Ink Body."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Card copy, footer links, form fields."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Process-step names and small section labels, tracked wide."
+      },
+      "ai-heading": {
+        "displayName": "Ai Heading",
+        "purpose": "Headings on AI service pages (.nl-ai) only."
+      },
+      "ai-body": {
+        "displayName": "Ai Body",
+        "purpose": "Body copy on AI service pages (.nl-ai) only."
+      },
+      "hms-body": {
+        "displayName": "Hms Body",
+        "purpose": "All text on the HMS product page (.nl-hms), Hindi and English."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-lift",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "Resting white cards, logo tiles, service tiles."
+      },
+      {
+        "name": "control-float",
+        "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "purpose": "Round white slider arrows."
+      },
+      {
+        "name": "hover-rise",
+        "value": "0 25px 50px -12px rgb(0 0 0 / 0.25)",
+        "purpose": "Service tile on hover only."
+      },
+      {
+        "name": "ai-warm-glow",
+        "value": "0 16px 36px rgba(242, 106, 16, 0.14)",
+        "purpose": "AI-family featured cards."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 3px rgba(249, 115, 22, 0.25)",
+        "purpose": "HMS focus treatment."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-standard",
+        "value": "300ms ease-in-out",
+        "purpose": "Card lift, colour and shadow changes on hover."
+      },
+      {
+        "name": "state-quick",
+        "value": "200ms ease",
+        "purpose": "Link and button colour changes."
+      },
+      {
+        "name": "image-zoom",
+        "value": "500ms ease",
+        "purpose": "Photo scale to 110% inside service tiles."
+      },
+      {
+        "name": "process-spin",
+        "value": "8s / 12s linear infinite",
+        "purpose": "Rotating outline squares behind process icons."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "olg",
+        "value": "1100px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "2xl",
+        "value": "1536px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Pill CTA for the nav and hero; the one orange action per band.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Contact Us <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;background:#f97316;color:#fff;padding:12px 20px;border-radius:9999px;font:400 16px/24px ui-sans-serif, system-ui, sans-serif;text-decoration:none;transition:background-color .2s} .ds-btn-primary:hover{background:#ea580c} .ds-btn-primary:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #f97316}"
+    },
+    {
+      "name": "Form Submit Button",
+      "kind": "button",
+      "refersTo": "button-submit",
+      "description": "Full-width submit for lead and popup forms.",
+      "html": "<button class=\"ds-btn-submit\" type=\"button\">Get Free Consultation</button>",
+      "css": ".ds-btn-submit{width:100%;padding:16px;border:none;border-radius:12px;background:#f97316;color:#fff;font:700 16px/24px ui-sans-serif, system-ui, sans-serif;cursor:pointer;transition:opacity .15s} .ds-btn-submit:hover{opacity:.9} .ds-btn-submit:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #f97316} .ds-btn-submit:disabled{opacity:.7;cursor:not-allowed}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Lead-form input with a stacked label and orange focus ring.",
+      "html": "<label class=\"ds-field\"><span>Work email</span><input class=\"ds-input\" type=\"email\" placeholder=\"you@company.com\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:8px;font:400 14px/20px ui-sans-serif, system-ui, sans-serif;color:#4b5563;max-width:360px} .ds-input{width:100%;box-sizing:border-box;border:1px solid #d1d5db;border-radius:12px;padding:12px 16px;font:400 14px/20px ui-sans-serif, system-ui, sans-serif;color:#374151;background:#fff} .ds-input::placeholder{color:#9ca3af} .ds-input:focus,.ds-input:focus-visible{outline:none;box-shadow:0 0 0 2px #f97316;border-color:#f97316}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-dropdown",
+      "description": "Transparent nav over the black hero; active link in orange, CTA pill at the end.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-logo\">nextloop</span><ul><li><a class=\"is-active\" href=\"#\">Home</a></li><li><a href=\"#\">About us</a></li><li><a href=\"#\">Services</a></li><li><a href=\"#\">Careers</a></li></ul><a class=\"ds-nav-cta\" href=\"#\">Contact Us <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:24px;background:#000;padding:16px 24px;font:400 14px/20px ui-sans-serif, system-ui, sans-serif} .ds-nav-logo{color:#fff;font-weight:700;margin-right:auto} .ds-nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0} .ds-nav a{color:#fff;text-decoration:none;transition:color .2s} .ds-nav a:hover,.ds-nav a.is-active{color:#f97316} .ds-nav a:focus-visible{outline:2px solid #f97316;outline-offset:4px;border-radius:4px} .ds-nav .ds-nav-cta{display:inline-flex;align-items:center;gap:8px;background:#f97316;color:#fff;padding:12px 20px;border-radius:9999px} .ds-nav .ds-nav-cta:hover{background:#ea580c;color:#fff}"
+    },
+    {
+      "name": "Testimonial Card",
+      "kind": "card",
+      "refersTo": "card-testimonial",
+      "description": "White lifted card on a dark band: client on the left, quote on the right.",
+      "html": "<div class=\"ds-band-dark\"><figure class=\"ds-testimonial\"><figcaption><strong>Client Name</strong><span>Role, Company</span></figcaption><blockquote><span class=\"ds-q\">&ldquo;</span>Delivered the project on time, meeting the client&rsquo;s expectations.</blockquote></figure></div>",
+      "css": ".ds-band-dark{background:#1d1d1d;padding:32px} .ds-testimonial{margin:0 auto;max-width:640px;display:flex;gap:24px;align-items:center;background:#fff;border-radius:8px;padding:24px 20px;box-shadow:0 10px 15px -3px rgb(0 0 0/.1),0 4px 6px -4px rgb(0 0 0/.1);font:400 14px/20px ui-sans-serif, system-ui, sans-serif;color:#111827} .ds-testimonial figcaption{display:flex;flex-direction:column;text-align:center;min-width:160px} .ds-testimonial figcaption span{color:#4b5563;font-size:12px} .ds-testimonial blockquote{margin:0;text-align:center} .ds-q{display:block;color:#f97316;font-size:40px;line-height:1;font-weight:700}"
+    },
+    {
+      "name": "Client Logo Tile",
+      "kind": "card",
+      "refersTo": "tile-client-logo",
+      "description": "Soft 24px squircle holding one client logo.",
+      "html": "<div class=\"ds-logo-tile\"><span>LOGO</span></div>",
+      "css": ".ds-logo-tile{display:flex;align-items:center;justify-content:center;width:110px;height:110px;padding:8px;box-sizing:border-box;background:#fff;border:1px solid #e5e7eb;border-radius:24px;box-shadow:0 10px 15px -3px rgb(0 0 0/.1),0 4px 6px -4px rgb(0 0 0/.1);font:700 14px ui-sans-serif, system-ui, sans-serif;color:#111827;transition:transform .3s} .ds-logo-tile:hover{transform:translateY(-4px)}"
+    },
+    {
+      "name": "Service Tile",
+      "kind": "custom",
+      "refersTo": "tile-service",
+      "description": "Dark photographic service card with black scrim; rises and zooms on hover.",
+      "html": "<a class=\"ds-service-tile\" href=\"#\"><span class=\"ds-service-img\"></span><span class=\"ds-service-scrim\"></span><span class=\"ds-service-title\">AI Automation</span></a>",
+      "css": ".ds-service-tile{position:relative;display:block;width:360px;height:210px;border-radius:16px;overflow:hidden;box-shadow:0 10px 15px -3px rgb(0 0 0/.1),0 4px 6px -4px rgb(0 0 0/.1);transition:transform .3s,box-shadow .3s;text-decoration:none} .ds-service-img{position:absolute;inset:0;background:radial-gradient(circle at 30% 40%,#1e3a5f,#0a0a0a 70%);transition:transform .5s} .ds-service-scrim{position:absolute;inset:0;background:linear-gradient(to top,rgb(0 0 0/.9),rgb(0 0 0/.5),rgb(0 0 0/.2))} .ds-service-title{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 16px;color:#fff;font:600 16px/24px ui-sans-serif, system-ui, sans-serif;text-align:center} .ds-service-tile:hover{transform:translateY(-4px);box-shadow:0 25px 50px -12px rgb(0 0 0/.25)} .ds-service-tile:hover .ds-service-img{transform:scale(1.1)} .ds-service-tile:focus-visible{outline:2px solid #f97316;outline-offset:3px}"
+    },
+    {
+      "name": "AI Family Button",
+      "kind": "button",
+      "refersTo": "ai-button",
+      "description": "Primary action on AI service pages (.nl-ai) only, with outline sibling.",
+      "html": "<div class=\"ds-ai-row\"><a class=\"ds-ai-btn\" href=\"#\">Book an AI Consultation</a><a class=\"ds-ai-btn ds-ai-btn-o\" href=\"#\">Explore Use Cases</a></div>",
+      "css": ".ds-ai-row{display:flex;gap:12px;flex-wrap:wrap;background:#0f1b2d;padding:24px} .ds-ai-btn{display:inline-block;background:#f26a10;color:#fff;padding:12px 24px;border:2px solid #f26a10;border-radius:6px;font:600 15px/1.4 Manrope,system-ui,sans-serif;text-decoration:none;transition:background-color .2s,border-color .2s} .ds-ai-btn:hover{background:#c9540a;border-color:#c9540a} .ds-ai-btn-o{background:transparent;border-color:currentColor} .ds-ai-btn-o:hover{background:rgba(127,127,127,.15);border-color:currentColor} .ds-ai-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Signal on Black",
+    "overview": "The site is a dark field with one bright signal. Full-width bands alternate between near-black and white. The hero is a black video with white type. Orange marks only the things that matter: a key word in each heading, the one call to action, a stat, an icon. The orange works because it is rare and set against black or white, so a single accent word reads as a direction rather than decoration.\n\nDensity is generous and marketing-paced. Each band is a single idea: a centred heading with one orange phrase, a short centred lede, then a grid, slider or row of proof. Type is the system sans, set heavy and tight for headings and slightly airy for body. Surfaces are confident and tactile: pill buttons, lifted white cards with soft large shadows, and dark photographic tiles that rise and zoom on hover. The page should feel clickable and alive without becoming loud.\n\nThe main site is the core of the system. Two page families run their own scoped versions of it and are sanctioned variants, not drift. The **AI service pages** (`.nl-ai`) use Manrope and Source Sans on deep navy and warm paper, with a slightly redder orange. The **Hospital Management Software page** (`.nl-hms`) uses Noto Sans for Hindi and English, with the core orange and accessible text tones. Both keep the invariants below: an orange signal on dark or white fields, alternating banding, and rounded, obviously pressable actions.",
+    "keyCharacteristics": [
+      "Alternating full-width black (#000 / #1d1d1d) and white or mist bands; never a mid-tone page.",
+      "One orange phrase per heading, written as a `<span>` inside the H1/H2, sometimes italic in the hero.",
+      "Pill-shaped orange primary actions; white cards lifted by soft, large shadows.",
+      "Dark photographic service tiles with a black gradient scrim and centred white titles.",
+      "System sans throughout the core; the variant families bring their own webfonts via `next/font`."
+    ],
+    "rules": [
+      {
+        "name": "The One Signal Rule",
+        "body": "Each band carries one orange idea: an accent phrase, a primary button, or a figure. If two oranges compete in one viewport, one of them becomes ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Small Orange Rule",
+        "body": "Orange text under 24px on a light background uses Signal Orange Text (#c2410c), never #f97316.",
+        "section": "colors"
+      },
+      {
+        "name": "The Accent Phrase Rule",
+        "body": "Every H1 and H2 splits into a plain ink or white part and one orange phrase. The orange phrase is the noun the visitor came for (\"Custom Software\", \"Case Studies\", \"Clients Say\").",
+        "section": "typography"
+      },
+      {
+        "name": "The One H1 Rule",
+        "body": "Exactly one H1 per page, carried by the hero. This is an SEO commitment as well as a visual one.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lift-on-Intent Rule",
+        "body": "Shadows grow only in response to hover or focus. A resting card never wears `shadow-2xl`.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** alternate full-width black and white (or Mist) bands, and give every band a centred heading with one orange accent phrase.",
+      "**Do** keep orange to one idea per band, following the One Signal Rule.",
+      "**Do** use Signal Orange Text (#c2410c) for any small orange text, link or icon on a light background.",
+      "**Do** use pill buttons (9999px) for primary actions and darken them to #ea580c on hover.",
+      "**Do** lift white cards with `shadow-lg` and let them rise on hover; keep the dark photographic service tiles with their black scrim.",
+      "**Do** keep AI-service work inside the `.nl-ai` family (Manrope + Source Sans, navy, AI Orange) and HMS work inside `.nl-hms`. Keep core pages on the system sans.",
+      "**Do** keep exactly one H1 per page and render all band content on the server."
+    ],
+    "donts": [
+      "**Don't** set body-size white text on a #f97316 fill (2.8:1). The existing Contact Us pill does this. New fills either use black text (as on the HMS page), deepen to #c2410c, or are large and bold.",
+      "**Don't** mix the core orange (#f97316) and AI Orange (#f26a10) on the same page.",
+      "**Don't** introduce mid-gray page backgrounds or a third accent hue. The only gradient besides the scrims is the process line's orange-to-yellow.",
+      "**Don't** square off corners on actions or cards; the system has no 0px radius.",
+      "**Don't** leave a resting card at hover depth (`shadow-2xl`)."
+    ]
+  }
+}
