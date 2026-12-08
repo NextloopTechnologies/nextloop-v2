@@ -52,7 +52,7 @@ const ProjectGrid: React.FC<{
   };
 
   const pill = (active: boolean) =>
-    `inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 ${
+    `inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700 ${
       active
         ? 'bg-gray-900 text-white'
         : 'bg-white text-gray-800 ring-1 ring-gray-300 hover:bg-gray-100 hover:ring-gray-400'

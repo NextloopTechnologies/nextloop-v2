@@ -8,8 +8,9 @@ import ProjectVisual from './ProjectVisual';
 import { portfolioPath } from '../../lib/content/portfolio';
 import { IPortfolio } from '../../types';
 
+/* The ::after widens the tap target to 44px without moving the layout. */
 const textLink =
-  'font-semibold text-orange-700 underline decoration-2 underline-offset-4 hover:text-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500';
+  "relative font-semibold text-orange-700 underline decoration-2 underline-offset-4 after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-[''] hover:text-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700";
 
 /**
  * A featured case study, shown whole on the index: industry, problem, what we
@@ -39,12 +40,12 @@ const FeaturedCaseStudy: React.FC<{ project: IPortfolio; index: number }> = ({
           <ProjectTags project={project} />
           <h3
             id={headingId}
-            className='text-balance text-3xl font-bold leading-[1.1] tracking-tight text-gray-900 md:text-[2.75rem]'
+            className='text-balance text-2xl font-bold leading-[1.15] tracking-tight text-gray-900 md:text-[1.875rem]'
           >
             <Link
               href={portfolioPath(project)}
               onClick={onCaseClick}
-              className='rounded-sm hover:text-orange-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500'
+              className='rounded-sm hover:text-orange-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700'
             >
               {project.title}
             </Link>

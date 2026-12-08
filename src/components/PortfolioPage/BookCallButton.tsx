@@ -43,7 +43,7 @@ const BookCallButton: React.FC<{
     rel='noopener noreferrer'
     tabIndex={tabIndex}
     onClick={() => trackBookCall(location)}
-    className={`group/cta inline-flex items-center justify-center gap-2 rounded-full bg-orange-500 font-semibold text-black transition-[background-color,transform] duration-200 hover:bg-orange-600 active:scale-[0.98] motion-reduce:active:scale-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500 ${
+    className={`group/cta inline-flex items-center justify-center gap-2 rounded-full bg-orange-500 font-semibold text-black transition-[background-color,transform] duration-200 hover:bg-orange-600 active:scale-[0.98] motion-reduce:active:scale-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700 ${
       size === 'lg' ? 'px-7 py-4 text-lg' : 'px-5 py-3 text-base'
     } ${className}`}
   >

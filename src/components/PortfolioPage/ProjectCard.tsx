@@ -36,6 +36,7 @@ const ProjectCard: React.FC<{ project: IPortfolio }> = ({ project }) => {
             project={project}
             sizes='(min-width: 768px) 40vw, 90vw'
             className='[transform:translateZ(36px)]'
+            uniform
           />
         </div>
 
@@ -44,12 +45,12 @@ const ProjectCard: React.FC<{ project: IPortfolio }> = ({ project }) => {
           <div className='flex flex-col gap-2'>
             <h3
               id={headingId}
-              className='text-balance text-2xl font-bold leading-snug tracking-tight text-gray-900'
+              className='text-balance text-2xl font-bold leading-snug tracking-tight text-gray-900 md:text-[1.625rem]'
             >
               <Link
                 href={portfolioPath(project)}
                 onClick={onCaseClick}
-                className='rounded-sm hover:text-orange-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500'
+                className='rounded-sm hover:text-orange-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700'
               >
                 {project.title}
               </Link>
@@ -72,7 +73,7 @@ const ProjectCard: React.FC<{ project: IPortfolio }> = ({ project }) => {
               <Link
                 href={portfolioPath(project)}
                 onClick={onCaseClick}
-                className='font-semibold text-orange-700 underline decoration-2 underline-offset-4 hover:text-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500'
+                className="relative font-semibold text-orange-700 underline decoration-2 underline-offset-4 after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-[''] hover:text-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700"
                 aria-label={`Read the case study: ${project.title}`}
               >
                 Read the case study

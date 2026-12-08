@@ -13,6 +13,7 @@ import BookCallButton from '../../components/PortfolioPage/BookCallButton';
 import { CaseTransitionStyles } from '../../components/PortfolioPage/caseTransition';
 import FeaturedCaseStudy from '../../components/PortfolioPage/FeaturedCaseStudy';
 import HeroStack from '../../components/PortfolioPage/HeroStack';
+import PortfolioPageStyles from '../../components/PortfolioPage/PageStyles';
 import ProcessSteps from '../../components/PortfolioPage/ProcessSteps';
 import ProjectGrid from '../../components/PortfolioPage/ProjectGrid';
 import ResultsStrip from '../../components/PortfolioPage/ResultsStrip';
@@ -84,7 +85,7 @@ const BandHeading: React.FC<{
 }> = ({ id, lead, accent, tone = 'light', className = '' }) => (
   <h2
     id={id}
-    className={`text-balance text-3xl font-bold leading-[1.1] tracking-tight md:text-5xl ${
+    className={`text-balance text-[2rem] font-bold leading-[1.1] tracking-tight md:text-5xl ${
       tone === 'dark' ? 'text-white' : 'text-gray-900'
     } ${className}`}
   >
@@ -136,6 +137,7 @@ const Portfolio: React.FC<{
 
       <main className='selection:bg-orange-500 selection:text-black'>
         <CaseTransitionStyles />
+        <PortfolioPageStyles />
         {/* Hero */}
         <section
           data-sticky-cta-hide=''
@@ -158,7 +160,7 @@ const Portfolio: React.FC<{
                 <BookCallButton size='lg' location='hero' />
                 <a
                   href='#featured-heading'
-                  className='font-semibold text-white underline decoration-white/40 decoration-2 underline-offset-[6px] hover:decoration-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500'
+                  className="relative font-semibold text-white underline decoration-white/40 decoration-2 underline-offset-[6px] after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-[''] hover:decoration-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500"
                 >
                   See the work
                 </a>
@@ -282,7 +284,7 @@ const Portfolio: React.FC<{
                 <BookCallButton location='founders' />
                 <Link
                   href='/services/it-staff-augmentation/'
-                  className='font-semibold text-orange-700 underline decoration-2 underline-offset-4 hover:text-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500'
+                  className="relative font-semibold text-orange-700 underline decoration-2 underline-offset-4 after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-[''] hover:text-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700"
                 >
                   How staff augmentation works
                 </Link>
@@ -299,7 +301,7 @@ const Portfolio: React.FC<{
                         aria-hidden='true'
                       />
                     </span>
-                    <h3 className='text-xl font-semibold text-gray-900'>
+                    <h3 className='text-2xl font-semibold text-gray-900'>
                       {p.title}
                     </h3>
                     <p className='leading-relaxed text-gray-700'>{p.body}</p>

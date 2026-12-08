@@ -87,29 +87,46 @@ export const useReveal = (
 
     setState('hidden');
     const inset = Math.round(Math.min(Math.max(amount, 0), 0.2) * 100);
+    let done = false;
+    const stop = () => {
+      done = true;
+      io.disconnect();
+      window.removeEventListener('scrollend', onScrollEnd);
+      window.removeEventListener('beforeprint', reveal);
+    };
+    const show = () => {
+      if (done) return;
+      stop();
+      // Two frames: one to commit the hidden state, one to transition out of it.
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => setState('shown'))
+      );
+    };
     const io = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          // Two frames: one to commit the hidden state, one to transition out of it.
-          requestAnimationFrame(() =>
-            requestAnimationFrame(() => setState('shown'))
-          );
-          io.disconnect();
-        }
+        if (entries.some((e) => e.isIntersecting)) show();
       },
       { threshold: 0, rootMargin: `0px 0px -${inset}% 0px` }
     );
-    io.observe(el);
+    // A backstop for an observer that never calls back (a blocked or broken
+    // script, a throttled background tab): once scrolling stops, anything that
+    // has reached the trigger line is shown, so content is never left hidden.
+    const onScrollEnd = () => {
+      if (
+        el.getBoundingClientRect().top <
+        window.innerHeight * (1 - inset / 100)
+      )
+        show();
+    };
     // Printing shows the page as it is, so reveal anything not yet reached.
     const reveal = () => {
-      io.disconnect();
+      stop();
       setState('shown');
     };
+    io.observe(el);
+    window.addEventListener('scrollend', onScrollEnd, { passive: true });
     window.addEventListener('beforeprint', reveal);
-    return () => {
-      io.disconnect();
-      window.removeEventListener('beforeprint', reveal);
-    };
+    return stop;
   }, [allowed, amount, ref]);
 
   return state;

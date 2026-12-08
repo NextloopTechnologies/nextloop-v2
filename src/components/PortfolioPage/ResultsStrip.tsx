@@ -44,7 +44,7 @@ const ResultsStrip: React.FC<{ projects: IPortfolio[] }> = ({ projects }) => {
         <div className='mb-12 flex flex-col gap-5 md:mb-14 lg:flex-row lg:items-end lg:justify-between lg:gap-16'>
           <h2
             id='results-strip-heading'
-            className='text-balance text-3xl font-bold leading-[1.1] tracking-tight text-gray-900 md:text-5xl'
+            className='text-balance text-[2rem] font-bold leading-[1.1] tracking-tight text-gray-900 md:text-5xl'
           >
             The work, in <span className='text-orange-600'>numbers</span>
           </h2>
@@ -64,7 +64,7 @@ const ResultsStrip: React.FC<{ projects: IPortfolio[] }> = ({ projects }) => {
               </dl>
               <Link
                 href={portfolioPath(r.project)}
-                className="relative self-start rounded-sm text-sm font-semibold after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] text-orange-700 underline decoration-2 underline-offset-4 hover:text-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500"
+                className="relative self-start rounded-sm text-sm font-semibold after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] text-orange-700 underline decoration-2 underline-offset-4 hover:text-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700"
               >
                 {r.project.industry ?? 'Case study'}
                 <span className='sr-only'>: {r.project.title}</span>

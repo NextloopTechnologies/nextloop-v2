@@ -172,8 +172,9 @@ const AnimatedFrame: React.FC<
     target: React.RefObject<HTMLDivElement | null>;
     mode: 'scroll' | 'settle';
     facing: 'left' | 'right';
+    room: string;
   }
-> = ({ target, mode, facing, ...frame }) => {
+> = ({ target, mode, facing, room, ...frame }) => {
   const posed = useMotionValue(0);
   const k = useSpring(posed, { stiffness: 38, damping: 14 });
   const { scrollYProgress } = useScroll({
@@ -201,7 +202,7 @@ const AnimatedFrame: React.FC<
 
   return (
     <motion.div
-      className={`relative ${frame.phone ? 'pb-[9%] pr-[11%]' : ''}`}
+      className={`relative ${room}`}
       style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
     >
       <Devices {...frame} phoneZ={phoneZ} />
@@ -231,6 +232,11 @@ const ProjectVisual: React.FC<{
   mode?: 'flat' | 'scroll' | 'settle';
   facing?: 'left' | 'right';
   transitionName?: string;
+  /**
+   * Reserve the phone's room even when there is no phone, with the window
+   * centred, so frames in one grid row are the same size.
+   */
+  uniform?: boolean;
 }> = ({
   project,
   priority = false,
@@ -239,8 +245,10 @@ const ProjectVisual: React.FC<{
   mode = 'flat',
   facing = 'left',
   transitionName,
+  uniform = false,
 }) => {
   const phone = hasMobileApp(project);
+  const room = phone ? 'pb-[9%] pr-[11%]' : uniform ? 'px-[5.5%] pb-[9%]' : '';
   const hasImage = !!firstImageUrl(project.image);
   const rich = useRichMotion();
   const ref = useRef<HTMLDivElement>(null);
@@ -265,9 +273,15 @@ const ProjectVisual: React.FC<{
       }
     >
       {rich && mode !== 'flat' ? (
-        <AnimatedFrame target={ref} mode={mode} facing={facing} {...frame} />
+        <AnimatedFrame
+          target={ref}
+          mode={mode}
+          facing={facing}
+          room={room}
+          {...frame}
+        />
       ) : (
-        <div className={`relative ${phone ? 'pb-[9%] pr-[11%]' : ''}`}>
+        <div className={`relative ${room}`}>
           <Devices {...frame} />
         </div>
       )}

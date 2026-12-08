@@ -57,6 +57,8 @@ const CountUp: React.FC<{ value: string }> = ({ value }) => {
       (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
         io.disconnect();
+        // The count is running, so the backstop below must not cut it short.
+        window.removeEventListener('scrollend', onScrollEnd);
         const controls = animate(0, parts.number, {
           duration: 1.4,
           ease: EASE_OUT,
@@ -74,11 +76,19 @@ const CountUp: React.FC<{ value: string }> = ({ value }) => {
       stop?.();
       setShown(value);
     };
+    // If the observer never calls back (a blocked or broken script), the
+    // figure would sit at 0. Once scrolling stops with it on screen, it shows
+    // the real value instead.
+    const onScrollEnd = () => {
+      if (el.getBoundingClientRect().top < window.innerHeight) settle();
+    };
     window.addEventListener('beforeprint', settle);
+    window.addEventListener('scrollend', onScrollEnd, { passive: true });
     return () => {
       io.disconnect();
       stop?.();
       window.removeEventListener('beforeprint', settle);
+      window.removeEventListener('scrollend', onScrollEnd);
     };
   }, [allowed, value]);
 

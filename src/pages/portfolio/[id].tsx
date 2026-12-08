@@ -9,6 +9,7 @@ import {
   CaseTransitionStyles,
   useCaseLinkTransition,
 } from '../../components/PortfolioPage/caseTransition';
+import PortfolioPageStyles from '../../components/PortfolioPage/PageStyles';
 import {
   ClientLine,
   ProjectTags,
@@ -34,8 +35,9 @@ type Props = {
   next: Pick<IPortfolio, 'id' | 'slug' | 'title' | 'industry'> | null;
 };
 
+/* The ::after widens the tap target to 44px without moving the layout. */
 const linkClass =
-  'font-semibold text-orange-700 underline decoration-2 underline-offset-4 hover:text-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500';
+  "relative font-semibold text-orange-700 underline decoration-2 underline-offset-4 after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-[''] hover:text-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700";
 
 /** One row of the "At a glance" list; a TODO value renders as a marked placeholder. */
 const Fact: React.FC<{ term: string; value?: React.ReactNode }> = ({
@@ -88,6 +90,7 @@ const PortfolioID: React.FC<Props> = ({ data, next }) => {
 
       <main className='selection:bg-orange-500 selection:text-black'>
         <CaseTransitionStyles />
+        <PortfolioPageStyles />
         {/* Hero */}
         <section
           data-sticky-cta-hide=''
@@ -175,8 +178,10 @@ const PortfolioID: React.FC<Props> = ({ data, next }) => {
           </section>
         ) : null}
 
-        {/* Body + at a glance */}
-        <section className='bg-white py-16 md:py-24'>
+        {/* Body + at a glance. globals.css gives every section overflow:
+            hidden, which makes the section the sticky card's scroll box: the
+            card then sits 112px low and never sticks. Clip does not. */}
+        <section className='overflow-clip bg-white py-16 md:py-24'>
           <div className='mx-auto grid max-w-7xl gap-14 px-5 md:px-8 lg:grid-cols-12 lg:gap-16'>
             <div className='flex flex-col gap-16 lg:col-span-8'>
               {data.problem && (
@@ -201,7 +206,7 @@ const PortfolioID: React.FC<Props> = ({ data, next }) => {
                         key={b.title}
                         className='flex flex-col gap-2 border-t-2 border-gray-900 pt-4'
                       >
-                        <h3 className='text-lg font-semibold leading-snug text-gray-900'>
+                        <h3 className='text-xl font-semibold leading-snug text-gray-900'>
                           {b.title}
                         </h3>
                         <p className='leading-relaxed text-gray-700'>
@@ -236,7 +241,7 @@ const PortfolioID: React.FC<Props> = ({ data, next }) => {
               >
                 <h2
                   id='glance-heading'
-                  className='mb-5 text-lg font-semibold text-gray-900'
+                  className='mb-5 text-[1.625rem] font-bold tracking-tight text-gray-900'
                 >
                   At a glance
                 </h2>
@@ -316,7 +321,7 @@ const PortfolioID: React.FC<Props> = ({ data, next }) => {
                 <Link
                   href={portfolioPath(next)}
                   onClick={onCaseClick}
-                  className='group flex max-w-xl flex-col gap-1 rounded-sm text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500 sm:text-right'
+                  className='group flex max-w-xl flex-col gap-1 rounded-sm text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700 sm:text-right'
                 >
                   <span className='text-sm text-gray-600'>Next case study</span>
                   <span className='text-lg font-semibold text-gray-900 group-hover:text-orange-700'>
