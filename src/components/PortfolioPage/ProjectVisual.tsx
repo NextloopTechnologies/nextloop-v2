@@ -9,6 +9,7 @@ import {
 import Image from 'next/image';
 import React, { useEffect, useRef } from 'react';
 
+import { portfolioImageLoader } from './imageLoader';
 import { useRichMotion } from './motion';
 import Todo from './Todo';
 import { IPortfolio } from '../../types';
@@ -59,6 +60,7 @@ const Screen: React.FC<{
   if (src) {
     return (
       <Image
+        loader={portfolioImageLoader}
         src={src}
         alt=''
         fill
