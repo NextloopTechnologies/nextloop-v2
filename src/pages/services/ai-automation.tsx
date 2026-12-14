@@ -4,6 +4,12 @@ import React from 'react';
 
 import AiLeadForm from '../../components/AiServicePages/AiLeadForm';
 import AiServiceShell from '../../components/AiServicePages/AiServiceShell';
+import { AI_AUTOMATION_HERO_SVG } from '../../components/AiServicePages/heroVisuals';
+import {
+  NlvBadge,
+  NlvHeroBg,
+  NlvIcon,
+} from '../../components/AiServicePages/NlvVisuals';
 import BlogSection from '../../components/BlogSection';
 import { BlogData } from '../../types';
 import { fetchLatestBlogs } from '../../utils/fetchBlogdata';
@@ -81,7 +87,8 @@ const jsonLd = [
 
 const AiAutomation: React.FC<{ blogData: BlogData[] }> = ({ blogData }) => (
   <AiServiceShell title={TITLE} description={DESC} jsonLd={jsonLd}>
-    <div className='hero'>
+    <div className='hero nlv-hero'>
+      <NlvHeroBg markup={AI_AUTOMATION_HERO_SVG} />
       <div className='w'>
         <div>
           <h1>
@@ -154,6 +161,7 @@ const AiAutomation: React.FC<{ blogData: BlogData[] }> = ({ blogData }) => (
         </p>
         <div className='why'>
           <div>
+            <NlvIcon name='nlv-lock' />
             <h3>Private, closed-loop architecture</h3>
             <p>
               We deploy models in your own AWS or Azure account. Your data is
@@ -162,6 +170,7 @@ const AiAutomation: React.FC<{ blogData: BlogData[] }> = ({ blogData }) => (
             </p>
           </div>
           <div>
+            <NlvIcon name='nlv-filesearch' />
             <h3>Answers grounded in your documents</h3>
             <p>
               Using retrieval-augmented generation (RAG), our AI answers only
@@ -170,6 +179,7 @@ const AiAutomation: React.FC<{ blogData: BlogData[] }> = ({ blogData }) => (
             </p>
           </div>
           <div>
+            <NlvIcon name='nlv-plug' />
             <h3>Seamless tech stack integration</h3>
             <p>
               We don&apos;t ask you to buy new platforms. Our AI integration
@@ -178,6 +188,7 @@ const AiAutomation: React.FC<{ blogData: BlogData[] }> = ({ blogData }) => (
             </p>
           </div>
           <div>
+            <NlvIcon name='nlv-users' />
             <h3>In-house AI engineers</h3>
             <p>
               Every project is built by full-time Nextloop engineers, not
@@ -343,6 +354,7 @@ const AiAutomation: React.FC<{ blogData: BlogData[] }> = ({ blogData }) => (
         </div>
         <div>
           <div className='it'>
+            <NlvIcon name='nlv-server' />
             <h3>Deployed in your private cloud</h3>
             <p>
               Models, vector databases and pipelines run inside your own AWS or
@@ -351,6 +363,7 @@ const AiAutomation: React.FC<{ blogData: BlogData[] }> = ({ blogData }) => (
             </p>
           </div>
           <div className='it'>
+            <NlvIcon name='nlv-eyeoff' />
             <h3>No training on your data</h3>
             <p>
               We use enterprise model endpoints with zero data retention.
@@ -358,6 +371,7 @@ const AiAutomation: React.FC<{ blogData: BlogData[] }> = ({ blogData }) => (
             </p>
           </div>
           <div className='it'>
+            <NlvIcon name='nlv-key' />
             <h3>Access control &amp; audit logs</h3>
             <p>
               Role-based permissions mean staff only see what they&apos;re
@@ -378,7 +392,7 @@ const AiAutomation: React.FC<{ blogData: BlogData[] }> = ({ blogData }) => (
         </p>
         <div className='svc'>
           <div>
-            <i>A</i>
+            <NlvBadge name='nlv-docscan' />
             <div>
               <h3>Intelligent Document Processing (OCR &amp; NLP)</h3>
               <p>
@@ -391,7 +405,7 @@ const AiAutomation: React.FC<{ blogData: BlogData[] }> = ({ blogData }) => (
             </div>
           </div>
           <div>
-            <i>B</i>
+            <NlvBadge name='nlv-bot' />
             <div>
               <h3>Custom AI Agent Development &amp; Copilots</h3>
               <p>
@@ -405,7 +419,7 @@ const AiAutomation: React.FC<{ blogData: BlogData[] }> = ({ blogData }) => (
             </div>
           </div>
           <div>
-            <i>C</i>
+            <NlvBadge name='nlv-plug' />
             <div>
               <h3>AI-Driven System Integration</h3>
               <p>
@@ -417,7 +431,7 @@ const AiAutomation: React.FC<{ blogData: BlogData[] }> = ({ blogData }) => (
             </div>
           </div>
           <div>
-            <i>D</i>
+            <NlvBadge name='nlv-compass' />
             <div>
               <h3>AI Strategy &amp; Consulting</h3>
               <p>
@@ -428,7 +442,7 @@ const AiAutomation: React.FC<{ blogData: BlogData[] }> = ({ blogData }) => (
             </div>
           </div>
           <div>
-            <i>E</i>
+            <NlvBadge name='nlv-flow' />
             <div>
               <h3>Agentic Workflow Automation</h3>
               <p>
@@ -460,6 +474,7 @@ const AiAutomation: React.FC<{ blogData: BlogData[] }> = ({ blogData }) => (
         </p>
         <div className='nl-cap-grid'>
           <div className='nl-cap-card'>
+            <NlvIcon name='nlv-scale' />
             <h3>Legal &amp; Compliance</h3>
             <small>Case study: Jhana</small>
             <ul>
@@ -469,6 +484,7 @@ const AiAutomation: React.FC<{ blogData: BlogData[] }> = ({ blogData }) => (
             </ul>
           </div>
           <div className='nl-cap-card'>
+            <NlvIcon name='nlv-cap' />
             <h3>EdTech &amp; Operations</h3>
             <small>Case study: TryArk</small>
             <ul>
@@ -478,6 +494,7 @@ const AiAutomation: React.FC<{ blogData: BlogData[] }> = ({ blogData }) => (
             </ul>
           </div>
           <div className='nl-cap-card'>
+            <NlvIcon name='nlv-briefcase' />
             <h3>Finance &amp; Administration</h3>
             <ul>
               <li>Automated invoice extraction</li>
@@ -503,6 +520,7 @@ const AiAutomation: React.FC<{ blogData: BlogData[] }> = ({ blogData }) => (
         </p>
         <div className='mods'>
           <div>
+            <NlvIcon name='nlv-compass' />
             <h3>AI Audit &amp; Roadmap</h3>
             <p>
               A fixed-scope review of your workflows and data, ending with a
@@ -511,6 +529,7 @@ const AiAutomation: React.FC<{ blogData: BlogData[] }> = ({ blogData }) => (
             </p>
           </div>
           <div>
+            <NlvIcon name='nlv-flask' />
             <h3>Pilot Project</h3>
             <p>
               One workflow automated end to end on your real data, with agreed
@@ -519,6 +538,7 @@ const AiAutomation: React.FC<{ blogData: BlogData[] }> = ({ blogData }) => (
             </p>
           </div>
           <div>
+            <NlvIcon name='nlv-rocket' />
             <h3>Full Deployment &amp; Managed AI</h3>
             <p>
               Production rollout across teams and systems, plus ongoing
@@ -590,6 +610,7 @@ const AiAutomation: React.FC<{ blogData: BlogData[] }> = ({ blogData }) => (
         </p>
         <div className='nl-cards'>
           <div className='nl-card'>
+            <NlvIcon name='nlv-chip' size='sm' />
             <h3>Foundational models</h3>
             <div className='nl-chips'>
               <span>OpenAI</span>
@@ -598,6 +619,7 @@ const AiAutomation: React.FC<{ blogData: BlogData[] }> = ({ blogData }) => (
             </div>
           </div>
           <div className='nl-card'>
+            <NlvIcon name='nlv-database' size='sm' />
             <h3>AI frameworks &amp; databases</h3>
             <div className='nl-chips'>
               <span>LangChain</span>
@@ -607,6 +629,7 @@ const AiAutomation: React.FC<{ blogData: BlogData[] }> = ({ blogData }) => (
             </div>
           </div>
           <div className='nl-card'>
+            <NlvIcon name='nlv-cloud' size='sm' />
             <h3>Cloud &amp; infrastructure</h3>
             <div className='nl-chips'>
               <span>AWS Bedrock</span>

@@ -985,6 +985,88 @@
   margin-bottom: 12px;
 }
 
+.nl-ai .nlv-i {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.nl-ai .nlv-hero {
+  position: relative !important;
+  isolation: isolate;
+  overflow: hidden;
+}
+.nl-ai .nlv-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+.nl-ai .nlv-bg svg,
+.nl-ai .nlv-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.nl-ai .nlv-ov {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(8, 10, 14, 0.94) 0%,
+    rgba(8, 10, 14, 0.82) 42%,
+    rgba(8, 10, 14, 0.5) 100%
+  );
+}
+@media (max-width: 900px) {
+  .nl-ai .nlv-ov {
+    background: rgba(8, 10, 14, 0.85);
+  }
+}
+.nl-ai .nlv-ico {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #fff1e6;
+  color: #ea580c;
+  margin: 0 0 14px;
+}
+.nl-ai .nlv-ico.nlv-red {
+  background: #fdecea;
+  color: #b3261e;
+}
+.nl-ai .nlv-ico.nlv-sm {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+.nl-ai .nlv-ico.nlv-sm .nlv-i {
+  width: 19px;
+  height: 19px;
+}
+.nl-ai .nlv-ico.nlv-inline {
+  display: inline-grid;
+  vertical-align: middle;
+  margin: 0 10px 0 0;
+}
+.nl-ai .nlv-badge {
+  font-size: 0 !important;
+}
+.nl-ai .nlv-badge .nlv-i {
+  width: 20px;
+  height: 20px;
+}
+
 .nl-ai .nl-blog-wrap h2 {
   max-width: none;
 }

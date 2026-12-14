@@ -32,6 +32,7 @@ const Hamburger = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [showIndustriesDropdown, setShowIndustriesDropdown] = useState(false);
   const [showServicesDropdown, setShowServicesDropdown] = useState(false);
+  const [showProductsDropdown, setShowProductsDropdown] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
   const router = useRouter();
@@ -63,6 +64,9 @@ const Hamburger = () => {
   };
   const toggleServicesDropdown = () => {
     setShowServicesDropdown((prev) => !prev);
+  };
+  const toggleProductsDropdown = () => {
+    setShowProductsDropdown((prev) => !prev);
   };
 
   const handleLinkClick = () => {
@@ -166,12 +170,43 @@ const Hamburger = () => {
               pathname.startsWith('/products') ? 'text-orange-500' : ''
             }`}
           >
-            <Link
-              href='/products/hospital-management-software'
-              onClick={handleLinkClick}
-            >
-              Products
-            </Link>
+            <div className='flex cursor-pointer items-center justify-between'>
+              <Link
+                href='/products/hospital-management-software'
+                className='flex-1'
+                onClick={handleLinkClick}
+              >
+                Products
+              </Link>
+              <button
+                type='button'
+                onClick={toggleProductsDropdown}
+                aria-label='Toggle Products dropdown'
+                className='px-2'
+              >
+                <ChevronIcon isUp={showProductsDropdown} />
+              </button>
+            </div>
+
+            {showProductsDropdown && (
+              <ul className='ml-4 mt-2 space-y-2'>
+                <li
+                  className={`text-gray-700 opacity-60 hover:text-orange-500 ${
+                    pathname === '/products/hospital-management-software'
+                      ? 'text-orange-500'
+                      : ''
+                  }`}
+                >
+                  <Link
+                    href='/products/hospital-management-software'
+                    className='block py-1'
+                    onClick={handleLinkClick}
+                  >
+                    Hospital Management Software
+                  </Link>
+                </li>
+              </ul>
+            )}
           </li>
 
           <li

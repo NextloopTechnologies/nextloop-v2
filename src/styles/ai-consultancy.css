@@ -412,11 +412,31 @@
   width: 100%;
   text-align: center;
 }
-.nl-consult .logos span {
-  font-weight: 700;
-  color: #9a9a9a;
-  font-size: 17px;
-  letter-spacing: 0.3px;
+.nl-consult .logos .logo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 20px;
+  width: 100%;
+}
+.nl-consult .logos .logo-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 72px;
+  padding: 10px 12px;
+  border: 1px solid var(--b);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+.nl-consult .logos .logo-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 .nl-consult .mistakes {
   display: grid;
@@ -1529,6 +1549,81 @@ html:has(.nl-consult) {
   perspective: none;
   overflow: visible;
 }
+.nl-consult .nlv-i {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.nl-consult .nlv-hero {
+  position: relative !important;
+  isolation: isolate;
+  overflow: hidden;
+}
+.nl-consult .nlv-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+.nl-consult .nlv-bg svg,
+.nl-consult .nlv-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.nl-consult .nlv-ov {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(8, 10, 14, 0.94) 0%,
+    rgba(8, 10, 14, 0.82) 42%,
+    rgba(8, 10, 14, 0.5) 100%
+  );
+}
+@media (max-width: 900px) {
+  .nl-consult .nlv-ov {
+    background: rgba(8, 10, 14, 0.85);
+  }
+}
+.nl-consult .nlv-ico {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #fff1e6;
+  color: #ea580c;
+  margin: 0 0 14px;
+}
+.nl-consult .nlv-ico.nlv-red {
+  background: #fdecea;
+  color: #b3261e;
+}
+.nl-consult .nlv-ico.nlv-sm {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+.nl-consult .nlv-ico.nlv-sm .nlv-i {
+  width: 19px;
+  height: 19px;
+}
+.nl-consult .nlv-ico.nlv-inline {
+  display: inline-grid;
+  vertical-align: middle;
+  margin: 0 10px 0 0;
+}
+
 /* From 1024px the site header is fixed and 80px tall; push the hero below it and stop
    in-page anchor jumps from landing under it. Below 1024px the mobile bar is in normal flow. */
 @media (min-width: 1024px) {
