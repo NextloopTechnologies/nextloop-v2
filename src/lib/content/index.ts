@@ -25,6 +25,11 @@ export type ContentSource = 'supabase' | 'payload';
 export const contentSource: ContentSource =
   process.env.CONTENT_SOURCE === 'payload' ? 'payload' : 'supabase';
 
+export interface BlogWithFeatured {
+  blog: BlogType;
+  featured: BlogType[];
+}
+
 /**
  * Not-found and failure are different outcomes and the pages treat them
  * differently: a missing slug must 404 (a soft 200 let Google index unlimited
@@ -35,11 +40,20 @@ export const contentSource: ContentSource =
 export interface ContentReader {
   listBlogs(): Promise<BlogType[]>;
   /**
+   * One article and the related posts it names, newest first. They come back
+   * together because the article route needs both: asking separately meant
+   * loading every published post in full just to show three.
+   *
+   * Related posts are always published ones, even in a draft preview.
+   *
    * `includeDrafts` is only ever true behind a verified preview token. It is an
    * explicit argument rather than ambient state so that every caller able to
    * surface an unpublished post is visible in a grep for the word.
    */
-  getBlogBySlug(slug: string, includeDrafts?: boolean): Promise<BlogType | null>;
+  getBlogWithFeatured(
+    slug: string,
+    includeDrafts?: boolean
+  ): Promise<BlogWithFeatured | null>;
   listJobs(): Promise<Job[]>;
   getJobByRef(ref: string): Promise<Job | null>;
   listPortfolio(): Promise<IPortfolio[]>;
@@ -58,10 +72,14 @@ const reader = async (): Promise<ContentReader> => {
 };
 
 export const listBlogs = async () => (await reader()).listBlogs();
-export const getBlogBySlug = async (slug: string, includeDrafts = false) =>
-  (await reader()).getBlogBySlug(slug, includeDrafts);
+export const getBlogWithFeatured = async (
+  slug: string,
+  includeDrafts = false
+) => (await reader()).getBlogWithFeatured(slug, includeDrafts);
 export const listJobs = async () => (await reader()).listJobs();
-export const getJobByRef = async (ref: string) => (await reader()).getJobByRef(ref);
+export const getJobByRef = async (ref: string) =>
+  (await reader()).getJobByRef(ref);
 export const listPortfolio = async () => (await reader()).listPortfolio();
-export const getPortfolioByRef = async (ref: string) => (await reader()).getPortfolioByRef(ref);
+export const getPortfolioByRef = async (ref: string) =>
+  (await reader()).getPortfolioByRef(ref);
 export const listOffers = async () => (await reader()).listOffers();

@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload';
 
 import { roleAccess } from '../access/collectionAccess';
+import { purgeOnDetailChange } from '../lib/payload/purgeBlogCache';
 
 /** Maps production `public.author` (5 rows). `profile` is a LinkedIn URL, not an avatar. */
 export const Authors: CollectionConfig = {
@@ -31,6 +32,9 @@ export const Authors: CollectionConfig = {
       admin: { description: 'New. No equivalent in production.' },
     },
   ],
+  hooks: {
+    afterChange: [purgeOnDetailChange],
+  },
 };
 
 export default Authors;

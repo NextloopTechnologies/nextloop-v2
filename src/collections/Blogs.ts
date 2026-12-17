@@ -2,6 +2,10 @@ import type { CollectionBeforeChangeHook, CollectionConfig } from 'payload';
 
 import { roleAccess } from '../access/collectionAccess';
 import { slugField } from '../fields/slug';
+import {
+  purgeOnPostChange,
+  purgeOnPostDelete,
+} from '../lib/payload/purgeBlogCache';
 
 /**
  * Stamps `publishedAt` the first time a post goes live.
@@ -228,6 +232,8 @@ export const Blogs: CollectionConfig = {
 
   hooks: {
     beforeChange: [stampPublishedAt],
+    afterChange: [purgeOnPostChange],
+    afterDelete: [purgeOnPostDelete],
   },
 };
 

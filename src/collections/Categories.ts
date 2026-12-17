@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload';
 
 import { roleAccess } from '../access/collectionAccess';
+import { purgeOnDetailChange } from '../lib/payload/purgeBlogCache';
 
 /**
  * Maps production `public.categories` (1 row).
@@ -27,6 +28,9 @@ export const Categories: CollectionConfig = {
     },
     { name: 'description', type: 'textarea' },
   ],
+  hooks: {
+    afterChange: [purgeOnDetailChange],
+  },
 };
 
 export default Categories;

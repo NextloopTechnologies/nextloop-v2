@@ -3,13 +3,19 @@
 import { Facebook, Instagram, Linkedin } from 'lucide-react';
 import { GetServerSideProps } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { FaXTwitter } from 'react-icons/fa6';
 
 import FAQ from '../../components/Domains/FAQ';
 import Layout from '../../components/Layout/Layout';
+import { shareImageUrl } from '../../components/PortfolioPage/imageLoader';
 import Seo from '../../components/Seo';
-import { getBlogBySlug, listBlogs } from '../../lib/content';
+import {
+  cachePublicBlogPage,
+  markBlogPageUnavailable,
+} from '../../lib/blogCache';
+import { getBlogWithFeatured } from '../../lib/content';
 import {
   PREVIEW_COOKIE,
   readCookie,
@@ -77,6 +83,65 @@ const MetaRow: React.FC<{ publishedAt?: string; readTime?: number | null }> = ({
   </div>
 );
 
+const TocLinks: React.FC<{ items: TocItem[]; activeId: string }> = ({
+  items,
+  activeId,
+}) => (
+  <ul className='list-none m-0 px-2 py-2 flex flex-col gap-0.5  custom-scrollbar'>
+    {items.map((item) => (
+      <li key={item.id}>
+        <a
+          href={`#${item.id}`}
+          style={{ paddingLeft: `${6 + (item.level - 2) * 10}px` }}
+          className={`flex items-start gap-1.5 py-2.5 pr-2 text-sm md:py-1.5 md:text-[0.73rem] leading-snug rounded no-underline transition-all duration-150
+                ${
+                  activeId === item.id
+                    ? 'font-semibold text-orange-500 bg-orange-100 border-l-2 border-orange-500'
+                    : 'font-normal text-gray-600 border-l-2 border-transparent hover:text-orange-500 hover:bg-orange-100'
+                }`}
+        >
+          <svg
+            className='mt-0.5 shrink-0'
+            width={9}
+            height={9}
+            viewBox='0 0 24 24'
+            fill='none'
+            stroke={activeId === item.id ? '#2563eb' : '#9ca3af'}
+            strokeWidth={2.5}
+          >
+            <polyline points='9 18 15 12 9 6' />
+          </svg>
+          {item.text}
+        </a>
+      </li>
+    ))}
+  </ul>
+);
+
+/** Phones have no room for the side column, so the contents fold away instead. */
+const MobileContents: React.FC<{ items: TocItem[]; activeId: string }> = (
+  props
+) => (
+  <details className='group mb-6 overflow-hidden rounded-lg border-2 border-orange-500 bg-white md:hidden'>
+    <summary className='flex min-h-[44px] cursor-pointer list-none items-center justify-between px-4 text-sm font-bold text-gray-900 [&::-webkit-details-marker]:hidden'>
+      Table of contents
+      <svg
+        aria-hidden='true'
+        width={16}
+        height={16}
+        viewBox='0 0 24 24'
+        fill='none'
+        stroke='currentColor'
+        strokeWidth={2.5}
+        className='transition-transform group-open:rotate-180'
+      >
+        <polyline points='6 9 12 15 18 9' />
+      </svg>
+    </summary>
+    <TocLinks {...props} />
+  </details>
+);
+
 const TableOfContents: React.FC<{ items: TocItem[]; activeId: string }> = ({
   items,
   activeId,
@@ -90,41 +155,15 @@ const TableOfContents: React.FC<{ items: TocItem[]; activeId: string }> = ({
         TABLE OF CONTENTS
       </div>
 
-      {/* Links */}
-      <ul className='list-none m-0 px-2 py-2 flex flex-col gap-0.5  custom-scrollbar'>
-        {items.map((item) => (
-          <li key={item.id}>
-            <a
-              href={`#${item.id}`}
-              style={{ paddingLeft: `${6 + (item.level - 2) * 10}px` }}
-              className={`flex items-start gap-1.5 py-1.5 pr-2 text-[0.73rem] leading-snug rounded no-underline transition-all duration-150
-                ${
-                  activeId === item.id
-                    ? 'font-semibold text-orange-500 bg-orange-100 border-l-2 border-orange-500'
-                    : 'font-normal text-gray-600 border-l-2 border-transparent hover:text-orange-500 hover:bg-orange-100'
-                }`}
-            >
-              <svg
-                className='mt-0.5 shrink-0'
-                width={9}
-                height={9}
-                viewBox='0 0 24 24'
-                fill='none'
-                stroke={activeId === item.id ? '#2563eb' : '#9ca3af'}
-                strokeWidth={2.5}
-              >
-                <polyline points='9 18 15 12 9 6' />
-              </svg>
-              {item.text}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <TocLinks items={items} activeId={activeId} />
     </aside>
   );
 };
 
-const AuthorSection: React.FC<{ blog: BlogType }> = ({ blog }) => {
+const AuthorSection: React.FC<{ blog: BlogType; className?: string }> = ({
+  blog,
+  className = '',
+}) => {
   if (!blog?.author || !blog.author.name) return null;
   const handleShare = (platform: string) => {
     const url = encodeURIComponent(window.location.href);
@@ -147,9 +186,9 @@ const AuthorSection: React.FC<{ blog: BlogType }> = ({ blog }) => {
   };
 
   return (
-    <div className='flex flex-col gap-4 mt-6'>
+    <div className={`flex flex-col gap-4 mt-6 ${className}`}>
       {/* The Author Card */}
-      <div className='bg-[#f9f9f9] p-5 rounded-lg w-56 shrink-0'>
+      <div className='bg-[#f9f9f9] p-5 rounded-lg w-full md:w-56 shrink-0'>
         <p className='text-orange-500 font-bold text-lg mb-4'>The Author</p>
 
         <div className='flex justify-between items-start mb-4'>
@@ -180,7 +219,7 @@ const AuthorSection: React.FC<{ blog: BlogType }> = ({ blog }) => {
       </div>
 
       {/* Share Article Card */}
-      <div className='bg-[#f9f9f9] p-5 rounded-lg w-56 shrink-0'>
+      <div className='bg-[#f9f9f9] p-5 rounded-lg w-full md:w-56 shrink-0'>
         <p className='text-orange-500 font-bold text-[1rem] mb-4'>
           Share this article:
         </p>
@@ -245,7 +284,8 @@ const FeaturedBlogs: React.FC<{ blogs: BlogType[] }> = ({ blogs }) => {
 
       <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
         {blogs.map((blog) => (
-          <a
+          // Link, not <a>: an in-site navigation is what shows the header's loader.
+          <Link
             key={blog.id}
             // trailingSlash: true, so the un-slashed form costs every featured
             // link a 308 before it reaches the page.
@@ -281,7 +321,7 @@ const FeaturedBlogs: React.FC<{ blogs: BlogType[] }> = ({ blogs }) => {
                 Read: {(blog.title ?? 'article').slice(0, 36)} →
               </span>
             </div>
-          </a>
+          </Link>
         ))}
       </div>
     </div>
@@ -353,6 +393,7 @@ const BlogID: React.FC<BlogIDProps> = ({
   if (error) {
     return (
       <Layout headerColor='text-black'>
+        <Seo noindex title='Article unavailable | Nextloop' />
         <div className='min-h-[60vh] flex items-center justify-center text-xl text-gray-500'>
           {error}
         </div>
@@ -401,7 +442,7 @@ const BlogID: React.FC<BlogIDProps> = ({
   } else if (metaDescription.length > 160) {
     metaDescription = toPlainText(metaDescription, 158);
   }
-  const coverImage = data.image?.[0]?.url;
+  const coverImage = shareImageUrl(data.image?.[0]?.url);
 
   /**
    * The post's FAQs, or null when it has none — which is most posts. The page
@@ -489,6 +530,11 @@ const BlogID: React.FC<BlogIDProps> = ({
           </div>
 
           <div className='flex-1 min-w-0'>
+            {/* From the body, not `tocItems`: those come after the first paint,
+                and a bar arriving then would push the article down. */}
+            {/<h[1-6][\s>]/i.test(data.descp ?? '') && (
+              <MobileContents items={tocItems} activeId={activeId} />
+            )}
             {/*
               Tables come out of the editor at their natural width, which on a
               phone is wider than the article column and would otherwise push
@@ -518,6 +564,7 @@ const BlogID: React.FC<BlogIDProps> = ({
                 }}
               />
             </div>
+            <AuthorSection blog={data} className='md:hidden' />
           </div>
         </div>
         {faqs && (
@@ -544,10 +591,20 @@ const BlogID: React.FC<BlogIDProps> = ({
   );
 };
 
-export default BlogID;
+/**
+ * Keyed by post, because going from one article to a related one reuses this
+ * component: without it the previous article's body and contents list stay on
+ * screen until the effects catch up, and for good if the new post has no body.
+ */
+const BlogPage: React.FC<BlogIDProps> = (props) => (
+  <BlogID key={props.data?.id} {...props} />
+);
+
+export default BlogPage;
 
 export const getServerSideProps: GetServerSideProps = async ({
   params,
+  query,
   req,
   res,
 }) => {
@@ -575,23 +632,14 @@ export const getServerSideProps: GetServerSideProps = async ({
     // page — a soft 404 that let Google index unlimited junk URLs. Missing is
     // now `null` and 404s; only a genuine failure reaches the catch, because a
     // database outage must not deindex every article on the site.
-    const data = await getBlogBySlug(slug, preview);
-    if (!data) return { notFound: true };
+    const found = await getBlogWithFeatured(slug, preview);
+    if (!found) return { notFound: true };
+    const { blog: data, featured: featuredBlogs } = found;
 
-    /**
-     * Featured blogs (from staging) read through the seam, not through
-     * supabaseClient directly. The original went straight to Supabase, which
-     * would have kept this one query pointed at the old database after
-     * CONTENT_SOURCE flips to payload — a single un-migrated read hiding inside
-     * an otherwise migrated page. listBlogs() already filters to published.
-     */
-    let featuredBlogs: BlogType[] = [];
-    const featuredIds = data.featured_blogs;
-    if (featuredIds?.length) {
-      const all = await listBlogs();
-      const wanted = new Set(featuredIds.map(Number));
-      featuredBlogs = all.filter((b) => wanted.has(Number(b.id)));
-    }
+    // `?preview` is where the admin's Preview button lands. It stays uncached
+    // even without a valid cookie: the CDN keys on the URL, so caching it once
+    // would hand every later preview that saved copy instead of the latest edit.
+    if (!preview && query.preview === undefined) cachePublicBlogPage(res);
 
     // A published post reached through a preview cookie is just a normal page
     // view — the banner and noindex belong to drafts, not to the cookie.
@@ -602,7 +650,9 @@ export const getServerSideProps: GetServerSideProps = async ({
         preview: preview && data.status !== 'published',
       },
     };
-  } catch {
+  } catch (e) {
+    console.error(`[blog] could not load ${slug}`, e);
+    markBlogPageUnavailable(res);
     return { props: { error: 'Unable to load this article.' } };
   }
 };

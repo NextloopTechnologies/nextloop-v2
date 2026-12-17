@@ -258,7 +258,7 @@ export const payloadReader: ContentReader = {
     return serialisable(blogs);
   },
 
-  async getBlogBySlug(slug, includeDrafts = false) {
+  async getBlogWithFeatured(slug, includeDrafts = false) {
     const payload = await getPayloadClient();
     const { docs } = await payload.find({
       collection: 'blogs',
@@ -271,12 +271,23 @@ export const payloadReader: ContentReader = {
             ],
           },
       limit: 1,
-      depth: 2, // author and category have to arrive as documents, not ids
+      // Author, category and the related posts have to arrive as documents, not
+      // ids, and the related posts need their cover images a level below that.
+      depth: 2,
     });
-    const doc = docs[0];
-    return doc
-      ? serialisable(toBlog(doc as unknown as Record<string, unknown>))
-      : null;
+    const doc = docs[0] as unknown as Record<string, unknown> | undefined;
+    if (!doc) return null;
+
+    const related = Array.isArray(doc.featuredBlogs) ? doc.featuredBlogs : [];
+    const featured = related
+      .filter(isDoc<Record<string, unknown>>)
+      // A relationship is not filtered by status, so a post pulled back to
+      // draft would otherwise keep being linked from every article naming it.
+      .filter((d) => d.status === 'published')
+      .map(toBlog)
+      .sort((a, b) => blogDateValue(b) - blogDateValue(a));
+
+    return serialisable({ blog: toBlog(doc), featured });
   },
 
   async listJobs() {
