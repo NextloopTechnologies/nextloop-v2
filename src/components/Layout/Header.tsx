@@ -22,6 +22,7 @@ const Header: React.FC<HeaderProps> = ({ isSticky, headerColor }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [showIndustriesDropdown, setShowIndustriesDropdown] = useState(false);
   const [showServicesDropdown, setShowServicesDropdown] = useState(false);
+  const [showProductsDropdown, setShowProductsDropdown] = useState(false);
   const headerAnimation = useAnimation();
   const router = useRouter();
   const { pathname } = router;
@@ -138,13 +139,37 @@ const Header: React.FC<HeaderProps> = ({ isSticky, headerColor }) => {
               <Link href='/portfolio'>Portfolio</Link>
             </li>
             <li
-              className={`${
+              className={`relative ${
                 pathname.startsWith('/products') && 'text-orange-500'
               }`}
+              onMouseEnter={() => setShowProductsDropdown(true)}
+              onMouseLeave={() => setShowProductsDropdown(false)}
             >
-              <Link href='/products/hospital-management-software'>
+              <Link
+                href='/products/hospital-management-software'
+                className='cursor-pointer'
+                aria-haspopup='true'
+              >
                 Products
               </Link>
+              {showProductsDropdown && (
+                <ul className='absolute left-0 mt-0 w-64 rounded-2xl rounded-tl-none shadow-lg bg-black ring-1 ring-black ring-opacity-5 py-2 pr-2 border border-orange-500 space-y-3'>
+                  <li
+                    className={` hover:bg-orange-500 text-white text-sm rounded-sm ${
+                      pathname === '/products/hospital-management-software'
+                        ? 'bg-orange-500 text-white'
+                        : ''
+                    }`}
+                  >
+                    <Link
+                      href='/products/hospital-management-software'
+                      className='block px-3 py-1'
+                    >
+                      Hospital Management Software
+                    </Link>
+                  </li>
+                </ul>
+              )}
             </li>
 
             <li

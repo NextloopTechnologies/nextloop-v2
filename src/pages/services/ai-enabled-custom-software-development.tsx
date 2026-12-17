@@ -5,6 +5,12 @@ import React from 'react';
 
 import AiLeadForm from '../../components/AiServicePages/AiLeadForm';
 import AiServiceShell from '../../components/AiServicePages/AiServiceShell';
+import { AI_ENABLED_HERO_SVG } from '../../components/AiServicePages/heroVisuals';
+import {
+  NlvBadge,
+  NlvHeroBg,
+  NlvIcon,
+} from '../../components/AiServicePages/NlvVisuals';
 import BlogSection from '../../components/BlogSection';
 import { BlogData } from '../../types';
 import { fetchLatestBlogs } from '../../utils/fetchBlogdata';
@@ -83,7 +89,8 @@ const AiEnabledCustomSoftware: React.FC<{ blogData: BlogData[] }> = ({
   blogData,
 }) => (
   <AiServiceShell title={TITLE} description={DESC} variant='v2' jsonLd={jsonLd}>
-    <div className='hero'>
+    <div className='hero nlv-hero'>
+      <NlvHeroBg markup={AI_ENABLED_HERO_SVG} />
       <div className='w'>
         <div>
           <h1>AI-Enabled Custom Software Development Services</h1>
@@ -214,7 +221,7 @@ const AiEnabledCustomSoftware: React.FC<{ blogData: BlogData[] }> = ({
         </p>
         <div className='svc'>
           <div>
-            <i>A</i>
+            <NlvBadge name='nlv-building' />
             <h3>Enterprise Software Development</h3>
             <p>
               Nextloop builds secure digital foundations to streamline complex
@@ -227,7 +234,7 @@ const AiEnabledCustomSoftware: React.FC<{ blogData: BlogData[] }> = ({
             </p>
           </div>
           <div>
-            <i>B</i>
+            <NlvBadge name='nlv-globe' />
             <h3>Web &amp; SaaS Application Development</h3>
             <p>
               Delivering high-speed digital experiences has always been
@@ -240,7 +247,7 @@ const AiEnabledCustomSoftware: React.FC<{ blogData: BlogData[] }> = ({
             </p>
           </div>
           <div>
-            <i>C</i>
+            <NlvBadge name='nlv-sparkles' />
             <h3>AI-Enabled Product Development</h3>
             <p>
               AI features added to new or existing software, from document
@@ -248,7 +255,7 @@ const AiEnabledCustomSoftware: React.FC<{ blogData: BlogData[] }> = ({
             </p>
           </div>
           <div>
-            <i>D</i>
+            <NlvBadge name='nlv-bot' />
             <h3>AI Agents &amp; Workflow Automation</h3>
             <p>
               Assistants that handle repetitive business tasks across your
@@ -256,7 +263,7 @@ const AiEnabledCustomSoftware: React.FC<{ blogData: BlogData[] }> = ({
             </p>
           </div>
           <div>
-            <i>E</i>
+            <NlvBadge name='nlv-refresh' />
             <h3>Legacy Application Modernization</h3>
             <p>
               AI-assisted code analysis and migration to move old applications
@@ -264,7 +271,7 @@ const AiEnabledCustomSoftware: React.FC<{ blogData: BlogData[] }> = ({
             </p>
           </div>
           <div>
-            <i>F</i>
+            <NlvBadge name='nlv-rocket' />
             <h3>MVP Development</h3>
             <p>
               Faster prototypes for startups, so you can test your idea with
@@ -349,22 +356,27 @@ const AiEnabledCustomSoftware: React.FC<{ blogData: BlogData[] }> = ({
         </p>
         <div className='why'>
           <div>
+            <NlvIcon name='nlv-search' />
             <h3>Smart Search &amp; Document Q&amp;A</h3>
             <p>Staff find answers across manuals, policies and records.</p>
           </div>
           <div>
+            <NlvIcon name='nlv-doc' />
             <h3>Document Processing</h3>
             <p>Extract data from invoices, forms and reports.</p>
           </div>
           <div>
+            <NlvIcon name='nlv-chat' />
             <h3>AI Assistants &amp; Chatbots</h3>
             <p>Customer support and internal help desks.</p>
           </div>
           <div>
+            <NlvIcon name='nlv-bot' />
             <h3>AI Agents</h3>
             <p>Multi-step tasks across your systems.</p>
           </div>
           <div>
+            <NlvIcon name='nlv-chart' />
             <h3>Predictive Analytics</h3>
             <p>Forecasts and alerts from your own data.</p>
           </div>
@@ -391,6 +403,7 @@ const AiEnabledCustomSoftware: React.FC<{ blogData: BlogData[] }> = ({
         </div>
         <div>
           <div className='it'>
+            <NlvIcon name='nlv-code' />
             <h3>You own the code</h3>
             <p>
               All source code and IP transfer to you, including AI-assisted
@@ -398,6 +411,7 @@ const AiEnabledCustomSoftware: React.FC<{ blogData: BlogData[] }> = ({
             </p>
           </div>
           <div className='it'>
+            <NlvIcon name='nlv-shield' />
             <h3>Your data stays protected</h3>
             <p>
               Client code and data are handled under ISO 27001-certified
@@ -405,12 +419,14 @@ const AiEnabledCustomSoftware: React.FC<{ blogData: BlogData[] }> = ({
             </p>
           </div>
           <div className='it'>
+            <NlvIcon name='nlv-shuffle' />
             <h3>No lock-in to one AI model</h3>
             <p>
               We choose models and providers that suit your use case and budget.
             </p>
           </div>
           <div className='it'>
+            <NlvIcon name='nlv-gauge' />
             <h3>Predictable AI running costs</h3>
             <p>We plan the usage costs of AI features before launch.</p>
           </div>
@@ -427,6 +443,7 @@ const AiEnabledCustomSoftware: React.FC<{ blogData: BlogData[] }> = ({
         </p>
         <div className='nl-cards'>
           <div className='nl-card'>
+            <NlvIcon name='nlv-monitor' size='sm' />
             <h3>Frontend</h3>
             <div className='nl-chips'>
               <span>React</span>
@@ -437,6 +454,7 @@ const AiEnabledCustomSoftware: React.FC<{ blogData: BlogData[] }> = ({
             </div>
           </div>
           <div className='nl-card'>
+            <NlvIcon name='nlv-terminal' size='sm' />
             <h3>Backend</h3>
             <div className='nl-chips'>
               <span>Node.js</span>
@@ -447,6 +465,7 @@ const AiEnabledCustomSoftware: React.FC<{ blogData: BlogData[] }> = ({
             </div>
           </div>
           <div className='nl-card'>
+            <NlvIcon name='nlv-chip' size='sm' />
             <h3>AI &amp; machine learning</h3>
             <div className='nl-chips'>
               <span>OpenAI</span>
@@ -458,6 +477,7 @@ const AiEnabledCustomSoftware: React.FC<{ blogData: BlogData[] }> = ({
             </div>
           </div>
           <div className='nl-card'>
+            <NlvIcon name='nlv-database' size='sm' />
             <h3>Data</h3>
             <div className='nl-chips'>
               <span>PostgreSQL</span>
@@ -468,6 +488,7 @@ const AiEnabledCustomSoftware: React.FC<{ blogData: BlogData[] }> = ({
             </div>
           </div>
           <div className='nl-card'>
+            <NlvIcon name='nlv-cloud' size='sm' />
             <h3>Cloud &amp; DevOps</h3>
             <div className='nl-chips'>
               <span>AWS</span>
@@ -479,6 +500,7 @@ const AiEnabledCustomSoftware: React.FC<{ blogData: BlogData[] }> = ({
             </div>
           </div>
           <div className='nl-card'>
+            <NlvIcon name='nlv-flask' size='sm' />
             <h3>Testing &amp; AI tooling</h3>
             <div className='nl-chips'>
               <span>Selenium</span>
@@ -501,24 +523,29 @@ const AiEnabledCustomSoftware: React.FC<{ blogData: BlogData[] }> = ({
         <div className='nl-why-split'>
           <div className='nl-why-list'>
             <div>
+              <NlvIcon name='nlv-handshake' />
               <h3>Flexible engagement models</h3>
               <p>Fixed price, dedicated team, or time and material.</p>
             </div>
             <div>
+              <NlvIcon name='nlv-sparkles' />
               <h3>AI where it helps</h3>
               <p>Used for specific tasks, not everywhere.</p>
             </div>
             <div>
+              <NlvIcon name='nlv-lock' />
               <h3>IP and data protection by default</h3>
               <p>
                 Your code, your IP and your data are protected from day one.
               </p>
             </div>
             <div>
+              <NlvIcon name='nlv-award' />
               <h3>Certified processes</h3>
               <p>CMMI Level 3, ISO 27001 and ISO 9001:2015.</p>
             </div>
             <div>
+              <NlvIcon name='nlv-headset' />
               <h3>Support after launch</h3>
               <p>Maintenance, upgrades and scaling.</p>
             </div>
@@ -558,6 +585,7 @@ const AiEnabledCustomSoftware: React.FC<{ blogData: BlogData[] }> = ({
         </p>
         <div className='nl-ind-grid'>
           <div className='nl-ind-card'>
+            <NlvIcon name='nlv-drop' />
             <h3>Oil &amp; Gas</h3>
             <small>Equipment and maintenance reporting</small>
             <Link className='btn o' href='/domain/oil-and-gas/'>
@@ -565,6 +593,7 @@ const AiEnabledCustomSoftware: React.FC<{ blogData: BlogData[] }> = ({
             </Link>
           </div>
           <div className='nl-ind-card'>
+            <NlvIcon name='nlv-utensils' />
             <h3>Food &amp; Beverages</h3>
             <small>Demand forecasting</small>
             <Link className='btn o' href='/domain/food-and-beverages/'>
@@ -572,6 +601,7 @@ const AiEnabledCustomSoftware: React.FC<{ blogData: BlogData[] }> = ({
             </Link>
           </div>
           <div className='nl-ind-card'>
+            <NlvIcon name='nlv-heart' />
             <h3>Healthcare</h3>
             <small>Document and records processing</small>
             <Link className='btn o' href='/domain/healthcare/'>
@@ -579,6 +609,7 @@ const AiEnabledCustomSoftware: React.FC<{ blogData: BlogData[] }> = ({
             </Link>
           </div>
           <div className='nl-ind-card'>
+            <NlvIcon name='nlv-card' />
             <h3>Fintech</h3>
             <small>Fraud signals, KYC document checks</small>
             <Link className='btn o' href='/domain/fintech/'>
@@ -591,10 +622,52 @@ const AiEnabledCustomSoftware: React.FC<{ blogData: BlogData[] }> = ({
 
     <section className='cream'>
       <div className='w'>
-        <h2>Our Work</h2>
+        <h2>Software we have already shipped</h2>
         <p className='lead'>
-          See how we deliver software for teams across industries.
+          A short look at products our teams have designed, built and handed
+          over. Each one is a full case study in the portfolio.
         </p>
+        <div className='nl-work-grid'>
+          <Link className='nl-work-card' href='/portfolio/'>
+            <Image
+              src='/images/case-studies/brewpod.jpg'
+              alt='Brewpod app on three phones'
+              width={640}
+              height={360}
+            />
+            <div>
+              <h3>Brewpod</h3>
+              <p>
+                A mobile product for home brewers, from the first screen to
+                device status.
+              </p>
+            </div>
+          </Link>
+          <Link className='nl-work-card' href='/portfolio/'>
+            <span className='nl-work-visual school'>
+              <NlvIcon name='nlv-cap' />
+            </span>
+            <div>
+              <h3>School platform</h3>
+              <p>
+                Discovery finished in 3 weeks, and the first release went live
+                in week 10 of a 12-week plan.
+              </p>
+            </div>
+          </Link>
+          <Link className='nl-work-card' href='/portfolio/'>
+            <span className='nl-work-visual legal'>
+              <NlvIcon name='nlv-scale' />
+            </span>
+            <div>
+              <h3>Legal AI product</h3>
+              <p>
+                A four-month fixed schedule, shipped on the committed date, with
+                the client reviewing the code.
+              </p>
+            </div>
+          </Link>
+        </div>
         <div className='row'>
           <Link className='btn' href='/portfolio/'>
             See Our Portfolio

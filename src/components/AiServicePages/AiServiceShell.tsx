@@ -5,6 +5,7 @@ import '../../styles/ai-service-pages.css';
 
 import Layout from '../Layout/Layout';
 import Seo from '../Seo';
+import { NlvSprite } from './NlvVisuals';
 
 const manrope = Manrope({
   subsets: ['latin'],
@@ -42,6 +43,7 @@ const AiServiceShell: React.FC<Props> = ({
         manrope.variable
       } ${sourceSans.variable}`}
     >
+      <NlvSprite />
       {children}
     </div>
   </Layout>

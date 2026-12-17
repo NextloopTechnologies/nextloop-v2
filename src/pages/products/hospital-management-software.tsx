@@ -1,6 +1,6 @@
 import fs from 'fs';
 import type { GetStaticProps } from 'next';
-import { Noto_Sans } from 'next/font/google';
+import { Noto_Sans, Plus_Jakarta_Sans } from 'next/font/google';
 import path from 'path';
 import React from 'react';
 
@@ -22,56 +22,71 @@ const noto = Noto_Sans({
   display: 'swap',
 });
 
-const TITLE = 'Hospital Management Software | Nextloop';
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['600', '800'],
+  display: 'swap',
+});
+
+const TITLE = 'Hospital Claims Management and HMS | OSpital';
 const DESC =
-  'Cloud hospital management for 30–100 bed hospitals in India: registration, billing, TPA and PM-JAY claims, wards, pharmacy and lab. Book a free demo.';
+  'Hospital system with a claims team built in: front desk, billing, wards and EMR, plus TPA, insurance and Ayushman claims followed until paid. Free demo.';
 
 const hmsFaqs = [
   {
-    question:
-      'What is the best hospital management software for a small hospital?',
+    question: 'Why are hospital insurance claims rejected?',
     answer:
-      'The best fit is software built for your size and your payers. Hospital Management Software is built for private hospitals of 30-100 beds in India, with TPA, PM-JAY, MP-ABN and CGHS claims, Hindi and English screens, and NABH-ready records.',
+      "Most cuts and rejections come from the file, not the treatment: a missing report, an unsigned page, a late reply to a query, or papers that do not match that payer's own list. OSpital checks every file against the payer's checklist and common rejection reasons before it is sent.",
   },
   {
-    question: 'Is it right for a hospital my size?',
+    question: 'What is the time limit for cashless approval?',
     answer:
-      'It is built for private hospitals of 30-100 beds, including single-specialty and multi-specialty hospitals.',
+      'Under the IRDAI Master Circular of 29 May 2024, insurers must decide a cashless request within 1 hour and a discharge request within 3 hours. OSpital tracks both clocks on every case, so your desk can see which approvals are close to the limit.',
   },
   {
-    question: 'My staff are not computer experts. Will they manage?',
+    question: 'Do we have to change our hospital software?',
     answer:
-      'Screens work in Hindi and English, with large buttons and simple steps. Front-desk and nursing staff are trained on their own tasks.',
+      "You can start with claims beside your current software. When you are ready, you move fully to OSpital: front desk, billing, wards and doctors' records on one system, and our team moves your data across and trains your staff on site.",
   },
   {
-    question: 'What happens if the internet goes down?',
+    question: 'Who handles our claims?',
     answer:
-      'Registration, billing receipts, medicine rounds and pharmacy issues keep working and sync when the connection returns.',
+      "Claims executives and doctors from our claims partner, a firm with about 10 years in hospital claims, with our software keeping every case on track. Nothing is sent without your hospital's own documents.",
   },
   {
-    question: 'Where is our patient data kept?',
+    question: 'Which schemes and insurers do you cover?',
     answer:
-      'All patient data, logs and backups are stored in India. Every staff member has a personal login, data is encrypted, and backups run daily.',
+      'Mahatma Jyotirao Phule Jan Arogya Yojana and PM-JAY, the Madhya Pradesh state scheme, CGHS, and the main insurers and TPAs. Tell us yours during the demo.',
   },
   {
-    question: 'Does it connect to ABDM?',
+    question: 'Will your team see our patient data?',
     answer:
-      'It is built for ABDM: ABHA creation, Scan and Share, and record sharing.',
+      'Only the staff assigned to your claims. Every access is logged and you can see the log. All data is stored in India.',
   },
   {
-    question: 'What is ABHA Scan and Share?',
+    question: 'What happens in the free demo?',
     answer:
-      "ABHA Scan and Share lets a patient register by scanning the hospital's QR code with their ABHA app. Their details reach the front desk instantly, so there is no form to fill.",
+      "We walk you through the whole system on sample data, by video call or at your hospital: front desk, billing, wards, doctors' records and claims. Then we suggest how your hospital would start and what moving over involves.",
   },
   {
-    question: 'Is hospital software mandatory in India?',
+    question: 'Does it help with NABH?',
     answer:
-      'No general law makes it compulsory for every hospital. But NABH accreditation, PM-JAY and CGHS empanelment and insurance claims all depend on complete records produced quickly, which is hard on paper.',
+      'Papers collected for claims are also filed as evidence for NABH assessment, so your accreditation file grows as you work.',
   },
   {
-    question: 'What does hospital management software cost?',
+    question: 'Do we have to buy everything?',
     answer:
-      'Plans depend on the number of beds and modules. Book a demo and we will share a quote.',
+      'No. Every module is included in one plan; start with claims or with the EMR and switch on more whenever you like. Your records carry over and nothing is entered twice.',
+  },
+  {
+    question: 'Do you support ABHA and ABDM?',
+    answer:
+      "Yes: we create and verify ABHA at registration and share records through ABDM with the patient's consent.",
+  },
+  {
+    question: 'How do our staff learn the software?',
+    answer:
+      'Every screen has a guided walkthrough with written steps and audio in English, Hindi and Marathi, and a demo mode that shows each workflow on sample data. Support is available 24 hours a day.',
   },
 ];
 
@@ -79,8 +94,8 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: 'Hospital Management Software',
-    applicationCategory: 'HealthApplication',
+    name: 'OSpital',
+    applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web',
     url: 'https://www.nextlooptechnologies.com/products/hospital-management-software/',
     provider: { '@type': 'Organization', name: 'Nextloop Technologies' },
@@ -104,7 +119,7 @@ const HospitalManagementSoftware: React.FC<{
 }> = ({ blogData, hmsMarkup }) => (
   <Layout headerColor='bg-white text-black shadow-md'>
     <Seo title={TITLE} description={DESC} jsonLd={jsonLd} />
-    <div className={`nl-hms ${noto.className}`}>
+    <div className={`nl-hms ${noto.className} ${jakarta.className}`}>
       <StaticHtml html={hmsMarkup} />
       <SlotPortal id='hms-form-slot'>
         <HmsDemoForm />
