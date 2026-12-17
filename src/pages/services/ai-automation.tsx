@@ -682,12 +682,9 @@ const AiAutomation: React.FC<{ blogData: BlogData[] }> = ({ blogData }) => (
           messagePlaceholder='Which workflow costs your team the most time?'
           submitLabel='Contact Our AI Experts'
           subject='ai-automation'
+          secondaryHref='/portfolio/'
+          secondaryLabel='View AI Case Studies'
         />
-        <div className='row'>
-          <Link className='btn o' href='/portfolio/'>
-            View AI Case Studies
-          </Link>
-        </div>
       </div>
     </section>
   </AiServiceShell>

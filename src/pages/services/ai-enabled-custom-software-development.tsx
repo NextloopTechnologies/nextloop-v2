@@ -622,10 +622,52 @@ const AiEnabledCustomSoftware: React.FC<{ blogData: BlogData[] }> = ({
 
     <section className='cream'>
       <div className='w'>
-        <h2>Our Work</h2>
+        <h2>Software we have already shipped</h2>
         <p className='lead'>
-          See how we deliver software for teams across industries.
+          A short look at products our teams have designed, built and handed
+          over. Each one is a full case study in the portfolio.
         </p>
+        <div className='nl-work-grid'>
+          <Link className='nl-work-card' href='/portfolio/'>
+            <Image
+              src='/images/case-studies/brewpod.jpg'
+              alt='Brewpod app on three phones'
+              width={640}
+              height={360}
+            />
+            <div>
+              <h3>Brewpod</h3>
+              <p>
+                A mobile product for home brewers, from the first screen to
+                device status.
+              </p>
+            </div>
+          </Link>
+          <Link className='nl-work-card' href='/portfolio/'>
+            <span className='nl-work-visual school'>
+              <NlvIcon name='nlv-cap' />
+            </span>
+            <div>
+              <h3>School platform</h3>
+              <p>
+                Discovery finished in 3 weeks, and the first release went live
+                in week 10 of a 12-week plan.
+              </p>
+            </div>
+          </Link>
+          <Link className='nl-work-card' href='/portfolio/'>
+            <span className='nl-work-visual legal'>
+              <NlvIcon name='nlv-scale' />
+            </span>
+            <div>
+              <h3>Legal AI product</h3>
+              <p>
+                A four-month fixed schedule, shipped on the committed date, with
+                the client reviewing the code.
+              </p>
+            </div>
+          </Link>
+        </div>
         <div className='row'>
           <Link className='btn' href='/portfolio/'>
             See Our Portfolio

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import React, { FormEvent, useState } from 'react';
 
 import { EnquiryType } from '../../types';
@@ -12,6 +13,8 @@ type Props = {
   messagePlaceholder: string;
   submitLabel: string;
   subject: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
 };
 
 const AiLeadForm: React.FC<Props> = ({
@@ -23,6 +26,8 @@ const AiLeadForm: React.FC<Props> = ({
   messagePlaceholder,
   submitLabel,
   subject,
+  secondaryHref,
+  secondaryLabel,
 }) => {
   const [status, setStatus] = useState<'idle' | 'ok' | 'err'>('idle');
   const [busy, setBusy] = useState(false);
@@ -74,7 +79,10 @@ const AiLeadForm: React.FC<Props> = ({
   };
 
   return (
-    <form className='leadform' onSubmit={onSubmit}>
+    <form
+      className={secondaryHref ? 'leadform with-actions' : 'leadform'}
+      onSubmit={onSubmit}
+    >
       <input
         name='name'
         placeholder={namePlaceholder}
@@ -108,9 +116,16 @@ const AiLeadForm: React.FC<Props> = ({
         placeholder={messagePlaceholder}
         aria-label={messagePlaceholder}
       />
-      <button className='btn' type='submit' disabled={busy}>
-        {busy ? 'Sending…' : submitLabel}
-      </button>
+      <div className='form-actions'>
+        <button className='btn' type='submit' disabled={busy}>
+          {busy ? 'Sending…' : submitLabel}
+        </button>
+        {secondaryHref && secondaryLabel && (
+          <Link className='btn o' href={secondaryHref}>
+            {secondaryLabel}
+          </Link>
+        )}
+      </div>
       {status === 'ok' && (
         <p className='form-status ok'>
           Your message has been sent. We will get back to you shortly.

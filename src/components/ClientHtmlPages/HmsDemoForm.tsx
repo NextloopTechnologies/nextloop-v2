@@ -134,6 +134,10 @@ const HmsDemoForm: React.FC = () => {
             <span>CGHS</span>
           </label>
           <label>
+            <input type='checkbox' name='payers' value='mp-state-scheme' />
+            <span>Madhya Pradesh state scheme</span>
+          </label>
+          <label>
             <input type='checkbox' name='payers' value='insurers-tpas' />
             <span>Insurers and TPAs</span>
           </label>

@@ -56,7 +56,7 @@ const hmsFaqs = [
   {
     question: 'Which schemes and insurers do you cover?',
     answer:
-      'Mahatma Jyotirao Phule Jan Arogya Yojana and PM-JAY, CGHS, and the main insurers and TPAs. Tell us yours during the demo.',
+      'Mahatma Jyotirao Phule Jan Arogya Yojana and PM-JAY, the Madhya Pradesh state scheme, CGHS, and the main insurers and TPAs. Tell us yours during the demo.',
   },
   {
     question: 'Will your team see our patient data?',
