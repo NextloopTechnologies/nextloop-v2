@@ -18,7 +18,10 @@ import { mintPreviewToken, PREVIEW_COOKIE } from '../../lib/preview';
  *    an editor previews is the actual template, not an approximation of it.
  */
 
-export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+export default async function handler(
+  req: NextApiRequest,
+  res: NextApiResponse
+) {
   if (req.method !== 'GET') {
     res.setHeader('Allow', 'GET');
     return res.status(405).json({ message: 'Method not allowed.' });
@@ -46,33 +49,43 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const headers = new Headers();
     Object.entries(req.headers).forEach(([key, value]) => {
       if (typeof value === 'string') headers.set(key, value);
-      else if (Array.isArray(value)) value.forEach((v) => headers.append(key, v));
+      else if (Array.isArray(value))
+        value.forEach((v) => headers.append(key, v));
     });
 
     const { user } = await payload.auth({ headers });
 
     if (!user) {
-      return res.status(401).json({ message: 'Log in to the admin to preview drafts.' });
+      return res
+        .status(401)
+        .json({ message: 'Log in to the admin to preview drafts.' });
     }
 
     const token = mintPreviewToken(slug);
     if (!token) {
       // mintPreviewToken only fails when PAYLOAD_SECRET is unset, which would
       // mean tokens anyone could forge.
-      console.error('[preview] PAYLOAD_SECRET is not set — refusing to mint a preview token');
+      console.error(
+        '[preview] PAYLOAD_SECRET is not set — refusing to mint a preview token'
+      );
       return res.status(500).json({ message: 'Preview is not configured.' });
     }
 
-    res.setHeader('Set-Cookie', [
-      `${PREVIEW_COOKIE}=${encodeURIComponent(token)}`,
-      'Path=/',
-      'HttpOnly',
-      'SameSite=Lax',
-      `Max-Age=${30 * 60}`,
-      ...(process.env.NODE_ENV === 'production' ? ['Secure'] : []),
-    ].join('; '));
+    res.setHeader(
+      'Set-Cookie',
+      [
+        `${PREVIEW_COOKIE}=${encodeURIComponent(token)}`,
+        'Path=/',
+        'HttpOnly',
+        'SameSite=Lax',
+        `Max-Age=${30 * 60}`,
+        ...(process.env.NODE_ENV === 'production' ? ['Secure'] : []),
+      ].join('; ')
+    );
 
-    return res.redirect(307, `/blog/${slug}/`);
+    // `?preview` keeps the editor off the CDN copy of a published post, which
+    // can be a few minutes behind the panel. It grants nothing: the cookie does.
+    return res.redirect(307, `/blog/${slug}/?preview=1`);
   } catch (error) {
     console.error('[preview] failed', error);
     return res.status(500).json({ message: 'Preview failed.' });

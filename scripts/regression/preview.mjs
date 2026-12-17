@@ -107,6 +107,39 @@ const run = async () => {
   }
 
   // ---------------------------------------------------------------------
+  // CDN caching. Public blog pages are cached; anything an editor previews,
+  // and anything missing, must never be.
+  // ---------------------------------------------------------------------
+  const cached = (r) => /s-maxage/.test(r.headers.get('cache-control') || '');
+
+  const list = await get('/blog/');
+  check('CACHE-BLOG-LIST', list.status === 200 && cached(list), list.headers.get('cache-control'));
+  // The admin panel clears pages by this tag; an untagged one would stay stale.
+  const tagged = (r) => r.headers.get('vercel-cache-tag') === 'blog';
+  // Vercel strips the header, so this can only be seen on a local build.
+  const local = /127\.0\.0\.1|localhost/.test(BASE);
+  if (local) check('CACHE-TAG-LIST', tagged(list));
+
+  const articlePath = (list.body.match(/href="(\/blog\/[a-z0-9-]+\/)"/i) || [])[1];
+  if (!articlePath) {
+    skipped('CACHE-ARTICLE-*', 'no published article is linked from /blog/');
+  } else {
+    const pub = await get(articlePath);
+    check('CACHE-ARTICLE', pub.status === 200 && cached(pub), pub.headers.get('cache-control'));
+    if (local) check('CACHE-TAG-ARTICLE', tagged(pub));
+    // robots.txt blocks /payload-api/, so a share image there is never fetched.
+    const shareImage = (pub.body.match(/property="og:image" content="([^"]+)"/) || [])[1] || '';
+    check('SHARE-IMAGE-CRAWLABLE', /^https?:/.test(shareImage) && !shareImage.includes('/payload-api/'), shareImage);
+    const badCookie = await get(articlePath, `${COOKIE}=%`);
+    check('BAD-COOKIE-200', badCookie.status === 200, `got ${badCookie.status}`);
+    const viaPreview = await get(`${articlePath}?preview=1`);
+    check('CACHE-SKIPS-PREVIEW-URL', viaPreview.status === 200 && !cached(viaPreview));
+  }
+
+  const missing = await get('/blog/no-such-article-regression/');
+  check('CACHE-SKIPS-404', missing.status === 404 && !cached(missing));
+
+  // ---------------------------------------------------------------------
   // Token verification on the blog route. Every one of these must 404 —
   // a pass here would mean an unpublished post is reachable.
   // ---------------------------------------------------------------------

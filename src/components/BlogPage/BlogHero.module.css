@@ -1,0 +1,67 @@
+/* The 3D half of the blog hero. Everything that is not 3D is Tailwind. */
+
+.deck {
+  perspective: 1500px;
+  perspective-origin: 40% 45%;
+  /* Sideways swipes change the cover; up and down still scroll the page. */
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stage {
+  width: 95%;
+  margin-top: 24px;
+  transform-style: preserve-3d;
+  transform-origin: 50% 55%;
+}
+
+.cover {
+  transform-style: preserve-3d;
+  transform-origin: 50% 100%;
+}
+
+/* Four of these behind each cover give it an edge when the stack turns. */
+.slab {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: linear-gradient(100deg, #8f91b4, #d9daec);
+}
+
+.field {
+  -webkit-mask-image: linear-gradient(#000 72%, transparent);
+  mask-image: linear-gradient(#000 72%, transparent);
+}
+
+.line {
+  background: linear-gradient(#f97316, #f97316) 0 100% / 0 3px no-repeat;
+  transition: background-size 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.title:hover .line,
+.title:focus-visible .line {
+  background-size: 100% 3px;
+}
+
+.marker {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 1024px) {
+  .stage {
+    width: 91%;
+    margin-top: 44px;
+  }
+
+  .field {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line,
+  .marker {
+    transition: none;
+  }
+}

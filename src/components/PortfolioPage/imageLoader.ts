@@ -1,5 +1,7 @@
 import type { ImageLoader } from 'next/image';
 
+import { getBaseUrl } from '../../utils/getBaseUrl';
+
 /*
  * Portfolio screenshots are resized by ImageKit, not by Vercel's image
  * optimizer (/_next/image). The optimizer is metered per new image size, and
@@ -44,3 +46,15 @@ export const portfolioImageLoader: ImageLoader = ({ src, width, quality }) => {
   }
   return src;
 };
+
+/**
+ * The address of an image for link previews and search engines. They need a full
+ * URL, and robots.txt keeps them out of Payload's own /payload-api/ path.
+ */
+export const shareImageUrl = (src: string | undefined): string | undefined =>
+  src
+    ? new URL(
+        portfolioImageLoader({ src, width: 1200, quality: 80 }),
+        getBaseUrl()
+      ).toString()
+    : undefined;

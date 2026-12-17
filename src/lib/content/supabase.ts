@@ -64,7 +64,7 @@ export const supabaseReader: ContentReader = {
     return (data ?? []) as BlogType[];
   },
 
-  async getBlogBySlug(slug, includeDrafts = false) {
+  async getBlogWithFeatured(slug, includeDrafts = false) {
     let query = supabaseClient
       .from('blogs')
       .select('*,author(*), categories(*)')
@@ -80,9 +80,22 @@ export const supabaseReader: ContentReader = {
       // `never` on the remaining branch.
       const { message } = error;
       if (error.code === NO_ROWS || !data) return null;
-      fail('getBlogBySlug', message);
+      fail('getBlogWithFeatured', message);
     }
-    return (data as BlogType) ?? null;
+    if (!data) return null;
+
+    const blog = data as BlogType;
+    const ids = blog.featured_blogs ?? [];
+    if (!ids.length) return { blog, featured: [] };
+
+    const related = await supabaseClient
+      .from('blogs')
+      .select('*')
+      .in('id', ids)
+      .eq('status', 'published')
+      .order('created_at', { ascending: false });
+    if (related.error) fail('getBlogWithFeatured', related.error.message);
+    return { blog, featured: (related.data ?? []) as BlogType[] };
   },
 
   async listJobs() {

@@ -32,7 +32,11 @@ interface PreviewClaim {
 }
 
 const b64url = (input: Buffer | string): string =>
-  Buffer.from(input).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  Buffer.from(input)
+    .toString('base64')
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=+$/, '');
 
 const fromB64url = (input: string): Buffer =>
   Buffer.from(input.replace(/-/g, '+').replace(/_/g, '/'), 'base64');
@@ -75,7 +79,9 @@ export const verifyPreviewToken = (token: unknown, slug: string): boolean => {
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return false;
 
   try {
-    const claim = JSON.parse(fromB64url(payload).toString('utf8')) as PreviewClaim;
+    const claim = JSON.parse(
+      fromB64url(payload).toString('utf8')
+    ) as PreviewClaim;
     if (typeof claim.exp !== 'number' || Date.now() > claim.exp) return false;
     return claim.slug === slug;
   } catch {
@@ -84,11 +90,20 @@ export const verifyPreviewToken = (token: unknown, slug: string): boolean => {
 };
 
 /** Read one cookie from a raw Cookie header without pulling in a parser. */
-export const readCookie = (header: string | undefined, name: string): string | undefined => {
+export const readCookie = (
+  header: string | undefined,
+  name: string
+): string | undefined => {
   if (!header) return undefined;
   for (const part of header.split(';')) {
     const [key, ...rest] = part.trim().split('=');
-    if (key === name) return decodeURIComponent(rest.join('='));
+    if (key === name) {
+      try {
+        return decodeURIComponent(rest.join('='));
+      } catch {
+        return undefined; // a stray % throws, and would take the page down
+      }
+    }
   }
   return undefined;
 };
