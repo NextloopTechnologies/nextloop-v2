@@ -147,7 +147,7 @@ const Home: React.FC = () => {
 
         <meta
           name='description'
-          content='Leading IT outsourcing company in Indore & USA. We provide custom software development, staff augmentation & dedicated developers for AI, SaaS & MVP development'
+          content='Nextloop Technologies is a custom software development company in India. We build custom software solutions and provide staff augmentation services for teams in India and the USA.'
         />
 
         <script
