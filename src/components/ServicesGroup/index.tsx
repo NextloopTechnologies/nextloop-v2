@@ -20,9 +20,11 @@ const Services: FC = () => {
           <h3
             className={`${palette.fontSize.description.mobile} md:${palette.fontSize.description.desktop} text-center`}
           >
-            Whether you're launching a new digital platform or deploying AI
-            agents for business automation, our technical teams provide the
-            secure, high-performance solutions you need to expand seamlessly.
+            Whether you're launching a new digital platform or need AI app
+            development services, our technical teams provide the secure,
+            high-performance solutions you need to expand seamlessly. We also
+            work as an AI development company for teams that want practical
+            automation.
           </h3>
         </div>
       </header>
