@@ -15,9 +15,11 @@ const Intro = () => {
         </div>
 
         <div className='mt-6 sm:mt-8 md:mt-12 text-white sm:text-xl md:text-xl mx-auto'>
-          Giving brands the power to hire dedicated mobile app developers,
-          generative AI engineers and full stack web development teams that help
-          their businesses grow in a real and scalable way.
+          Nextloop Technologies is a custom software development company and an
+          application development company. We help brands with app development
+          services, hire dedicated mobile app developers, generative AI
+          engineers and full stack web development teams that help their
+          businesses grow in a real and scalable way.
         </div>
       </div>
     </div>

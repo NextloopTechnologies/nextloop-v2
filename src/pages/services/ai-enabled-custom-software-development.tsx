@@ -18,9 +18,9 @@ import cert1 from '../../../assets/certificates/1.png';
 import cert2 from '../../../assets/certificates/2.png';
 import cert3 from '../../../assets/certificates/3.png';
 
-const TITLE = 'AI-Enabled Custom Software Development Services | Nextloop';
+const TITLE = 'Custom Software Development Services | Nextloop';
 const DESC =
-  'We use AI across design, coding and testing to build custom software faster, and add AI features like search, assistants and automation into the products we deliver.';
+  'Custom software development services from Nextloop. We build custom software solutions with AI in design, coding and testing, and add AI features to the product.';
 
 const faqs = [
   {
@@ -61,7 +61,7 @@ const faqs = [
   },
   {
     q: 'What engagement models do you offer?',
-    a: 'We provide flexible engagement models tailored to your needs, including fully dedicated development teams, staff augmentation, and project-based outsourcing. This allows you to scale resources up or down while maintaining complete visibility over the development cycle.',
+    a: 'We provide flexible engagement models tailored to your needs, including fully dedicated development teams, staff augmentation, offshore software development services and support from a software outsourcing company. This allows you to scale resources up or down while maintaining complete visibility over the development cycle.',
   },
 ];
 
@@ -95,10 +95,13 @@ const AiEnabledCustomSoftware: React.FC<{ blogData: BlogData[] }> = ({
         <div>
           <h1>AI-Enabled Custom Software Development Services</h1>
           <p>
-            We use AI across design, coding and testing to build custom software
-            faster and more reliably. We also build AI features like search,
-            assistants and automation into the products we deliver. Our
-            engineers review every release before it ships.
+            We are a custom software development company providing custom
+            software development services and custom software solutions for
+            teams in India and the USA. We also handle software product
+            development, and we use AI across design, coding and testing. We
+            build AI features like search, assistants and automation into the
+            products we deliver. Our engineers review every release before it
+            ships.
           </p>
           <div className='row'>
             <a className='btn' href='#cta'>
@@ -203,9 +206,9 @@ const AiEnabledCustomSoftware: React.FC<{ blogData: BlogData[] }> = ({
       <div className='w'>
         <h2>Our Custom Software Development Services</h2>
         <p className='lead'>
-          Pick one service or combine several. Each one can include AI where it
-          helps. For a traditional build without an AI-led delivery process, see
-          our{' '}
+          As an application development company, we help you pick one service or
+          combine several. Each one can include AI where it helps. For a
+          traditional build without an AI-led delivery process, see our{' '}
           <Link href='/services/custom-software-development/'>
             custom software development
           </Link>{' '}
@@ -517,8 +520,9 @@ const AiEnabledCustomSoftware: React.FC<{ blogData: BlogData[] }> = ({
       <div className='w'>
         <h2>Why Choose Nextloop</h2>
         <p className='lead'>
-          A delivery partner that uses AI with care and stays accountable after
-          launch.
+          Nextloop is a custom software development company in India. We deliver
+          custom software development services for companies in the USA, use AI
+          with care, and stay accountable after launch.
         </p>
         <div className='nl-why-split'>
           <div className='nl-why-list'>

@@ -38,12 +38,13 @@ const WhoWeAre: FC = () => {
           <p
             className={`${palette.fontSize.description.mobile} ${palette.fontSize.description.desktop} mt-6 tracking-wide leading-relaxed text-gray-700`}
           >
-            We offer software development outsourcing services that go beyond
-            just creating code, thanks to our 8+ years of experience in the
-            field. Our engineers are experts at using AI to update old systems
-            and make digital ecosystems that are safe and can grow. We work with
-            clients to fill up gaps in skills, speed up innovation, and help
-            businesses flourish.
+            We offer offshore software development services as a software
+            outsourcing company. Our custom software services go beyond just
+            creating code, thanks to our 8+ years of experience in the field.
+            Our engineers are experts at using AI to update old systems and make
+            digital ecosystems that are safe and can grow. We work with clients
+            on staff augmentation services, fill gaps in skills, speed up
+            innovation, and help businesses flourish.
           </p>
 
           {/* STATS */}
